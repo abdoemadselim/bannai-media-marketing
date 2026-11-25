@@ -23,6 +23,8 @@ Ads, posters and marketplace listing images for BannAi apps. Everything runs loc
    `public/apps/<slug>/replace.json` and run `node scripts/replace-art.mjs <slug>` to paste
    illustrations from `public/art/` over them (add an SVG there when none fits). Check at full size
    that no edge of a photo is left.
+   Every render (images, posters, video) first has a second model check the text for clarity and
+   stops on unclear items: see "Clarity review" in `.claude/skills/app-video/SKILL.md`.
 4. **Render**: `node scripts/render-listing.mjs <slug> --lang=ar,en` → `out/apps/<slug>/<slug>-listing-<lang>.png`.
 5. **Check** the PNGs, adjust crops and copy, and render again.
 

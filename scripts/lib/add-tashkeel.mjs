@@ -1,10 +1,9 @@
 // Full تشكيل and نحو for a whole Arabic voiceover script, by Claude (the local
 // `claude` CLI, so no API key). All lines go in one request, so the model reads
 // each in context. It may fix grammar mistakes, but a rewrite is rejected.
-import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { askClaude } from './ask-claude.mjs'
 import { tashkeelGaps, assertTashkeel } from './tashkeel.mjs'
 
 const MODEL = process.env.TASHKEEL_MODEL || 'opus'
@@ -44,15 +43,7 @@ function check(plain, marked) {
   return marked
 }
 
-function ask(plain) {
-  const reply = execFileSync('claude', ['-p', '--model', MODEL, '--tools', '', '--strict-mcp-config', '--safe-mode', '--no-session-persistence'], {
-    input: PROMPT + JSON.stringify(plain, null, 2),
-    encoding: 'utf8',
-    cwd: tmpdir(),
-    timeout: 300_000,
-  })
-  return check(plain, JSON.parse(reply.slice(reply.indexOf('['), reply.lastIndexOf(']') + 1)))
-}
+const ask = (plain) => check(plain, askClaude(MODEL, PROMPT + JSON.stringify(plain, null, 2)))
 
 /**
  * The script's lines, grammar checked and fully vocalized. Saved to `cacheFile`

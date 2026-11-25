@@ -8,6 +8,7 @@ import { createWriteStream, existsSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { Readable } from 'node:stream'
 import { pipeline } from 'node:stream/promises'
+import { review } from './lib/review-script.mjs'
 import { assertTashkeel } from './lib/tashkeel.mjs'
 
 const [slug, ...rest] = process.argv.slice(2)
@@ -26,7 +27,9 @@ for (const lang of langs) {
   if (!existsSync(propsFile)) continue
   const props = JSON.parse(readFileSync(propsFile, 'utf8'))
   const lines = [props.hook.voiceover, ...props.features.map((f) => f.voiceover), props.endCard.voiceover]
-  // Check every line before spending any credits; one bare line stops the run.
+  // Check clarity, then every line, before spending any credits; one bare line stops the run.
+  const scenes = [props.hook, ...props.features, props.endCard]
+  review('voiceover', scenes.filter((s) => s.voiceover).map((s) => ({ line: s.voiceover, onScreen: s.headline })), join(dir, `review-app-voiceover-${lang}.json`))
   if (lang === 'ar') lines.forEach((text, i) => text && assertTashkeel(text, `${propsFile} scene ${i}`))
   for (const [i, text] of lines.entries()) {
     const file = join(dir, `vo-${lang}-${i}.mp3`)

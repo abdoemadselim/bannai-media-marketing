@@ -4,6 +4,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { reviewListingCopy } from './lib/review-script.mjs'
 import { voiceFiles } from './lib/video-voice.mjs'
 
 const [slug] = process.argv.slice(2)
@@ -24,12 +25,17 @@ if (unanswered.length) {
 
 const out = join('out', 'apps', slug)
 mkdirSync(out, { recursive: true })
+const readListing = (lang) => JSON.parse(readFileSync(join(dir, `listing-${lang}.json`), 'utf8'))
+// Every language's on-screen text is checked for clarity before anything is spent or rendered.
+for (const lang of answers.languages) reviewListingCopy(readListing(lang), dir, lang)
+
 for (const lang of answers.languages) {
-  const listing = JSON.parse(readFileSync(join(dir, `listing-${lang}.json`), 'utf8'))
+  const listing = readListing(lang)
   const voice = answers.voice ? await voiceFiles({ slug, lang, listing, format: answers.format }) : null
   const propsFile = join(out, `props-${answers.format}-${lang}.json`)
   writeFileSync(propsFile, JSON.stringify({ ...listing, format: answers.format, voice }))
-  const target = join(out, `${slug}-${answers.format}-${lang}.mp4`)
+  // A silent cut gets its own name, so it doesn't replace the narrated one.
+  const target = join(out, `${slug}-${answers.format}-${lang}${answers.voice ? '' : '-silent'}.mp4`)
   execFileSync('npx', ['remotion', 'render', 'src/index.js', `Listing-${answers.format}`, target, `--props=${propsFile}`], { stdio: 'inherit' })
   console.log(target)
 }

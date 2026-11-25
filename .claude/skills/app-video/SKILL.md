@@ -28,10 +28,25 @@ Fields the video adds to the listing file:
 - per slide, for voice: `voiceover` (full, about 8 seconds spoken) and `reelVoiceover` (about 3 seconds).
 - per slide: `reel: true` picks it for the reel (otherwise the first three are used).
 
-Write Arabic voiceover lines as plain text in simple فصحى. Before ElevenLabs, the render sends
+Write Arabic voiceover lines as plain text in simple فصحى. Next, the render sends
 the whole script to Claude (`claude -p`) for نحو and full تشكيل with case endings. It prints any
 grammar fix, rejects a rewrite, and saves the result to `public/apps/<slug>/vo-script-ar-<format>.json`. To fix a
 pronunciation, correct the marks there and render again. Say only what the app really does.
+
+## The end screen
+
+Every app video ends on the same screen, `src/components/EndCard.jsx`: logo and name, a two-line
+headline with one phrase marked, and the button (default «فعّله من متجر بناي» / "Enable it on
+BannAi"). Only the text in `end` changes per app. Don't build another closing scene, and change
+this one only if asked.
+
+## Clarity review (images, posters and videos)
+
+Every render first sends its text to a second model (Sonnet): the on-screen copy always, and the
+voiceover script when there's voice. If it flags anything, the run stops and saves
+`public/apps/<slug>/review-*.json`. Show the person each issue and suggestion and let them choose:
+rewrite the text in the source file, or keep it by setting `"accepted": true` in the review file.
+Never accept or rewrite without asking.
 
 ## 3. Render and check
 

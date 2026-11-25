@@ -5,6 +5,7 @@
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
+import { reviewAppCopy } from './lib/review-script.mjs'
 
 const [slug, ...rest] = process.argv.slice(2)
 if (!slug) {
@@ -19,6 +20,12 @@ const out = join('out', 'apps', slug)
 mkdirSync(out, { recursive: true })
 
 const remotion = (args) => execFileSync('npx', ['remotion', ...args], { stdio: 'inherit' })
+
+// Every language's text is checked for clarity before anything is rendered.
+for (const lang of langs) {
+  const file = join(dir, `props-${lang}.json`)
+  if (existsSync(file)) reviewAppCopy(JSON.parse(readFileSync(file, 'utf8')), dir, lang)
+}
 
 for (const lang of langs) {
   const propsFile = join(dir, `props-${lang}.json`)

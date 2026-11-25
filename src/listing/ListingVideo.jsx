@@ -6,6 +6,7 @@ import { getAudioDurationInSeconds, getImageDimensions } from '@remotion/media-u
 import { MUSIC_FILE, SFX } from '../copy.mjs'
 import { colors, font, Fonts, FPS } from '../theme'
 import { sceneSlides } from './scenes.mjs'
+import { Backdrop, Brand, EndCard, Rise, Title, useEnter } from '../components/EndCard'
 
 // An app's marketplace video, built from the same listing file as its slide
 // images: one scene per slide (its captures fly in beside the copy), then the
@@ -40,65 +41,6 @@ export const calculateListingMetadata = async ({ props }) => {
     }),
   )
   return { durationInFrames: total(frames), props: { ...props, scenes: slides, frames } }
-}
-
-const useEnter = (delay, damping = 16) => {
-  const frame = useCurrentFrame()
-  const { fps } = useVideoConfig()
-  return spring({ frame: frame - delay, fps, config: { damping } })
-}
-
-const Rise = ({ delay, distance = 36, style, children }) => {
-  const p = useEnter(delay)
-  return <div style={{ opacity: p, transform: `translateY(${(1 - p) * distance}px)`, ...style }}>{children}</div>
-}
-
-const Backdrop = () => {
-  const frame = useCurrentFrame()
-  const drift = frame * 0.25
-  return (
-    <AbsoluteFill
-      style={{
-        background: `radial-gradient(900px 700px at ${18 + drift / 20}% 12%, ${colors.sand} 0%, transparent 70%), radial-gradient(900px 700px at ${88 - drift / 20}% 96%, ${colors.copperSoft} 0%, transparent 70%), ${colors.cream}`,
-      }}
-    />
-  )
-}
-
-const Brand = ({ props, size }) => (
-  <div style={{ display: 'flex', alignItems: 'center', gap: size * 0.5, fontSize: size, fontWeight: 700 }}>
-    <Img src={staticFile(props.logo)} style={{ width: size * 1.7, height: size * 1.7, borderRadius: size * 0.4 }} />
-    {props.appName}
-  </div>
-)
-
-const Title = ({ lines, accent, accentColor, size, delay = 4 }) => {
-  const wipe = useEnter(delay + 18, 20)
-  return (
-    <div style={{ fontSize: size, lineHeight: 1.3, fontWeight: 900, color: colors.brandDark }}>
-      {lines.map((line, i) => {
-        const [before, after] = accent && line.includes(accent) ? line.split(accent) : [line, null]
-        return (
-          <Rise key={line} delay={delay + i * 5}>
-            {before}
-            {after !== null && (
-              <span
-                style={{
-                  background: `linear-gradient(transparent 56%, ${accentColor}aa 56%, ${accentColor}aa 94%, transparent 94%) no-repeat`,
-                  backgroundSize: `${wipe * 100}% 100%`,
-                  backgroundPosition: 'inline-start',
-                  padding: '0 10px',
-                }}
-              >
-                {accent}
-              </span>
-            )}
-            {after}
-          </Rise>
-        )
-      })}
-    </div>
-  )
 }
 
 const MAX_SCALE = 1.5
@@ -200,26 +142,6 @@ const SlideScene = ({ slide, accentColor, frames }) => {
   )
 }
 
-const EndScene = ({ props, accentColor }) => {
-  const { width, height } = useVideoConfig()
-  const reel = height > width
-  const button = useEnter(26, 12)
-  return (
-    <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', gap: 54, textAlign: 'center', padding: 80 }}>
-      <Backdrop />
-      <Rise delay={2} style={{ position: 'relative' }}>
-        <Brand props={props} size={52} />
-      </Rise>
-      <div style={{ position: 'relative' }}>
-        <Title lines={props.end.headline} accent={props.end.accent} accentColor={accentColor} size={reel ? 88 : 92} delay={8} />
-      </div>
-      <div style={{ position: 'relative', transform: `scale(${button})`, background: colors.brandDark, color: colors.cream, fontSize: 46, fontWeight: 700, padding: '26px 70px', borderRadius: 22 }}>
-        {props.end.button}
-      </div>
-    </AbsoluteFill>
-  )
-}
-
 export const ListingVideo = (props) => {
   const { scenes = [], frames = [], voice } = props
   if (!frames.length) return null
@@ -227,7 +149,7 @@ export const ListingVideo = (props) => {
   const starts = frames.map((_, i) => total(frames.slice(0, i + 1)) - frames[i])
   const all = [
     ...scenes.map((slide, i) => <SlideScene slide={slide} accentColor={accentColor} frames={frames[i]} />),
-    <EndScene props={props} accentColor={accentColor} />,
+    <EndCard appName={props.appName} logo={props.logo} lang={props.lang} accentColor={accentColor} {...props.end} />,
   ]
   const end = total(frames)
   const music = voice ? 0.14 : 0.4

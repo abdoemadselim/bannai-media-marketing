@@ -1,0 +1,126 @@
+{
+  "source": "659fc4df08aaf74a6ea95428f7d78227d54ac264",
+  "accepted": false,
+  "items": [
+    {
+      "item": {
+        "app": "Namaa BannAi",
+        "headline": [
+          "Bigger orders,",
+          "higher earnings."
+        ],
+        "subhead": "Ready-made bundles and offers inside your store.",
+        "benefits": [
+          "Quantity discounts",
+          "Frequently bought together",
+          "Add-on products",
+          "Discounts apply automatically"
+        ],
+        "chips": [
+          "Product page",
+          "Cart",
+          "Home"
+        ],
+        "labels": [
+          "Bought together",
+          "Quantity discount",
+          "Add-ons"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "app": "Namaa BannAi",
+        "headline": [
+          "Nine ways to grow",
+          "your cart value."
+        ],
+        "subhead": "Pick the offer type that fits your goal.",
+        "benefits": [
+          "Tiered quantity discounts",
+          "Upsell to a better product",
+          "Free gift with a progress bar",
+          "Cart recommendations"
+        ],
+        "labels": [
+          "Choose a bundle type"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "app": "Namaa BannAi",
+        "headline": [
+          "Let shoppers build",
+          "their own bundle."
+        ],
+        "subhead": "You set the products and reward. They choose.",
+        "benefits": [
+          "Products from your store",
+          "Number of pieces to pick",
+          "Discount on the cheapest item",
+          "Live preview before saving"
+        ],
+        "labels": [
+          "What shoppers see",
+          "Your settings"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "app": "Namaa BannAi",
+        "headline": [
+          "Your product sells,",
+          "add-ons grow the cart."
+        ],
+        "subhead": "Show matching products, added in one tap.",
+        "benefits": [
+          "Free or discounted add-ons",
+          "Live prices from your store",
+          "One button adds the bundle"
+        ],
+        "labels": [
+          "Add to your order",
+          "Bought together"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "app": "Namaa BannAi",
+        "headline": [
+          "Your colors,",
+          "your words."
+        ],
+        "subhead": "Widgets that match your store.",
+        "benefits": [
+          "Widget color",
+          "Card shape",
+          "Arabic and English titles",
+          "Mobile and desktop preview"
+        ],
+        "labels": [
+          "Colors and shape",
+          "Preview"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "app": "Namaa BannAi",
+        "headline": [
+          "Grow every order,",
+          "right in your store."
+        ],
+        "button": "Enable it on BannAi"
+      },
+      "ok": true
+    }
+  ]
+}

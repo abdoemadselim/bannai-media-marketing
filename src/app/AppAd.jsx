@@ -8,6 +8,7 @@ import { Headline } from '../components/Headline'
 import { MUSIC_FILE, SFX } from '../copy.mjs'
 import { colors, font, Fonts, heroBackground } from '../theme'
 import { BrowserFrame, PhoneFrame } from './frames'
+import { EndCard } from '../components/EndCard'
 
 // A data-driven ad for one standalone app: hook → one scene per feature (a
 // real screenshot) → end card with "Install on Salla". Everything comes from
@@ -162,52 +163,6 @@ const FeatureScene = ({ props, feature }) => {
   )
 }
 
-const EndScene = ({ props }) => {
-  const frame = useCurrentFrame()
-  const { fps } = useVideoConfig()
-  const { u } = useLayout()
-  const cta = spring({ frame: frame - 26, fps, config: { damping: 12 } })
-  const footer = interpolate(frame, [40, 60], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })
-  return (
-    <AbsoluteFill style={{ background: heroBackground, alignItems: 'center', justifyContent: 'center', gap: 56 * u, padding: 80 * u }}>
-      <Ambient />
-      <AppBadge props={props} scale={1.25} delay={4} />
-      <Headline
-        lines={props.endCard.headline}
-        accent={props.endCard.accent}
-        accentColor={Accent({ props })}
-        color={colors.cream}
-        delay={10}
-        style={{ fontSize: 88 * u }}
-      />
-      <div
-        style={{
-          ...font,
-          background: colors.cream,
-          color: colors.brand,
-          fontSize: 44 * u,
-          fontWeight: 700,
-          padding: `${26 * u}px ${60 * u}px`,
-          borderRadius: 20 * u,
-          boxShadow: '0 12px 30px rgba(20,39,28,0.35)',
-          transform: `scale(${cta})`,
-        }}
-      >
-        {props.endCard.button}
-      </div>
-      <div style={{ ...font, color: colors.cream, opacity: footer, textAlign: 'center' }}>
-        <div style={{ fontSize: 34 * u, direction: 'ltr' }}>{props.domain}</div>
-        {props.builtWith && (
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 * u, marginTop: 26 * u, fontSize: 26 * u, opacity: 0.75 }}>
-            {props.builtWith}
-            <Img src={staticFile('logo-light.svg')} style={{ height: 34 * u }} />
-          </div>
-        )}
-      </div>
-    </AbsoluteFill>
-  )
-}
-
 const TRANSITIONS = [slide({ direction: 'from-bottom' }), fade(), slide({ direction: 'from-right' })]
 
 export const AppAd = (props) => {
@@ -217,7 +172,7 @@ export const AppAd = (props) => {
   const scenes = [
     <HookScene props={props} />,
     ...props.features.map((feature) => <FeatureScene props={props} feature={feature} />),
-    <EndScene props={props} />,
+    <EndCard appName={props.appName} logo={props.logo} lang={props.lang} accentColor={props.accentColor} {...props.endCard} />,
   ]
   const hasVo = frames.some((_, i) => available[voFile(props, i)])
   return (

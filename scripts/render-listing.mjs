@@ -8,6 +8,7 @@ import { pathToFileURL } from 'node:url'
 import { join, resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { listingSlide, SLIDE } from './lib/listing-slide.mjs'
+import { reviewListingCopy } from './lib/review-script.mjs'
 
 const [slug, ...rest] = process.argv.slice(2)
 if (!slug) {
@@ -19,9 +20,17 @@ const root = resolve('.')
 const out = join('out', 'apps', slug)
 mkdirSync(out, { recursive: true })
 
+const langs = (opt.lang || 'ar,en').split(',')
+// Every language's text is checked for clarity before anything is rendered.
+for (const lang of langs) {
+  const dir = join('public', 'apps', slug)
+  const file = join(dir, `listing-${lang}.json`)
+  if (existsSync(file)) reviewListingCopy(JSON.parse(readFileSync(file, 'utf8')), dir, lang)
+}
+
 const browser = await chromium.launch()
 const page = await browser.newPage({ viewport: SLIDE, deviceScaleFactor: 2 })
-for (const lang of (opt.lang || 'ar,en').split(',')) {
+for (const lang of langs) {
   const file = join('public', 'apps', slug, `listing-${lang}.json`)
   if (!existsSync(file)) {
     console.warn(`skip ${lang}: ${file} not found`)

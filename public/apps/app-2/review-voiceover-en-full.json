@@ -1,0 +1,97 @@
+{
+  "source": "4ac18c41150dfd2b60eae0b4d6d1300ffb487eb9",
+  "accepted": false,
+  "items": [
+    {
+      "item": {
+        "line": "Want shoppers to order more? Namaa puts ready-made bundles and offers inside your store, including quantity discounts and add-ons, with discounts that apply automatically.",
+        "onScreen": [
+          "Namaa BannAi",
+          "Bigger orders,",
+          "higher earnings.",
+          "Ready-made bundles and offers inside your store.",
+          "Quantity discounts",
+          "Frequently bought together",
+          "Add-on products",
+          "Discounts apply automatically"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "line": "Choose from nine kinds of offers, from quantity discounts and upsells to free gifts and cart recommendations. Pick the one that fits your goal.",
+        "onScreen": [
+          "Namaa BannAi",
+          "Nine ways to grow",
+          "your cart value.",
+          "Pick the offer type that fits your goal.",
+          "Tiered quantity discounts",
+          "Upsell to a better product",
+          "Free gift with a progress bar",
+          "Cart recommendations"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "line": "Let shoppers build their own bundle: you set the products and the reward, they choose what they like, and you preview it all before saving.",
+        "onScreen": [
+          "Namaa BannAi",
+          "Let shoppers build",
+          "their own bundle.",
+          "You set the products and reward. They choose.",
+          "Products from your store",
+          "Number of pieces to pick",
+          "Discount on the cheapest item",
+          "Live preview before saving"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "line": "On the product page, offer free or discounted add-ons that shoppers add to the cart in a single tap.",
+        "onScreen": [
+          "Namaa BannAi",
+          "Your product sells,",
+          "add-ons grow the cart.",
+          "Show matching products, added in one tap.",
+          "Free or discounted add-ons",
+          "Live prices from your store",
+          "One button adds the bundle"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "line": "And everything matches your store's colors and wording, in Arabic and English.",
+        "onScreen": [
+          "Namaa BannAi",
+          "Your colors,",
+          "your words.",
+          "Widgets that match your store.",
+          "Widget color",
+          "Card shape",
+          "Arabic and English titles",
+          "Mobile and desktop preview"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "line": "Namaa BannAi. Enable it today from the BannAi marketplace.",
+        "onScreen": [
+          "Namaa BannAi",
+          "Grow every order,",
+          "right in your store.",
+          "Enable it on BannAi"
+        ]
+      },
+      "ok": true
+    }
+  ]
+}

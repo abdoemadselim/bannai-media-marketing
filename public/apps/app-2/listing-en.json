@@ -37,7 +37,7 @@
           "label": "Add-ons"
         }
       ],
-      "voiceover": "Want shoppers to order more? Namaa puts ready-made bundles inside your store: quantity discounts, add-ons, and discounts that apply automatically.",
+      "voiceover": "Want shoppers to order more? Namaa puts ready-made bundles and offers inside your store, including quantity discounts and add-ons, with discounts that apply automatically.",
       "reelVoiceover": "Help shoppers order more.",
       "reel": true
     },
@@ -75,7 +75,7 @@
       "benefits": [
         "Products from your store",
         "Number of pieces to pick",
-        "Discount on the cheapest",
+        "Discount on the cheapest item",
         "Live preview before saving"
       ],
       "chips": [],
@@ -94,7 +94,7 @@
           "h": 395
         }
       ],
-      "voiceover": "With build your own bundle, you set the products and the reward, shoppers choose what they like, and you preview it all before saving.",
+      "voiceover": "Let shoppers build their own bundle: you set the products and the reward, they choose what they like, and you preview it all before saving.",
       "reelVoiceover": "Shoppers build their own.",
       "reel": true
     },
