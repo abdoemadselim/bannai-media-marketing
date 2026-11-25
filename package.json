@@ -1,0 +1,31 @@
+{
+  "name": "bannai-video",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.js",
+    "audio": "node --env-file=.env.local scripts/generate-audio.mjs",
+    "render": "npm run render:ar && npm run render:en",
+    "render:ar": "remotion render src/index.js BannaiAd-ar out/bannai-ad-ar-4x5.mp4",
+    "render:en": "remotion render src/index.js BannaiAd-en out/bannai-ad-en-4x5.mp4",
+    "audio:seo": "node --env-file=.env.local scripts/generate-seo-sfx.mjs",
+    "render:seo": "npm run render:seo:ar && npm run render:seo:en",
+    "render:seo:ar": "remotion render src/index.js SeoStudio-ar out/bannai-seo-studio-ar-4x5.mp4",
+    "render:seo:en": "remotion render src/index.js SeoStudio-en out/bannai-seo-studio-en-4x5.mp4",
+    "render:film": "npm run render:film:ar && npm run render:film:en",
+    "render:film:ar": "remotion render src/index.js BannaiFilm-ar out/bannai-film-dark-ar-16x9.mp4",
+    "render:film:en": "remotion render src/index.js BannaiFilm-en out/bannai-film-dark-en-16x9.mp4",
+    "render:posters": "bash scripts/render-posters.sh",
+    "render:app": "node scripts/render-app.mjs",
+    "audio:app": "node --env-file=.env.local scripts/generate-app-audio.mjs"
+  },
+  "dependencies": {
+    "@elevenlabs/elevenlabs-js": "^2.79.0",
+    "@remotion/cli": "4.0.242",
+    "@remotion/media-utils": "4.0.242",
+    "@remotion/transitions": "4.0.242",
+    "playwright": "^1.65.1",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.242"
+  }
+}

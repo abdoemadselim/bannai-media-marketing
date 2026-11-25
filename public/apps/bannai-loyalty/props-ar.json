@@ -1,0 +1,68 @@
+{
+  "slug": "bannai-loyalty",
+  "logo": "apps/bannai-loyalty/logo.svg",
+  "domain": "loyalty.bannai.tech",
+  "voiceover": false,
+  "lang": "ar",
+  "appName": "ولاء بناي",
+  "tagline": "نقاط ومكافآت لعملاء متجرك",
+  "builtWith": "صُنع بـ",
+  "illustrative": "مثال توضيحي ببيانات افتراضية",
+  "hook": {
+    "headline": [
+      "عميلك يشتري مرة،",
+      "وما يرجع؟"
+    ],
+    "accent": "وما يرجع؟"
+  },
+  "features": [
+    {
+      "headline": [
+        "نافذة ولاء",
+        "داخل متجرك."
+      ],
+      "accent": "داخل متجرك.",
+      "caption": "رصيد العميل ومكافآته بألوان متجرك",
+      "chip": "نافذة المتجر",
+      "screenshot": "apps/bannai-loyalty/01-desktop.png"
+    },
+    {
+      "headline": [
+        "مكافآت تصير",
+        "كوبونًا تلقائيًا."
+      ],
+      "accent": "كوبونًا تلقائيًا.",
+      "caption": "خصم أو شحن مجاني أو منتج هدية",
+      "chip": "المكافآت",
+      "screenshot": "apps/bannai-loyalty/02-desktop.png"
+    },
+    {
+      "headline": [
+        "نقاط كل عميل",
+        "طلب بطلب."
+      ],
+      "accent": "طلب بطلب.",
+      "caption": "تُضاف مع كل طلب وتُسحب عند الإلغاء",
+      "chip": "النقاط",
+      "screenshot": "apps/bannai-loyalty/03-desktop.png"
+    },
+    {
+      "headline": [
+        "تعرف أثر",
+        "برنامجك."
+      ],
+      "accent": "برنامجك.",
+      "caption": "الأعضاء والمكافآت ونسبة الضغط",
+      "chip": "التقارير",
+      "screenshot": "apps/bannai-loyalty/04-desktop.png"
+    }
+  ],
+  "endCard": {
+    "headline": [
+      "خلّ عميلك يرجع،",
+      "ثبّته من سلة."
+    ],
+    "accent": "من سلة.",
+    "button": "ثبّت من سلة"
+  }
+}

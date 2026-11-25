@@ -1,0 +1,40 @@
+// Renders an app's marketplace listing slide(s) to PNG, locally.
+//   node scripts/render-listing.mjs <slug> [--lang=ar,en]
+// Reads public/apps/<slug>/listing-<lang>.json (see listing-slide.mjs for the
+// shape; screenshots sit next to it) and writes out/apps/<slug>/.
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { pathToFileURL } from 'node:url'
+import { join, resolve } from 'node:path'
+import { chromium } from 'playwright'
+import { listingSlide, SLIDE } from './lib/listing-slide.mjs'
+
+const [slug, ...rest] = process.argv.slice(2)
+if (!slug) {
+  console.error('usage: node scripts/render-listing.mjs <slug> [--lang=ar,en]')
+  process.exit(1)
+}
+const opt = Object.fromEntries(rest.map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true] }))
+const root = resolve('.')
+const out = join('out', 'apps', slug)
+mkdirSync(out, { recursive: true })
+
+const browser = await chromium.launch()
+const page = await browser.newPage({ viewport: SLIDE, deviceScaleFactor: 2 })
+for (const lang of (opt.lang || 'ar,en').split(',')) {
+  const file = join('public', 'apps', slug, `listing-${lang}.json`)
+  if (!existsSync(file)) {
+    console.warn(`skip ${lang}: ${file} not found`)
+    continue
+  }
+  const listing = JSON.parse(readFileSync(file, 'utf8'))
+  // From a file:// page, so the screenshots and fonts (file:// URLs) are allowed to load.
+  const html = join(mkdtempSync(join(tmpdir(), 'listing-')), 'slide.html')
+  writeFileSync(html, listingSlide(root, listing))
+  await page.goto(pathToFileURL(html).href, { waitUntil: 'load' })
+  await page.evaluate(() => document.fonts.ready)
+  const target = join(out, `${slug}-listing-${lang}.png`)
+  await page.screenshot({ path: target })
+  console.log(target)
+}
+await browser.close()

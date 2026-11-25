@@ -1,0 +1,165 @@
+import { SFX as BASE_SFX } from '../copy.mjs'
+
+export const SEO_SCENE_KEYS = ['hook', 'describe', 'build', 'health', 'optimize', 'endCard']
+
+export const seoCopy = {
+  ar: {
+    dir: 'rtl',
+    locale: 'ar-SA',
+    hook: {
+      headline: ['منتجاتك مختفية', 'في نتائج Google؟'],
+      accent: 'Google؟',
+      query: 'عطر عود فاخر',
+      results: ['متجر العطور الكبير', 'عالم العود', 'بيت البخور'],
+      product: 'عطر العود الملكي',
+      page: 'الصفحة ٣ في Google',
+      issues: ['لا يوجد عنوان SEO', 'لا يوجد وصف للصفحة', 'صور بلا نص بديل', 'رابط غير واضح'],
+    },
+    describe: {
+      headline: ['صِف التطبيق', 'الذي تحتاجه.'],
+      accent: 'تحتاجه.',
+      prompt: 'ابنِ لي «استوديو SEO» يحسّن ظهور منتجاتي في Google بالذكاء الاصطناعي',
+      button: 'أنشئ تطبيقي',
+      chips: ['درجة صحة SEO', 'اقتراحات بالذكاء الاصطناعي', 'تحسين جماعي'],
+    },
+    build: {
+      headline: ['بنّاي يبنيه', 'أمام عينيك.'],
+      accent: 'أمام عينيك.',
+      builder: 'بنّاي · المنشئ',
+      preview: 'معاينة',
+      tasks: ['قراءة المنتجات والصور من سلة', 'حساب درجة SEO لكل منتج', 'ربط اقتراحات الذكاء الاصطناعي', 'تصميم واجهة الاستوديو'],
+      noCode: 'بلا كود',
+    },
+    app: {
+      name: 'استوديو SEO',
+      tabs: ['لوحة الصحة', 'المنتجات', 'تحسين جماعي', 'السجل'],
+    },
+    health: {
+      headline: ['صحة SEO لمتجرك', 'في لمحة.'],
+      accent: 'في لمحة.',
+      scoreLabel: 'درجة SEO',
+      score: 64,
+      stats: [
+        { label: 'بلا عنوان SEO', value: 23 },
+        { label: 'بلا وصف', value: 31 },
+        { label: 'صور بلا نص بديل', value: 57 },
+      ],
+      fixTitle: 'أهم ما يجب إصلاحه',
+      fixes: [
+        { name: 'عطر العود الملكي', score: 32, icon: '🧴' },
+        { name: 'بخور المسك الأبيض', score: 41, icon: '🪔' },
+        { name: 'دهن عود كمبودي', score: 48, icon: '💧' },
+      ],
+      fix: 'حسّن',
+    },
+    optimize: {
+      headline: ['الذكاء الاصطناعي يكتب،', 'وأنت تحفظ.'],
+      accent: 'وأنت تحفظ.',
+      product: 'عطر العود الملكي',
+      suggest: '✨ اقترح بالذكاء الاصطناعي',
+      fields: { title: 'عنوان الصفحة', description: 'وصف الصفحة', slug: 'رابط الصفحة' },
+      title: 'عطر العود الملكي | عطر عود فاخر يدوم طويلًا',
+      description: 'عطر عود ملكي فاخر بثبات يدوم ٢٤ ساعة، بمكونات طبيعية وتغليف هدية مجاني. اطلبه الآن.',
+      slug: 'royal-oud-perfume',
+      domain: 'oudhouse.store',
+      googlePreview: 'معاينة Google',
+      save: 'احفظ في متجري',
+      saved: 'تم الحفظ في سلة ✓',
+    },
+    endCard: {
+      headline: ['متجرك يستحق', 'الصفحة الأولى.'],
+      accent: 'الصفحة الأولى.',
+      button: 'ابنِ تطبيقك الآن ←',
+      site: 'bannai.tech',
+    },
+  },
+  en: {
+    dir: 'ltr',
+    locale: 'en-US',
+    hook: {
+      headline: ['Invisible', 'on Google?'],
+      accent: 'on Google?',
+      query: 'luxury oud perfume',
+      results: ['Big Perfume Store', 'World of Oud', 'The Bakhoor House'],
+      product: 'Royal Oud Perfume',
+      page: 'Page 3 on Google',
+      issues: ['No SEO title', 'No meta description', 'Images without alt text', 'Messy URL'],
+    },
+    describe: {
+      headline: ['Describe the app', 'you need.'],
+      accent: 'you need.',
+      prompt: 'Build me an SEO Studio that gets my products ranking on Google with AI',
+      button: 'Build my app',
+      chips: ['SEO health score', 'AI suggestions', 'Bulk optimize'],
+    },
+    build: {
+      headline: ['BannAi builds it', 'before your eyes.'],
+      accent: 'before your eyes.',
+      builder: 'BannAi · Builder',
+      preview: 'Preview',
+      tasks: ['Reading products & images from Salla', 'Scoring SEO for every product', 'Wiring up AI suggestions', 'Designing the studio'],
+      noCode: 'Zero code',
+    },
+    app: {
+      name: 'SEO Studio',
+      tabs: ['Health', 'Products', 'Bulk optimize', 'History'],
+    },
+    health: {
+      headline: ["Your store's SEO", 'at a glance.'],
+      accent: 'at a glance.',
+      scoreLabel: 'SEO score',
+      score: 64,
+      stats: [
+        { label: 'No SEO title', value: 23 },
+        { label: 'No description', value: 31 },
+        { label: 'Images without alt', value: 57 },
+      ],
+      fixTitle: 'Top fixes',
+      fixes: [
+        { name: 'Royal Oud Perfume', score: 32, icon: '🧴' },
+        { name: 'White Musk Bakhoor', score: 41, icon: '🪔' },
+        { name: 'Cambodian Oud Oil', score: 48, icon: '💧' },
+      ],
+      fix: 'Fix',
+    },
+    optimize: {
+      headline: ['AI writes it.', 'You hit save.'],
+      accent: 'You hit save.',
+      product: 'Royal Oud Perfume',
+      suggest: '✨ Suggest with AI',
+      fields: { title: 'Page title', description: 'Meta description', slug: 'URL' },
+      title: 'Royal Oud Perfume | Long-Lasting Luxury Oud',
+      description: 'Luxury royal oud that lasts 24 hours. Natural ingredients, free gift wrapping and fast delivery. Order yours today.',
+      slug: 'royal-oud-perfume',
+      domain: 'oudhouse.store',
+      googlePreview: 'Google preview',
+      save: 'Save to my store',
+      saved: 'Saved to Salla ✓',
+    },
+    endCard: {
+      headline: ['Your store belongs', 'on page one.'],
+      accent: 'on page one.',
+      button: 'Build your app →',
+      site: 'bannai.tech',
+    },
+  },
+}
+
+export const SEO_SFX = {
+  ...BASE_SFX,
+  sparkle: {
+    file: 'audio/sfx/sparkle.mp3',
+    prompt: 'Magical AI shimmer, quick rising glittery sparkle chime, clean modern UI sound',
+    seconds: 1.2,
+  },
+  rise: {
+    file: 'audio/sfx/rise.mp3',
+    prompt: 'Short upbeat rising synth tone as a score meter fills up, clean, positive, modern UI',
+    seconds: 1.5,
+  },
+  success: {
+    file: 'audio/sfx/success.mp3',
+    prompt: 'Bright satisfying success confirmation, two quick rising bell notes, modern app UI',
+    seconds: 1,
+  },
+}

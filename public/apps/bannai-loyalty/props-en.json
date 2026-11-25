@@ -1,0 +1,68 @@
+{
+  "slug": "bannai-loyalty",
+  "logo": "apps/bannai-loyalty/logo.svg",
+  "domain": "loyalty.bannai.tech",
+  "voiceover": false,
+  "lang": "en",
+  "appName": "Bannai Loyalty",
+  "tagline": "Points and rewards for your store's customers",
+  "builtWith": "Built with",
+  "illustrative": "Illustrative example with sample data",
+  "hook": {
+    "headline": [
+      "One order,",
+      "and they're gone?"
+    ],
+    "accent": "they're gone?"
+  },
+  "features": [
+    {
+      "headline": [
+        "A loyalty widget",
+        "in your store."
+      ],
+      "accent": "in your store.",
+      "caption": "Balance and rewards, in your store's colors",
+      "chip": "Store widget",
+      "screenshot": "apps/bannai-loyalty/01-desktop.png"
+    },
+    {
+      "headline": [
+        "Rewards that turn",
+        "into coupons."
+      ],
+      "accent": "into coupons.",
+      "caption": "A discount, free shipping or a gift",
+      "chip": "Rewards",
+      "screenshot": "apps/bannai-loyalty/02-desktop.png"
+    },
+    {
+      "headline": [
+        "Points for every",
+        "single order."
+      ],
+      "accent": "single order.",
+      "caption": "Added per order, taken back on cancel",
+      "chip": "Points",
+      "screenshot": "apps/bannai-loyalty/03-desktop.png"
+    },
+    {
+      "headline": [
+        "See what your",
+        "program does."
+      ],
+      "accent": "program does.",
+      "caption": "Members, rewards redeemed, clicks",
+      "chip": "Reports",
+      "screenshot": "apps/bannai-loyalty/04-desktop.png"
+    }
+  ],
+  "endCard": {
+    "headline": [
+      "Bring them back.",
+      "Install from Salla."
+    ],
+    "accent": "Install from Salla.",
+    "button": "Install on Salla"
+  }
+}
