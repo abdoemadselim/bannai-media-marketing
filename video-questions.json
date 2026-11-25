@@ -1,0 +1,30 @@
+[
+  {
+    "id": "voice",
+    "header": "Voice",
+    "question": "Should the video have a voiceover? (Voice uses ElevenLabs credits.)",
+    "options": [
+      { "value": false, "label": "No voice", "description": "Music and on-screen text only." },
+      { "value": true, "label": "With voice", "description": "Narrated by ElevenLabs; Arabic is فصحى with full تشكيل." }
+    ]
+  },
+  {
+    "id": "format",
+    "header": "Length",
+    "question": "A short reel or a full explainer?",
+    "options": [
+      { "value": "reel", "label": "Short reel", "description": "About 18 seconds, vertical 9:16, three highlights." },
+      { "value": "full", "label": "Full explainer", "description": "About 1 minute, landscape 16:9, every feature with its benefits." }
+    ]
+  },
+  {
+    "id": "languages",
+    "header": "Language",
+    "question": "Which languages?",
+    "options": [
+      { "value": ["ar"], "label": "Arabic", "description": "Arabic only." },
+      { "value": ["en"], "label": "English", "description": "English text; the app screens stay as captured." },
+      { "value": ["ar", "en"], "label": "Both", "description": "One video per language." }
+    ]
+  }
+]

@@ -36,7 +36,10 @@
           "src": "apps/app-2/addons.png",
           "label": "Add-ons"
         }
-      ]
+      ],
+      "voiceover": "Want shoppers to order more? Namaa puts ready-made bundles inside your store: quantity discounts, add-ons, and discounts that apply automatically.",
+      "reelVoiceover": "Help shoppers order more.",
+      "reel": true
     },
     {
       "headline": [
@@ -58,7 +61,9 @@
           "src": "apps/app-2/types.png",
           "label": "Choose a bundle type"
         }
-      ]
+      ],
+      "voiceover": "Choose from nine kinds of offers, from quantity discounts and upsells to free gifts and cart recommendations. Pick the one that fits your goal.",
+      "reelVoiceover": "Nine kinds of offers."
     },
     {
       "headline": [
@@ -88,7 +93,10 @@
           "w": 593,
           "h": 395
         }
-      ]
+      ],
+      "voiceover": "With build your own bundle, you set the products and the reward, shoppers choose what they like, and you preview it all before saving.",
+      "reelVoiceover": "Shoppers build their own.",
+      "reel": true
     },
     {
       "headline": [
@@ -113,7 +121,10 @@
           "src": "apps/app-2/together.png",
           "label": "Bought together"
         }
-      ]
+      ],
+      "voiceover": "On the product page, offer free or discounted add-ons that shoppers add to the cart in a single tap.",
+      "reelVoiceover": "Add-ons in one tap.",
+      "reel": true
     },
     {
       "headline": [
@@ -139,7 +150,18 @@
           "src": "apps/app-2/quantity.png",
           "label": "Preview"
         }
-      ]
+      ],
+      "voiceover": "And everything matches your store's colors and wording, in Arabic and English.",
+      "reelVoiceover": "Your colors, your words."
     }
-  ]
+  ],
+  "end": {
+    "headline": [
+      "Grow every order,",
+      "right in your store."
+    ],
+    "accent": "right in your store.",
+    "button": "Enable it on BannAi",
+    "voiceover": "Namaa BannAi. Enable it today from the BannAi marketplace."
+  }
 }

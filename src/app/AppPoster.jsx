@@ -101,7 +101,6 @@ export const AppPoster = (props) => {
         </div>
         <div style={{ fontSize: 28 * u, opacity: 0.85, direction: 'ltr' }}>{props.domain}</div>
       </div>
-      {props.illustrative && <div style={{ fontSize: 20 * u, opacity: 0.6 }}>{props.illustrative}</div>}
     </AbsoluteFill>
   )
 }

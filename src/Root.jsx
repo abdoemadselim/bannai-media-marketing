@@ -9,6 +9,8 @@ import { FilmAd, calculateFilmMetadata, FILM_TOTAL_FRAMES } from './film/FilmAd'
 import { AppAd, appAdFrames, calculateAppAdMetadata } from './app/AppAd'
 import { AppPoster } from './app/AppPoster'
 import appExample from './app/example.json'
+import { ListingVideo, calculateListingMetadata } from './listing/ListingVideo'
+import listingExample from '../public/apps/app-2/listing-ar.json'
 
 // One standalone app's ad and posters, driven by --props (salla-standalone skill).
 const APP_FORMATS = [
@@ -56,6 +58,22 @@ export const RemotionRoot = () => (
         width={1920}
         height={1080}
         durationInFrames={FILM_TOTAL_FRAMES}
+      />
+    ))}
+    {[
+      { format: 'reel', width: 1080, height: 1920 },
+      { format: 'full', width: 1920, height: 1080 },
+    ].map((f) => (
+      <Composition
+        key={f.format}
+        id={`Listing-${f.format}`}
+        component={ListingVideo}
+        defaultProps={{ ...listingExample, format: f.format, voice: null }}
+        calculateMetadata={calculateListingMetadata}
+        fps={FPS}
+        width={f.width}
+        height={f.height}
+        durationInFrames={FPS}
       />
     ))}
     {APP_FORMATS.map((f) => (

@@ -26,4 +26,9 @@ Ads, posters and marketplace listing images for BannAi apps. Everything runs loc
 4. **Render**: `node scripts/render-listing.mjs <slug> --lang=ar,en` → `out/apps/<slug>/<slug>-listing-<lang>.png`.
 5. **Check** the PNGs, adjust crops and copy, and render again.
 
-Videos and posters: `node scripts/render-app.mjs <slug>` (see the `salla-standalone` skill).
+## Video for an app
+
+`npm run video -- <slug>`, after answering the questions in `video-questions.json` (voice or not,
+short reel or 1-minute explainer, language). Claude asks them first: see `.claude/skills/app-video/SKILL.md`.
+
+Salla standalone ads and posters: `node scripts/render-app.mjs <slug>` (see the `salla-standalone` skill).
