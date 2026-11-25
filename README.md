@@ -28,6 +28,16 @@ Ads, posters and marketplace listing images for BannAi apps. Everything runs loc
 4. **Render**: `node scripts/render-listing.mjs <slug> --lang=ar,en` → `out/apps/<slug>/<slug>-listing-<lang>.png`.
 5. **Check** the PNGs, adjust crops and copy, and render again.
 
+## Card cover and uploading
+
+`node scripts/render-cover.mjs <slug>` writes `out/apps/<slug>/<slug>-cover.jpg` (3200 × 1040), the
+wide cover on the app's marketplace card: the first slide's UI pieces, no added text
+(`cover.crops` in the listing file picks others).
+
+Upload in the BannAi admin panel, on the app's page: the cover under "Card cover", the slide PNGs and
+videos under "Images and video" (one set per language, 12 files, MP4 up to 50 MB), and the name,
+description and logo above them.
+
 ## Video for an app
 
 `npm run video -- <slug>`, after answering the questions in `video-questions.json` (voice or not,

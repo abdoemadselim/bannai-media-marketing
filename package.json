@@ -16,6 +16,7 @@
     "render:film:en": "remotion render src/index.js BannaiFilm-en out/bannai-film-dark-en-16x9.mp4",
     "render:posters": "bash scripts/render-posters.sh",
     "render:app": "node scripts/render-app.mjs",
+    "cover": "node scripts/render-cover.mjs",
     "video": "node --env-file-if-exists=.env.local scripts/render-video.mjs",
     "audio:app": "node --env-file=.env.local scripts/generate-app-audio.mjs"
   },
