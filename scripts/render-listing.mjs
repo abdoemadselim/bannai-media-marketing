@@ -28,13 +28,18 @@ for (const lang of (opt.lang || 'ar,en').split(',')) {
     continue
   }
   const listing = JSON.parse(readFileSync(file, 'utf8'))
-  // From a file:// page, so the screenshots and fonts (file:// URLs) are allowed to load.
-  const html = join(mkdtempSync(join(tmpdir(), 'listing-')), 'slide.html')
-  writeFileSync(html, listingSlide(root, listing))
-  await page.goto(pathToFileURL(html).href, { waitUntil: 'load' })
-  await page.evaluate(() => document.fonts.ready)
-  const target = join(out, `${slug}-listing-${lang}.png`)
-  await page.screenshot({ path: target })
-  console.log(target)
+  // `slides` makes a gallery: each entry overrides the shared fields.
+  const slides = listing.slides ? listing.slides.map((slide) => ({ ...listing, ...slide })) : [listing]
+  for (const [i, slide] of slides.entries()) {
+    // From a file:// page, so the screenshots and fonts (file:// URLs) are allowed to load.
+    const html = join(mkdtempSync(join(tmpdir(), 'listing-')), 'slide.html')
+    writeFileSync(html, listingSlide(root, slide))
+    await page.goto(pathToFileURL(html).href, { waitUntil: 'load' })
+    await page.evaluate(() => document.fonts.ready)
+    const suffix = listing.slides ? `-${i + 1}` : ''
+    const target = join(out, `${slug}-listing-${lang}${suffix}.png`)
+    await page.screenshot({ path: target })
+    console.log(target)
+  }
 }
 await browser.close()

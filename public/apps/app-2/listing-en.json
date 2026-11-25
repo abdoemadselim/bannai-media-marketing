@@ -1,0 +1,145 @@
+{
+  "lang": "en",
+  "appName": "Namaa BannAi",
+  "logo": "apps/app-2/logo.png",
+  "accentColor": "#f3b55f",
+  "slides": [
+    {
+      "headline": [
+        "Bigger orders,",
+        "higher earnings."
+      ],
+      "accent": "higher earnings.",
+      "subhead": "Ready-made bundles and offers inside your store.",
+      "benefits": [
+        "Quantity discounts",
+        "Frequently bought together",
+        "Add-on products",
+        "Discounts apply automatically"
+      ],
+      "chips": [
+        "Product page",
+        "Cart",
+        "Home"
+      ],
+      "columns": 2,
+      "crops": [
+        {
+          "src": "apps/app-2/together.png",
+          "label": "Bought together"
+        },
+        {
+          "src": "apps/app-2/quantity.png",
+          "label": "Quantity discount"
+        },
+        {
+          "src": "apps/app-2/addons.png",
+          "label": "Add-ons"
+        }
+      ]
+    },
+    {
+      "headline": [
+        "Nine ways to grow",
+        "your cart value."
+      ],
+      "accent": "cart value.",
+      "subhead": "Pick the offer type that fits your goal.",
+      "benefits": [
+        "Tiered quantity discounts",
+        "Upsell to a better product",
+        "Free gift with a progress bar",
+        "Cart recommendations"
+      ],
+      "chips": [],
+      "columns": 1,
+      "crops": [
+        {
+          "src": "apps/app-2/types.png",
+          "label": "Choose a bundle type"
+        }
+      ]
+    },
+    {
+      "headline": [
+        "Let shoppers build",
+        "their own bundle."
+      ],
+      "accent": "their own bundle.",
+      "subhead": "You set the products and reward. They choose.",
+      "benefits": [
+        "Products from your store",
+        "Number of pieces to pick",
+        "Discount on the cheapest",
+        "Live preview before saving"
+      ],
+      "chips": [],
+      "columns": 2,
+      "crops": [
+        {
+          "src": "apps/app-2/build-set.png",
+          "label": "What shoppers see"
+        },
+        {
+          "src": "apps/app-2/settings.png",
+          "label": "Your settings",
+          "x": 400,
+          "y": 580,
+          "w": 593,
+          "h": 395
+        }
+      ]
+    },
+    {
+      "headline": [
+        "Your product sells,",
+        "add-ons grow the cart."
+      ],
+      "accent": "grow the cart.",
+      "subhead": "Show matching products, added in one tap.",
+      "benefits": [
+        "Free or discounted add-ons",
+        "Live prices from your store",
+        "One button adds the bundle"
+      ],
+      "chips": [],
+      "columns": 2,
+      "crops": [
+        {
+          "src": "apps/app-2/addons.png",
+          "label": "Add to your order"
+        },
+        {
+          "src": "apps/app-2/together.png",
+          "label": "Bought together"
+        }
+      ]
+    },
+    {
+      "headline": [
+        "Your colors,",
+        "your words."
+      ],
+      "accent": "your words.",
+      "subhead": "Widgets that match your store.",
+      "benefits": [
+        "Widget color",
+        "Card shape",
+        "Arabic and English titles",
+        "Mobile and desktop preview"
+      ],
+      "chips": [],
+      "columns": 2,
+      "crops": [
+        {
+          "src": "apps/app-2/appearance.png",
+          "label": "Colors and shape"
+        },
+        {
+          "src": "apps/app-2/quantity.png",
+          "label": "Preview"
+        }
+      ]
+    }
+  ]
+}

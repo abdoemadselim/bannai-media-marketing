@@ -7,7 +7,7 @@ import { imageSize } from './image-size.mjs'
 
 export const SLIDE = { width: 1600, height: 900 }
 
-const COLLAGE = { width: 920, gap: 24, pad: 40 }
+const COLLAGE = { width: 920, gap: 44, pad: 40 }
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 const fileUrl = (...parts) => pathToFileURL(join(...parts)).href
 
@@ -19,34 +19,43 @@ const fonts = (root) =>
     )
     .join('')
 
-// Two columns of cards; each card's height follows its crop's aspect ratio,
-// and a column that would overflow the slide shrinks to fit.
-function layout(crops) {
-  const cols = [[], []]
-  const heights = [0, 0]
-  const colWidth = (COLLAGE.width - COLLAGE.pad * 2 - COLLAGE.gap) / 2
+// Cards go into one or two columns (`columns`, default 2). A card's height
+// follows its crop; a column that would overflow shrinks to fit, and a crop is
+// never blown up past MAX_UPSCALE (it would blur).
+const MAX_UPSCALE = 0.75 // CSS px per image px; the slide renders at 2x
+function layout(crops, columns) {
+  const count = Math.min(columns, crops.length)
+  const cols = Array.from({ length: count }, () => [])
+  const heights = Array(count).fill(0)
+  const colWidth = (COLLAGE.width - COLLAGE.pad * 2 - COLLAGE.gap * (count - 1)) / count
   for (const crop of crops) {
-    const i = heights[0] <= heights[1] ? 0 : 1
-    const h = (colWidth * crop.h) / crop.w
-    cols[i].push({ ...crop, cardHeight: h })
-    heights[i] += h + COLLAGE.gap
+    const i = heights.indexOf(Math.min(...heights))
+    const width = Math.min(colWidth, crop.w * MAX_UPSCALE)
+    const height = (width * crop.h) / crop.w
+    cols[i].push({ ...crop, cardWidth: width, cardHeight: height })
+    heights[i] += height + COLLAGE.gap
   }
-  const room = SLIDE.height - COLLAGE.pad * 2
   return cols.map((col, i) => {
-    const total = heights[i] - COLLAGE.gap
-    const fit = total > room ? room / total : 1
-    return col.map((card) => ({ ...card, cardWidth: colWidth * fit, cardHeight: card.cardHeight * fit }))
+    const gaps = COLLAGE.gap * (col.length - 1)
+    const fit = Math.min(1, (SLIDE.height - COLLAGE.pad * 2 - gaps) / (heights[i] - COLLAGE.gap - gaps))
+    return col.map((card) => ({ ...card, cardWidth: card.cardWidth * fit, cardHeight: card.cardHeight * fit }))
   })
 }
 
+// A crop without a box is the whole image.
+const boxed = (root, crop) => {
+  const { width, height } = imageSize(join(root, 'public', crop.src))
+  return { x: 0, y: 0, w: width, h: height, ...crop, imageWidth: width }
+}
+
 function card(root, crop) {
-  const file = join(root, 'public', crop.src)
-  const { width: imgW } = imageSize(file)
   const scale = crop.cardWidth / crop.w
-  return `<figure class="card" style="width:${crop.cardWidth}px;height:${crop.cardHeight}px">
-    <img src="${fileUrl(file)}" style="width:${imgW * scale}px;left:${-crop.x * scale}px;top:${-crop.y * scale}px">
-    ${crop.label ? `<figcaption class="tag">${esc(crop.label)}</figcaption>` : ''}
-  </figure>`
+  return `<div class="slot">
+    <figure class="card" style="width:${crop.cardWidth}px;height:${crop.cardHeight}px">
+      <img src="${fileUrl(root, 'public', crop.src)}" style="width:${crop.imageWidth * scale}px;left:${-crop.x * scale}px;top:${-crop.y * scale}px">
+    </figure>
+    ${crop.label ? `<span class="tag">${esc(crop.label)}</span>` : ''}
+  </div>`
 }
 
 const mark = (line, accent) => {
@@ -58,7 +67,8 @@ const mark = (line, accent) => {
 export function listingSlide(root, listing) {
   const rtl = listing.lang === 'ar'
   const accent = listing.accentColor || '#f3b55f'
-  const columns = layout(listing.crops)
+  const crops = listing.crops.map((c) => boxed(root, c))
+  const columns = layout(crops, listing.columns || 2)
     .map((col) => `<div class="col">${col.map((c) => card(root, c)).join('')}</div>`)
     .join('')
   const benefits = listing.benefits.map((b) => `<li><i>✓</i>${esc(b)}</li>`).join('')
@@ -86,7 +96,8 @@ li i{flex:none;width:30px;height:30px;border-radius:50%;background:${accent};col
 .col{display:flex;flex-direction:column;gap:${COLLAGE.gap}px;align-items:center}
 .card{position:relative;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 18px 50px rgba(20,39,28,.16),0 2px 6px rgba(20,39,28,.06)}
 .card img{position:absolute;max-width:none}
-.tag{position:absolute;top:0;inset-inline-end:0;background:#14271c;color:#fbf7f0;font-size:20px;font-weight:700;padding:7px 18px;border-end-start-radius:16px}
+.slot{position:relative}
+.tag{position:absolute;top:-28px;inset-inline-start:22px;white-space:nowrap;background:#14271c;color:#fbf7f0;font-size:19px;font-weight:700;padding:5px 16px;border-radius:10px;box-shadow:0 6px 16px rgba(20,39,28,.22)}
 </style></head><body>
 <section class="copy">
   <div class="brand"><img src="${fileUrl(root, 'public', listing.logo)}"><span>${esc(listing.appName)}</span></div>

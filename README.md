@@ -8,13 +8,21 @@ Ads, posters and marketplace listing images for BannAi apps. Everything runs loc
    writes `public/apps/<slug>/NN-desktop.png` (2x) and `capture.json` (per shot, the cards,
    tables and dialogs worth cropping, in screenshot pixels). For an app behind login, run once
    with `--profile=.profile --headed`, sign in, then reuse `--profile=.profile`.
+   **Apps embedded in BannAi** (`app.bannai.tech/apps/<slug>/view`) can't be opened by the script.
+   Capture them with Claude in Chrome instead: scale the app iframe with CSS
+   (`position:fixed; width:innerWidth/s; transform:scale(s)`, s about 1.5-2) so it renders sharp,
+   then `zoom` each component with `save_to_disk` and copy the files into `public/apps/<slug>/`.
+   Move the pointer away first. Only look: cancel editors, never save, toggle or delete.
 2. **Look**: open the app in the browser and read the screenshots. The screens must show
    illustrative data that looks real (never a merchant's); if they don't, seed sample data in the app first.
 3. **Write** `public/apps/<slug>/listing-<lang>.json` (see `public/apps/bannai-loyalty/listing-ar.json`):
    2-line `headline` with an `accent` phrase from it, a `subhead`, 4 `benefits`, up to 3 `chips`,
-   and 2-3 `crops` (`src`, `x`, `y`, `w`, `h` in image pixels, a short `label`). Prefer tight
-   crops of one component: text must stay readable at about 430px wide. Leave ~60px of top padding
-   for the label tag. Write `ar` and `en`.
+   and 1-3 `crops` (`src`, a short `label`, and optionally an `x`, `y`, `w`, `h` box in image pixels; without it the whole image is used). `columns: 1` gives a wide crop the full collage; a `slides` array makes a gallery. Prefer tight
+   crops of one component: text must stay readable at about 430px wide. Write `ar` and `en`.
+   **No real people.** If product photos show people, list each photo's box in
+   `public/apps/<slug>/replace.json` and run `node scripts/replace-art.mjs <slug>` to paste
+   illustrations from `public/art/` over them (add an SVG there when none fits). Check at full size
+   that no edge of a photo is left.
 4. **Render**: `node scripts/render-listing.mjs <slug> --lang=ar,en` → `out/apps/<slug>/<slug>-listing-<lang>.png`.
 5. **Check** the PNGs, adjust crops and copy, and render again.
 
