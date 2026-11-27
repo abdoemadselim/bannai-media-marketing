@@ -5,7 +5,7 @@
     "header": "Length",
     "question": "A short reel, a long video, or both?",
     "options": [
-      { "value": "reel", "label": "Reel", "description": "About 18 seconds, vertical 9:16, three highlights." },
+      { "value": "reel", "label": "Reel", "description": "About 25 seconds, vertical 9:16, three highlights." },
       { "value": "full", "label": "Long video", "description": "About 1 minute, landscape 16:9, every feature with its benefits." },
       { "value": "both", "label": "Both", "description": "A reel and a long video." }
     ],

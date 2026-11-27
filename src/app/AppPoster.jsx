@@ -4,7 +4,7 @@ import { Ambient } from '../components/Ambient'
 import { font, Fonts, lookOf } from '../theme'
 import { BrowserFrame, PhoneFrame } from './frames'
 import { DrawnCollage } from '../listing/ListingVideo'
-import { drawnPieces } from '../../scripts/lib/pieces.mjs'
+import { drawnPieces, WIDE } from '../../scripts/lib/pieces.mjs'
 
 // A still poster for one standalone app, from the same props as AppAd.
 // `poster` 0 is the hero (hook headline + the first feature's drawn cards); 1..n are the
@@ -46,8 +46,34 @@ const Lines = ({ lines, accent, accentColor }) =>
     </div>
   ))
 
+// Poster-only tweaks to the drawn cards: a row's sub line keeps its line breaks ("\n" in the file
+// starts a new line), and `.stack` (one card plus a full-width notice) stacks them in one column at a
+// card's width instead of leaving the card in half of a two-column grid.
+const posterCss = `
+.poster-pieces .piece .rt span{white-space:pre-line}
+.poster-pieces.stack .grid{display:flex!important;flex-direction:column;gap:28px;width:600px!important}
+.poster-pieces.stack .grid>div{margin-bottom:0}
+`
+
+// A big card figure that can't break (number and currency joined) is zoomed down to fit its card.
+const useFitFigures = () => {
+  const box = useRef(null)
+  const [handle] = useState(() => delayRender('fit poster card figures'))
+  useLayoutEffect(() => {
+    // Registered after DrawnCollage's own fit (a child's effect runs first), so this sees the final zoom.
+    document.fonts.ready.then(() => {
+      for (const el of box.current?.querySelectorAll('.piece .big') ?? []) {
+        if (el.scrollWidth > el.clientWidth + 1) el.style.zoom = el.clientWidth / el.scrollWidth
+      }
+      continueRender(handle)
+    }, cancelRender)
+  }, [handle])
+  return box
+}
+
 export const AppPoster = (props) => {
   const { width, height } = useVideoConfig()
+  const figures = useFitFigures()
   const u = width / 1080
   const tall = height / width > 1.5
   const index = Math.min(props.poster ?? 0, props.features.length)
@@ -58,6 +84,8 @@ export const AppPoster = (props) => {
   const accentColor = look.ambient ? props.accentColor || look.accent : look.accent
   const align = look.start ? 'start' : 'center'
   const chips = props.features.map((f) => f.chip).filter(Boolean).slice(0, 3)
+  const drawn = drawnPieces(index === 0 && props.hero ? props.hero : feature)
+  const stack = drawn && drawn.length > 1 && drawn.filter((p) => !WIDE.includes(p.type)).length === 1
 
   return (
     <AbsoluteFill
@@ -102,11 +130,17 @@ export const AppPoster = (props) => {
           {index === 0 ? props.tagline : feature.caption}
         </div>
       )}
-      <div style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 0 }}>
-        {drawnPieces(index === 0 && props.hero ? props.hero : feature) ? (
+      {/* Positioned above the ambient layer so its sparkles never land on a card. */}
+      <div
+        ref={figures}
+        className={`poster-pieces${stack ? ' stack' : ''}`}
+        style={{ flex: 1, display: 'flex', alignItems: 'center', justifyContent: 'center', minHeight: 0, position: 'relative', zIndex: 1 }}
+      >
+        <style>{posterCss}</style>
+        {drawn ? (
           // The hero poster shows `hero.pieces` when given, else the first feature's.
           <DrawnCollage
-            list={drawnPieces(index === 0 && props.hero ? props.hero : feature)}
+            list={drawn}
             appColor={props.appColor}
             width={width * (tall ? 0.86 : 0.8)}
             height={height * (tall ? 0.5 : index === 0 && chips.length ? 0.36 : 0.42)}
@@ -129,20 +163,8 @@ export const AppPoster = (props) => {
           ))}
         </div>
       )}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 28 * u, alignSelf: look.start ? 'flex-start' : undefined }}>
-        <div
-          style={{
-            ...look.button,
-            fontSize: 36 * u,
-            fontWeight: 700,
-            padding: `${20 * u}px ${44 * u}px`,
-            borderRadius: 18 * u,
-          }}
-        >
-          {props.endCard.button}
-        </div>
-        <div style={{ fontSize: 28 * u, color: look.muted, direction: 'ltr' }}>{props.domain}</div>
-      </div>
+      {/* No call-to-action button on posters: only the domain closes the poster. */}
+      {props.domain && <div style={{ fontSize: 30 * u, color: look.muted, direction: 'ltr', alignSelf: look.start ? 'flex-start' : undefined }}>{props.domain}</div>}
     </AbsoluteFill>
   )
 }

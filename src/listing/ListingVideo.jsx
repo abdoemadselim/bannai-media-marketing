@@ -14,7 +14,8 @@ import { drawnPieces, pieceHtml, piecesCss, WIDE } from '../../scripts/lib/piece
 // images: one scene per slide (its captures fly in beside the copy), then the
 // closing card. `reel` is 9:16 and short; `full` is 16:9, about a minute.
 
-const SCENE_FRAMES = { reel: 4.5 * FPS, full: 10.5 * FPS }
+// A reel scene leaves room for a spoken line that names a feature and its result (a longer line stretches it).
+const SCENE_FRAMES = { reel: 6 * FPS, full: 10.5 * FPS }
 const END_FRAMES = { reel: 4 * FPS, full: 7 * FPS }
 const TRANSITION = 12
 const VOICE_DELAY = 10

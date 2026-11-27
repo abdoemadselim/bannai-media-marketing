@@ -32,6 +32,10 @@ Marketplace listing images, card covers and videos for BannAi apps, run locally 
 - **No real merchant data in any image or video**: no real store names, customers, orders, emails or
   logos of a real store. Use a demo store, and look at every shot at full size. If a shot shows real
   data, delete it and say so.
+- **Product drawings are rich and colorful**: saturated colors with light-to-shadow gradients,
+  highlights and real detail (folds, patterns, labels), never flat or dull. They're made in
+  `scripts/make-art.mjs` (run it, then look at `out/art-sheet.png`); add new products there in the
+  same style, never as a one-off hand-written SVG. Vary colors across a card (three dresses in three colors).
 - No real people and no product photos in any image or video. Fictional, illustrated characters are
   fine (the story video's).
 - Every app video ends with `src/components/EndCard.jsx`.
@@ -46,7 +50,9 @@ Marketplace listing images, card covers and videos for BannAi apps, run locally 
 - Test data in a captured app ("test", "new product") is replaced in the page with believable titles
   before capture, never in the app itself, and the person is told.
 - Brand colors and fonts live in `src/theme.js` (Arabic and English are both Thmanyah Sans) and the
-  closing button text in `src/components/EndCard.jsx`.
+  closing screen in `src/components/EndCard.jsx`.
+- **No call-to-action button** («فعّله من متجر بناي» / "Enable it on BannAi" or any other) on posters,
+  slides, covers or the video end screen. Don't add one back.
 - Ask before committing.
 - Landing pages for these apps are built in `../bannai-landing` from this repo's `public/apps/<slug>/`
   (logo, captures, `props-<lang>.json`, `listing-<lang>.json`) and `out/apps/<slug>/` (slides, posters,

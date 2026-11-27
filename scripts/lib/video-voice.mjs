@@ -9,6 +9,8 @@ import { pipeline } from 'node:stream/promises'
 import { sceneSlides } from '../../src/listing/scenes.mjs'
 import { addTashkeel, stripTashkeel } from './add-tashkeel.mjs'
 import { review } from './review-script.mjs'
+import { runFixer } from './fix-agent.mjs'
+import { briefFile } from './brief.mjs'
 
 const VOICE_ID = process.env.VOICE_ID || 'JBFqnCBsd6RMkjVDRZzb'
 
@@ -26,6 +28,8 @@ export async function voiceFiles({ slug, lang, listing, format, dir = join('publ
   const { script: draft } = scriptOf(listing)
   const missing = draft.map((line, i) => (line ? null : i + 1)).filter(Boolean)
   if (missing.length) throw new Error(`listing-${lang}.json has no voiceover line for scene(s) ${missing.join(', ')}`)
+  // A reel line too short to say anything (a bare slogan) is rewritten from the app brief first.
+  if (format === 'reel' && existsSync(listingFile)) fillThinReelLines({ slug, lang, listingFile, scriptOf })
   // Clarity first (a fixer agent rewrites flagged lines in the listing file), then Arabic is
   // vocalized: both before any credits are spent.
   const scenesOf = (l) => {
@@ -58,4 +62,32 @@ export async function voiceFiles({ slug, lang, listing, format, dir = join('publ
     console.log(`saved ${file}`)
   }
   return files
+}
+
+// A reel scene is about 6 seconds: a line has room to name the feature and what the owner gets.
+const REEL_MIN_WORDS = { ar: 8, en: 10 }
+const words = (line) => stripTashkeel(line || '').trim().split(/\s+/).filter(Boolean).length
+
+function fillThinReelLines({ slug, lang, listingFile, scriptOf }) {
+  for (let round = 1; round <= 2; round++) {
+    const { slides, script } = scriptOf(JSON.parse(readFileSync(listingFile, 'utf8')))
+    // The end line (last) is the closing; only the slide lines are checked.
+    const thin = script.slice(0, -1).map((line, i) => ({ line, headline: slides[i].headline, n: words(line) })).filter((l) => l.n < REEL_MIN_WORDS[lang])
+    if (!thin.length) return
+    console.log(`${thin.length} reel line(s) too short to say anything useful, rewriting them (round ${round})…`)
+    runFixer({
+      prompt: `The reel voiceover lines below (\`reelVoiceover\` on the listing's reel slides) are bare slogans: too short to say
+anything useful. Rewrite each one in ${listingFile}, in ${lang === 'ar' ? 'simple Arabic فصحى, without تشكيل' : 'English'}, as one spoken
+sentence of about 6 seconds (${lang === 'ar' ? '9 to 14' : '12 to 18'} words) that names what the app does on that slide AND what the store
+owner gets from it, in concrete words (the feature by the name the slide uses, the result for their store). The first
+reel line opens on the store owner's problem. Build the lines on the app brief (${briefFile(slug)}: read it) and the
+slide's own headline, subhead and cards; claim nothing the brief marks as not verified, and no numbers it doesn't have.
+No slogans, no questions without an answer, no "and much more".
+
+Lines to rewrite:
+${JSON.stringify(thin.map(({ line, headline }) => ({ line, slide: headline })), null, 2)}`,
+      editable: [listingFile],
+      log: { dir: join('public', 'apps', slug), what: `thin reel voiceover (${listingFile})`, problems: thin },
+    })
+  }
 }

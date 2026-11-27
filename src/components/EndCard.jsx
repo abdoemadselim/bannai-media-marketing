@@ -71,14 +71,11 @@ export const Title = ({ lines, accent, size, maxWidth, delay = 4 }) => {
   )
 }
 
-// The closing screen of every app video: the app's logo and name, a two-line
-// headline with one phrase marked, and the button. Change it here only.
-const BUTTONS = { ar: 'فعّله من متجر بناي', en: 'Enable it on BannAi' }
-
-export const EndCard = ({ appName, logo, lang, accentColor, headline, accent, button }) => {
+// The closing screen of every app video: the app's logo and name and a two-line headline with one
+// phrase marked. No call-to-action button. Change it here only.
+export const EndCard = ({ appName, logo, lang, accentColor, headline, accent }) => {
   const { width, height } = useVideoConfig()
   const reel = height > width
-  const pop = useEnter(26, 12)
   const look = useLook()
   return (
     <AbsoluteFill style={{ ...font, color: look.text, alignItems: 'center', justifyContent: 'center', gap: 54, textAlign: 'center', padding: 80 }}>
@@ -88,9 +85,6 @@ export const EndCard = ({ appName, logo, lang, accentColor, headline, accent, bu
       </Rise>
       <div style={{ position: 'relative' }}>
         <Title lines={headline} accent={accent} size={reel ? 88 : 92} maxWidth={width - 200} delay={8} />
-      </div>
-      <div style={{ position: 'relative', transform: `scale(${pop})`, ...look.button, fontSize: 46, fontWeight: 700, padding: '26px 70px', borderRadius: 22 }}>
-        {button || BUTTONS[lang] || BUTTONS.ar}
       </div>
     </AbsoluteFill>
   )

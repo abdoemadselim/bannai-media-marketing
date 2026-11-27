@@ -14,13 +14,13 @@ const ROUNDS = Number(process.env.REVIEW_ROUNDS || 3)
 
 const KINDS = {
   voiceover:
-    'the voiceover script of a short product video, heard once. Each item is a spoken "line" with what is on screen during it. A suggestion is the rewritten line.',
+    'the voiceover script of a short product video, heard once. Each item is a spoken "line" with what is on screen during it. A suggestion is the rewritten line. Also flag a line that says nothing useful: a bare slogan with no feature and no result for the store owner (e.g. "Help shoppers order more."); its suggestion names what the app does in that scene and what the owner gets.',
   copy: 'the on-screen text of marketing images and videos, read at a glance. Each item is the text of one slide or poster. A suggestion lists only the strings to change, as "old → new".',
 }
 
 const prompt = (kind) => `You review ${KINDS[kind]}
 The audience is Salla store owners who have never seen the app.
-«متجر بناي» is the name of BannAi's app marketplace, and the closing call to action «فعّله من متجر بناي» ("Enable it on BannAi") is fixed on every video by design: never flag it, on screen or spoken.
+«متجر بناي» is the name of BannAi's app marketplace. There is no call-to-action button by design: never ask for one.
 The "cards" are drawings of the app's real screens and use the app's own wording: don't flag a card's wording as unclear. If a card and the slide's text disagree, the suggestion changes the slide's text (headline, subhead, benefits), not the card.
 Judge each item for clarity: is the meaning obvious the first time? Flag it only for a real problem: a confusing or ambiguous phrase, a feature or product name that reads like ordinary words, a sentence too long to follow, a claim its scene doesn't support, a grammar or spelling mistake, or a contradiction between items. Do not flag matters of taste, missing diacritics or style you would merely do differently.
 Reply with a JSON array only, one object per item, in order: {"ok": true} or {"ok": false, "issue": "<the problem, in English>", "suggestion": "<in the text's language>"}. A suggestion adds no new claims.
@@ -60,7 +60,7 @@ file(s) below: apply the reviewer's suggestion, or a better fix for the same iss
 keep its meaning and language, add no new claims (say only what the app really does). Drawn cards ("pieces") copy the
 app's real screens: keep their wording as the app has it, and when a card and the slide's text disagree, change the
 slide's text (headline, subhead, benefits), not the card. Keep headlines short enough
-for one line, and leave the closing call to action «فعّله من متجر بناي» / "Enable it on BannAi" as it is.
+for one line, and don't add a call-to-action button.
 
 Flagged items:
 ${JSON.stringify(flagged.map(({ item, issue, suggestion }) => ({ item, issue, suggestion })), null, 2)}`

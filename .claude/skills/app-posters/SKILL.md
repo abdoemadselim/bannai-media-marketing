@@ -32,7 +32,7 @@ language, write it yourself from the app's listing file (`listing-<lang>.json`),
 `src/app/example.json`: `hook` (2-line headline naming the merchant's problem, with an `accent` taken
 word for word from a line), 2-4 `features` (from the slides: 2-line `headline` + `accent`, a one-line
 `caption`, a 1-2 word `chip`, the slide's `pieces` and `reference`), `appColor`, `appName`, `tagline`,
-`logo`, `domain`, and `endCard` with the button «فعّله من متجر بناي» / "Enable it on BannAi". The
+`logo`, `domain` and `endCard` (a headline; no button: posters have no call-to-action button). The
 hook names the brief's problem; the features follow the brief's solution order. If the
 app has no listing file either, make it first with `.claude/skills/app-listing/SKILL.md` (also
 without asking anything).
@@ -61,12 +61,27 @@ others.
 To add a direction, add an entry to `directions.json` (`id`, `name`, a `brief` for the copywriter and
 a `look` per medium from `src/theme.js` `looks`).
 
-## 5. Check and report
+## 5. Check
 
 Open at least poster 0 of every direction and language at full size. Fix what's wrong (text cut off,
 a wrapped headline, low contrast) in that direction's props file and render that direction again
 (`--directions=<id>`), without asking.
 
-Then report, in one message: the brief's one-line angle, where each direction's posters are (`out/apps/<slug>/` for `main`,
+## 6. Publish the gallery and report
+
+After the checks (and after any re-render: run `npm run gallery -- <slug>` again), publish the gallery.
+`npm run posters` ends by building `out/apps/<slug>/gallery/`: one page with every poster of every
+direction and language, and nothing else (no titles, labels or notes; click a poster to see it full
+size). `npm run gallery -- <slug>` rebuilds it alone. Publish it with the Artifact tool, without asking:
+
+- `file_path`: `out/apps/<slug>/gallery/index.html`, `root`: `out/apps/<slug>/gallery`, `files`: the
+  map in `out/apps/<slug>/gallery/files.json`, `icon`: `image` on the first publish, `description`:
+  one sentence naming the app.
+- If `public/apps/<slug>/gallery.json` has a `url`, pass it as `url` so the same page is updated
+  (read it first with `action: "read"` if this session hasn't published it); otherwise publish a new
+  one and save `{ "url": "<its url>" }` there.
+- Don't add anything to the page: it shows only the posters.
+
+Then report, in one message: the gallery link, the brief's one-line angle, where each direction's posters are (`out/apps/<slug>/` for `main`,
 `out/apps/<slug>/directions/<id>/` for the others), each direction's hook headline, what the reviews
 changed (`public/apps/<slug>/fixes.json`) and anything still flagged after the last round.

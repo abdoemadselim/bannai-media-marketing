@@ -338,5 +338,49 @@
         "change": "Changed the headline's second line from \"your words.\" to \"your card shape.\" and updated the accent to match, so the headline promises only what the slide shows (the widget color and card shape settings). This fixes the headline promising editable widget text that the scene never shows."
       }
     ]
+  },
+  {
+    "at": "2026-11-27T13:20:29.323Z",
+    "what": "thin reel voiceover (public/apps/app-2/listing-en.json)",
+    "problems": [
+      {
+        "line": "Help shoppers order more.",
+        "headline": [
+          "Bigger orders,",
+          "higher earnings."
+        ],
+        "n": 4
+      },
+      {
+        "line": "Shoppers build their own.",
+        "headline": [
+          "Let shoppers build",
+          "their own bundle."
+        ],
+        "n": 4
+      },
+      {
+        "line": "Add-ons in one tap.",
+        "headline": [
+          "Your product sells,",
+          "add-ons grow the cart."
+        ],
+        "n": 4
+      }
+    ],
+    "changes": [
+      {
+        "file": "public/apps/app-2/listing-en.json",
+        "change": "Slide 1 reelVoiceover: replaced the slogan \"Help shoppers order more.\" with \"Orders end with one item; Namaa's ready-made bundles and automatic discounts give shoppers a reason to add more.\" (18 words). It opens on the owner's one-item-order problem from the brief, then names the slide's ready-made bundles and automatic discounts and what the owner gets: a reason for shoppers to add more. No numbers."
+      },
+      {
+        "file": "public/apps/app-2/listing-en.json",
+        "change": "Slide 3 reelVoiceover: replaced the slogan \"Shoppers build their own.\" with \"With Build your bundle, you set the products and reward, so shoppers fill one order with several pieces.\" (18 words). It uses the slide's feature name and its 'you set the products and reward' subhead, and states the owner's result (several pieces in one order, the slide's 'more pieces per order'). No uplift is claimed."
+      },
+      {
+        "file": "public/apps/app-2/listing-en.json",
+        "change": "Slide 4 reelVoiceover: replaced the slogan \"Add-ons in one tap.\" with \"Add-ons put free or discounted extras beside your product, and one tap adds them all to the cart.\" (18 words). It names the add-ons feature, its 'free or discounted' and 'one button adds the product and its add-ons' cards, and the result for the store: extras land in the cart with the product."
+      }
+    ]
   }
 ]

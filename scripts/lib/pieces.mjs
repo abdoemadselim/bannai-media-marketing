@@ -141,6 +141,10 @@ export const piecesCss = `
 .grid{--app:#1e3a2a;columns:2;column-gap:28px;width:100%}
 .grid>div{break-inside:avoid;margin-bottom:28px}
 .grid>div:last-child{margin-bottom:0}
+/* A full-width card (hint, bar) spans the columns. Margins at a column break are dropped, so the card
+   above it would touch it: the spanning card brings its own gap. */
+.grid>div:has(.piece.wide){column-span:all}
+.grid>div:has(.piece.wide):not(:first-child){margin-top:28px}
 .grid.single{columns:1}
 .grid>div{--app-soft:color-mix(in srgb,var(--app) 12%,#fff)}
 .piece{font-family:'Thmanyah Sans',sans-serif;background:#fff;border:1px solid #e7e1d6;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(20,39,28,.14),0 2px 6px rgba(20,39,28,.05);color:#1f2a24;font-size:23px}

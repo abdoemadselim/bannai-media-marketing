@@ -12,10 +12,13 @@ const MODEL = process.env.IMAGE_REVIEW_MODEL || process.env.REVIEW_MODEL || 'son
 const prompt = (files, context) => `You review finished marketing posters for a BannAi app, before they are published.
 Open every file below with the Read tool and look at it at full size. ${context}
 Each poster is illustrated on purpose: drawn cards in the app's style and drawn product pictures, never screenshots or photos.
-«متجر بناي» is BannAi's app marketplace, and the button «فعّله من متجر بناي» / "Enable it on BannAi" is fixed by design: never flag its wording.
+«متجر بناي» is BannAi's app marketplace. Posters have no call-to-action button by design: never ask for one.
 
 Flag a poster only for a real problem a viewer would notice:
 - text cut off, running past its card or the poster edge, overlapping other text or a card, or a headline line that wraps
+- cards touching each other with no gap between them (a full-width note right against the card above it)
+- product pictures that look flat, dull, blurry or low quality, or the same picture repeated where the products differ
+- a call-to-action button (posters have none by design)
 - cards overlapping each other badly, clipped by the edge, or squeezed so their text wraps awkwardly (one word or number per line)
 - broken text: missing glyphs or boxes, Arabic letters not joined, Arabic and English mixed in the wrong order, numbers or currency split from each other
 - text hard to read (low contrast, too small at phone size)

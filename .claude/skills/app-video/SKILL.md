@@ -46,7 +46,12 @@ exist, make the listing images first (see `docs/reference.md`). No real people m
 Fields the video adds to the listing file:
 - `end`: `{ "headline": [..], "accent", "button", "voiceover" }`, the closing card.
 - Never add a "sample data" or "illustrative example" note to the video or images.
-- per slide, for voice: `voiceover` (full, about 8 seconds spoken) and `reelVoiceover` (about 3 seconds).
+- per slide, for voice: `voiceover` (full, about 8 seconds spoken) and `reelVoiceover` (about 6 seconds,
+  12-18 English words / 9-14 Arabic). A reel line is never a slogan: it names what the app does in that
+  scene and what the store owner gets ("Show matching add-ons on the product page, so every order picks up
+  one more item", not "Add-ons in one tap."). The first reel line opens on the brief's problem. Lines
+  under 10 English / 8 Arabic words are rewritten from the brief by a fixer agent before any voice is made,
+  and the clarity review flags empty lines.
 - per slide: `reel: true` picks it for the reel (otherwise the first three are used).
 
 Write Arabic voiceover lines as plain text in simple فصحى. Next, the render sends
@@ -62,7 +67,7 @@ For a problem-then-solution ad told with made-up illustrated characters (not a f
 ## The end screen
 
 Every app video ends on the same screen, `src/components/EndCard.jsx`: logo and name, a two-line
-headline with one phrase marked, and the button (default «فعّله من متجر بناي» / "Enable it on
+headline with one phrase marked, and no button. (It used to show «فعّله من متجر بناي» / "Enable it on
 BannAi"). Only the text in `end` changes per app. Don't build another closing scene, and change
 this one only if asked.
 

@@ -21,12 +21,16 @@ the screen, with only demo data. Pieces support checkboxes, option cards, old pr
 A props file may set \`look\` (brand, cream or night, from directions.json): the poster's color treatment. Keep it;
 a layout fix in AppPoster.jsx must work in every look.
 
+Product pictures come from public/art/ (list them with Glob). For a dull, repeated or mismatched picture, point
+the card at a better or differently colored file there (for dresses: dress-sage, dress-pink, dress-taupe,
+dress-blue, dress-red); you can't draw new art here, so say so when nothing fits.
+
 Rules that always hold:
 - Posters stay illustrated: drawn cards and drawn product pictures from public/art/, never screenshots or photos.
 - No real store names, customers, emails or logos; no real people.
 - Headlines are one line each (they shrink to fit rather than wrap), with the accent phrase kept.
 - Text changes stay true to what the app does and add no new claims; keep Arabic text in Arabic and English in English.
-- Keep the button text («فعّله من متجر بناي» / "Enable it on BannAi") unchanged.
+- Posters have no call-to-action button: never add one back.
 - Keep the code valid: the next render fails on a syntax error. Make the smallest change that fixes the problem,
   and a layout change must work for every poster (both 4x5 and 9x16, both languages, any app), not just these files.
 

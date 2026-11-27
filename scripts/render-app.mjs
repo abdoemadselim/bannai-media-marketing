@@ -43,6 +43,8 @@ for (const direction of pickDirections(opt.directions)) {
     failed.push(direction.id)
   }
 }
+// The gallery page of every poster, for Claude to publish as one artifact (scripts/poster-gallery.mjs).
+if (!opt['no-posters']) execFileSync('node', ['scripts/poster-gallery.mjs', slug], { stdio: 'inherit' })
 if (failed.length) {
   console.error(`failed direction(s): ${failed.join(', ')}`)
   process.exit(1)

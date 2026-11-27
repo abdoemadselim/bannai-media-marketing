@@ -82,7 +82,7 @@ Rules:
 - Keep every key, and the same number of lines in every array. A "headline" is 2 short lines (each fits one line on a poster).
 - An "accent" must appear word for word inside one line of the headline in the same block.
 - "voiceover"/"reelVoiceover" are spoken: keep them about as long as the original (they fill the same seconds). Write Arabic voiceover without تشكيل.
-- Don't change product names, the app's name or the BannAi call to action («فعّله من متجر بناي» / "Enable it on BannAi").
+- Don't change product names or the app's name.
 - Make it clearly different from the original, not a light edit.
 
 Reply with a JSON array only: [{"lang": "<lang>", "copy": {<same keys as given, rewritten>}}, ...], one object per language.

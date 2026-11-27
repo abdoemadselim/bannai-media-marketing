@@ -74,8 +74,9 @@ uses them. `scripts/lib/pieces.mjs` draws them. Types and fields:
 - `icon` names: cart, bag, gift, star, truck, percent, tag, ticket, bell, chart, users, user, box,
   coin, clock, eye, settings, search, done, check, up, plus, sparkle, heart, chat, doc, calendar,
   layers, palette, fire, close.
-- `image` is a file under `public/` — product illustrations in `public/art/` (draw more in
-  `scripts/make-art.mjs` and run it; never a product photo).
+- `image` is a file under `public/`: product illustrations in `public/art/`, rich and colorful (gradients,
+  highlights, detail). Draw more in `scripts/make-art.mjs` in the same style and run it, then check
+  `out/art-sheet.png`; never a product photo. Give different products different colors.
 - Draw each card as close to the real thing as possible: the captured screen's layout, order, labels,
   wording, fields and states (checkboxes, selected option, badges, old prices, disabled buttons) and
   the same product drawings, with believable made-up names and numbers (never "test", never a real
@@ -114,6 +115,10 @@ file: when it changes, the direction's copy is laid over the new version. Flags 
 `--directions=all|main|<id>,<id>` and `--redraft`.
 
 ## Posters for an app
+
+Posters have no call-to-action button. After rendering, `npm run gallery -- <slug>` builds one page of every
+poster (no other text) in `out/apps/<slug>/gallery/`, which Claude publishes as an artifact; its link is kept in
+`public/apps/<slug>/gallery.json`.
 
 `npm run posters -- <slug> --lang=ar,en --formats=4x5,9x16`: every direction's posters, each through the
 clarity review, the poster review and the fixer rounds. Claude asks only the language first
