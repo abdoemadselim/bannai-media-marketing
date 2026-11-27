@@ -5,8 +5,15 @@
 import { pathToFileURL } from 'node:url'
 import { join } from 'node:path'
 import { imageSize } from './image-size.mjs'
+import { drawnPieces, pieces, piecesCss } from './pieces.mjs'
 
 export const COVER = { width: 1600, height: 520 }
+
+const BG = 'radial-gradient(700px 500px at 15% 0%,#f4e4d1 0%,transparent 70%),radial-gradient(700px 500px at 90% 100%,#f3b55f66 0%,transparent 70%),linear-gradient(135deg,#fbf7f0,#f3ecdf)'
+const fontFaces = (root) =>
+  Object.entries({ Regular: 400, Medium: 500, Bold: 700, Black: 900 })
+    .map(([name, weight]) => `@font-face{font-family:'Thmanyah Sans';src:url('${pathToFileURL(join(root, 'public/fonts', `thmanyahsans-${name}.woff2`)).href}') format('woff2');font-weight:${weight}}`)
+    .join('')
 
 // Where the middle, side and side pieces sit: centre x, top, width, tilt.
 const SPOTS = [
@@ -25,13 +32,35 @@ function piece(root, crop, spot) {
   </figure>`
 }
 
-/** `listing.cover.crops` picks the pieces (middle first); without it, the first slide's. */
+// A drawn piece, laid out 460px wide and zoomed to the spot's width.
+function drawn(root, piece, spot, appColor) {
+  return `<div class="drawn" style="left:${spot.x - spot.width / 2}px;top:${spot.top}px;width:460px;zoom:${spot.width / 460};transform:rotate(${spot.tilt}deg);z-index:${spot.z}">${pieces([piece], { single: true, appColor, imageUrl: (image) => pathToFileURL(join(root, 'public', image)).href })}</div>`
+}
+
+/**
+ * The pieces, middle first: `listing.cover.pieces` (drawn) or `listing.cover.crops` (screenshots)
+ * if given; else the first slide's drawn pieces (not hint lines); else its crops.
+ */
 export function coverImage(root, listing) {
-  const crops = listing.cover?.crops || (listing.slides?.[0] || listing).crops
+  const first = { ...listing, ...(listing.slides?.[0] || {}) }
+  const list = listing.cover?.pieces || (!listing.cover?.crops && drawnPieces(first)?.filter((p) => p.type !== 'hint'))
+  if (list?.length) {
+    // The biggest card in the middle: the order given, with the first one centred.
+    return `<!doctype html><html><head><meta charset="utf-8"><style>
+${fontFaces(root)}
+*{box-sizing:border-box;margin:0}
+html,body{width:${COVER.width}px;height:${COVER.height}px;overflow:hidden}
+body{position:relative;font-family:'Thmanyah Sans',sans-serif;background:${BG}}
+.drawn{position:absolute}
+${piecesCss}
+.piece{box-shadow:0 22px 60px rgba(20,39,28,.22),0 2px 8px rgba(20,39,28,.08)}
+</style></head><body dir="${listing.lang === 'ar' ? 'rtl' : 'ltr'}">${list.slice(0, SPOTS.length).map((p, i) => drawn(root, p, SPOTS[i], listing.appColor)).join('')}</body></html>`
+  }
+  const crops = listing.cover?.crops || first.crops
   return `<!doctype html><html><head><meta charset="utf-8"><style>
 *{box-sizing:border-box;margin:0}
 html,body{width:${COVER.width}px;height:${COVER.height}px;overflow:hidden}
-body{position:relative;background:radial-gradient(700px 500px at 15% 0%,#f4e4d1 0%,transparent 70%),radial-gradient(700px 500px at 90% 100%,#f3b55f66 0%,transparent 70%),linear-gradient(135deg,#fbf7f0,#f3ecdf)}
+body{position:relative;background:${BG}}
 figure{position:absolute;overflow:hidden;border-radius:24px;background:#fff;box-shadow:0 22px 60px rgba(20,39,28,.22),0 2px 8px rgba(20,39,28,.08)}
 img{position:absolute;max-width:none}
 </style></head><body>${crops.slice(0, SPOTS.length).map((crop, i) => piece(root, crop, SPOTS[i])).join('')}</body></html>`

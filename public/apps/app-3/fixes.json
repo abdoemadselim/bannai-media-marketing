@@ -1,0 +1,57 @@
+[
+  {
+    "at": "2026-11-26T17:04:05.570Z",
+    "what": "copy (public/apps/app-3/review-copy-en.json)",
+    "problems": [
+      {
+        "item": {
+          "app": "BannAi Loyalty",
+          "headline": [
+            "Your loyalty window,",
+            "in your store's colors."
+          ],
+          "subhead": "Pick the window's color, title and launcher button.",
+          "benefits": [
+            "Window color and pattern",
+            "Window title",
+            "Button shape, size and side",
+            "Preview before saving"
+          ],
+          "cards": [
+            "Window color",
+            "No pattern",
+            "Dots",
+            "Stripes",
+            "#be123c",
+            "Rewards program",
+            "Welcome, Khalid. Your points",
+            "320 pts",
+            "180 points to Silver",
+            "Redeem",
+            "Launcher button",
+            "Shape",
+            "Icon",
+            "Size",
+            "Medium",
+            "Side",
+            "Right"
+          ]
+        },
+        "ok": false,
+        "issue": "\"Launcher button\" is technical jargon. A store owner who has never seen the app may not realize it means the button customers tap to open the loyalty window.",
+        "suggestion": "\"Pick the window's color, title and launcher button.\" → \"Pick the window's color, title and opening button.\"; \"Launcher button\" → \"Button that opens the window\"",
+        "number": 6
+      }
+    ],
+    "changes": [
+      {
+        "file": "public/apps/app-3/listing-en.json",
+        "change": "Subhead: changed \"Pick the window's color, title and launcher button.\" to \"Pick the window's color, title and the button that opens it.\" This replaces the jargon \"launcher button\" with plain words. I used this instead of the suggested \"opening button\" because \"opening button\" is unclear too, and this wording matches the voiceover."
+      },
+      {
+        "file": "public/apps/app-3/listing-en.json",
+        "change": "Settings card title: changed \"Launcher button\" to \"Button that opens the window\", as the reviewer suggested, so store owners see this is the button customers tap to open the loyalty window."
+      }
+    ]
+  }
+]

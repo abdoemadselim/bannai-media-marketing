@@ -6,3 +6,5 @@ out
 
 # Browser login for capture.mjs
 /.profile
+/.env
+.DS_Store

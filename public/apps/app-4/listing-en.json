@@ -1,0 +1,359 @@
+{
+  "lang": "en",
+  "appName": "BannAi Offers",
+  "logo": "apps/app-4/logo.png",
+  "accentColor": "#f3b55f",
+  "appColor": "#2f6b55",
+  "slides": [
+    {
+      "headline": [
+        "Show visitors offers,",
+        "turn them into buyers."
+      ],
+      "accent": "turn them into buyers.",
+      "subhead": "Popups, bars and notices inside your store.",
+      "benefits": [
+        "Popups with a discount code",
+        "Bars across the top of the store",
+        "Small notices in the page corner",
+        "Floating buttons, including WhatsApp"
+      ],
+      "chips": [
+        "Home",
+        "Product page",
+        "Cart"
+      ],
+      "voiceover": "Visitors come into your store, then leave? BannAi Offers shows them popups, bars and notices right inside your store, and turns them into buyers.",
+      "reelVoiceover": "Turn visitors into buyers.",
+      "reel": true,
+      "pieces": [
+        {
+          "type": "bar",
+          "icon": "truck",
+          "text": "SAR 45 left for free shipping"
+        },
+        {
+          "type": "popup",
+          "icon": "gift",
+          "title": "Welcome to our store",
+          "text": "10% off your first order with code",
+          "code": "WELCOME10",
+          "button": "Shop now"
+        },
+        {
+          "type": "toast",
+          "icon": "bag",
+          "text": "Someone in Riyadh bought Oud Perfume",
+          "sub": "4 minutes ago"
+        },
+        {
+          "type": "toast",
+          "icon": "cart",
+          "text": "18 people added this to cart today"
+        }
+      ]
+    },
+    {
+      "headline": [
+        "Start from a template,",
+        "make it your own."
+      ],
+      "accent": "make it your own.",
+      "subhead": "Ready-made text and colors for every goal.",
+      "benefits": [
+        "Welcome and exit offers",
+        "Seasonal countdown timers",
+        "Your color, icon and placement",
+        "Mobile and desktop preview"
+      ],
+      "chips": [],
+      "voiceover": "Start from a ready-made template, like a welcome offer or an exit offer, then change the text and colors as you like, and see the result before you save.",
+      "reelVoiceover": "Templates you make your own.",
+      "pieces": [
+        {
+          "type": "list",
+          "title": "Start from a template",
+          "icon": "layers",
+          "rows": [
+            {
+              "icon": "gift",
+              "title": "Welcome offer",
+              "sub": "New visitors, after 5 seconds"
+            },
+            {
+              "icon": "tag",
+              "title": "Exit offer",
+              "sub": "When a visitor is about to leave"
+            },
+            {
+              "icon": "truck",
+              "title": "Free shipping bar",
+              "sub": "How much is left for free shipping"
+            },
+            {
+              "icon": "clock",
+              "title": "White Friday",
+              "sub": "A popup with a countdown"
+            }
+          ]
+        },
+        {
+          "type": "popup",
+          "color": "#b0283a",
+          "icon": "tag",
+          "title": "Before you go!",
+          "text": "Take this discount and finish your order",
+          "code": "STAY15",
+          "button": "Keep shopping"
+        },
+        {
+          "type": "swatches",
+          "title": "Button color",
+          "icon": "palette",
+          "colors": [
+            "#2f6b55",
+            "#2a44d4",
+            "#7b35e8",
+            "#b0283a",
+            "#b4521c",
+            "#2f394a"
+          ],
+          "active": 3,
+          "options": [
+            "Center",
+            "Top",
+            "Corner"
+          ],
+          "option": 0
+        }
+      ]
+    },
+    {
+      "headline": [
+        "Visitors see what others bought,",
+        "and buy with confidence."
+      ],
+      "accent": "with confidence.",
+      "subhead": "Notices from your store's real numbers.",
+      "benefits": [
+        "Latest purchases",
+        "Add-to-cart count today",
+        "Latest review",
+        "Store orders today"
+      ],
+      "chips": [],
+      "voiceover": "Let visitors see that others are buying: the latest purchases, who added a product to the cart, and the latest review, all from your store's real numbers.",
+      "reelVoiceover": "Visitors see what others buy.",
+      "reel": true,
+      "pieces": [
+        {
+          "type": "toast",
+          "icon": "bag",
+          "text": "Someone in Jeddah bought an Evening Dress",
+          "sub": "6 minutes ago"
+        },
+        {
+          "type": "toast",
+          "icon": "star",
+          "text": "New ★★★★★ review on Oud Perfume"
+        },
+        {
+          "type": "toast",
+          "icon": "cart",
+          "text": "12 people added this to cart today"
+        },
+        {
+          "type": "toast",
+          "icon": "chart",
+          "text": "64 orders in the store today"
+        },
+        {
+          "type": "hint",
+          "icon": "eye",
+          "text": "A notice stays hidden when its number is below the minimum you choose"
+        }
+      ],
+      "columns": 1
+    },
+    {
+      "headline": [
+        "At the right moment,",
+        "for the right visitor."
+      ],
+      "accent": "for the right visitor.",
+      "subhead": "You choose when, where and who.",
+      "benefits": [
+        "After a delay, after scrolling, or on exit",
+        "Specific products and categories",
+        "Device, cart total and city",
+        "Start and end dates"
+      ],
+      "chips": [],
+      "voiceover": "You choose when an offer appears: after a few seconds, after scrolling, or when a visitor is about to leave. And who sees it, by page, device, cart total and city.",
+      "reelVoiceover": "The right moment, the right visitor.",
+      "reel": true,
+      "pieces": [
+        {
+          "type": "list",
+          "title": "When it shows",
+          "icon": "clock",
+          "rows": [
+            {
+              "icon": "clock",
+              "title": "After 5 seconds",
+              "sub": "From the visitor's arrival"
+            },
+            {
+              "icon": "eye",
+              "title": "After scrolling",
+              "sub": "60% of the page"
+            },
+            {
+              "icon": "tag",
+              "title": "On leaving the page",
+              "sub": "Once per session"
+            }
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Who sees it",
+          "icon": "users",
+          "rows": [
+            {
+              "icon": "users",
+              "title": "Visitors",
+              "sub": "Returning"
+            },
+            {
+              "icon": "cart",
+              "title": "Cart total",
+              "sub": "Over SAR 200"
+            },
+            {
+              "icon": "truck",
+              "title": "Cities",
+              "sub": "Riyadh, Jeddah"
+            }
+          ]
+        },
+        {
+          "type": "hint",
+          "icon": "bell",
+          "text": "At most two popups per visit, so visitors aren't bothered"
+        }
+      ]
+    },
+    {
+      "headline": [
+        "See which offer",
+        "gets more clicks."
+      ],
+      "accent": "more clicks.",
+      "subhead": "Views and clicks for every campaign.",
+      "benefits": [
+        "Views",
+        "Clicks",
+        "Click rate",
+        "Campaign ranking"
+      ],
+      "chips": [],
+      "voiceover": "And follow the views and clicks of every campaign, so you know which offer gets more clicks.",
+      "reelVoiceover": "See which offer works.",
+      "pieces": [
+        {
+          "type": "stat",
+          "icon": "eye",
+          "label": "Views",
+          "value": "18,420"
+        },
+        {
+          "type": "stat",
+          "icon": "percent",
+          "label": "Click rate",
+          "value": "6.7%",
+          "delta": "+1.2%"
+        },
+        {
+          "type": "chart",
+          "title": "Clicks per day",
+          "bars": [
+            120,
+            148,
+            135,
+            172,
+            190,
+            214,
+            236
+          ],
+          "labels": [
+            "Sat",
+            "Sun",
+            "Mon",
+            "Tue",
+            "Wed",
+            "Thu",
+            "Fri"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Which campaign gets more clicks?",
+          "icon": "chart",
+          "rows": [
+            {
+              "icon": "gift",
+              "title": "Welcome offer",
+              "sub": "Popup",
+              "value": "9.4%"
+            },
+            {
+              "icon": "truck",
+              "title": "Free shipping bar",
+              "sub": "Bar",
+              "value": "7.1%"
+            },
+            {
+              "icon": "tag",
+              "title": "Exit offer",
+              "sub": "Popup",
+              "value": "5.8%"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "end": {
+    "headline": [
+      "Your offers in front of the right visitor,",
+      "at the right moment."
+    ],
+    "accent": "at the right moment.",
+    "button": "Enable it on BannAi",
+    "voiceover": "BannAi Offers. Enable it today from the BannAi marketplace."
+  },
+  "cover": {
+    "pieces": [
+      {
+        "type": "popup",
+        "icon": "gift",
+        "title": "Welcome to our store",
+        "text": "10% off your first order with code",
+        "code": "WELCOME10",
+        "button": "Shop now"
+      },
+      {
+        "type": "toast",
+        "icon": "bag",
+        "text": "Someone in Riyadh bought Oud Perfume",
+        "sub": "4 minutes ago"
+      },
+      {
+        "type": "toast",
+        "icon": "cart",
+        "text": "18 people added this to cart today"
+      }
+    ]
+  }
+}

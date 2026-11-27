@@ -23,17 +23,86 @@
       "accent": "داخل متجرك.",
       "caption": "رصيد العميل ومكافآته بألوان متجرك",
       "chip": "نافذة المتجر",
-      "screenshot": "apps/bannai-loyalty/01-desktop.png"
+      "screenshot": "apps/bannai-loyalty/01-desktop.png",
+      "pieces": [
+        {
+          "type": "widget",
+          "color": "#be123c",
+          "icon": "gift",
+          "title": "برنامج المكافآت",
+          "bigLabel": "أهلًا سارة، رصيدك",
+          "big": "240 نقطة",
+          "progress": 24,
+          "progressLabel": "باقي 760 نقطة للمستوى الذهبي",
+          "items": [
+            {
+              "icon": "truck",
+              "text": "شحن مجاني",
+              "value": "22 نقطة"
+            },
+            {
+              "icon": "percent",
+              "text": "خصم 20 ر.س",
+              "value": "200 نقطة"
+            }
+          ],
+          "button": "استبدال"
+        },
+        {
+          "type": "swatches",
+          "title": "لون النافذة",
+          "icon": "palette",
+          "colors": [
+            "#0f766e",
+            "#2563eb",
+            "#7c3aed",
+            "#be123c",
+            "#c2410c",
+            "#334155"
+          ],
+          "active": 3,
+          "options": [
+            "بدون نقش",
+            "منقّط",
+            "خطوط مائلة"
+          ],
+          "option": 2
+        }
+      ]
     },
     {
       "headline": [
         "مكافآت تصير",
-        "كوبونًا تلقائيًا."
+        "كوبونات تلقائيًا."
       ],
-      "accent": "كوبونًا تلقائيًا.",
+      "accent": "كوبونات تلقائيًا.",
       "caption": "خصم أو شحن مجاني أو منتج هدية",
       "chip": "المكافآت",
-      "screenshot": "apps/bannai-loyalty/02-desktop.png"
+      "screenshot": "apps/bannai-loyalty/02-desktop.png",
+      "pieces": [
+        {
+          "type": "coupon",
+          "value": "20 ر.س",
+          "title": "خصم على الطلب القادم",
+          "sub": "يُنشأ في سلة لحظة الاستبدال",
+          "code": "LOYAL20"
+        },
+        {
+          "type": "product",
+          "image": "art/perfume.svg",
+          "title": "عطر هدية",
+          "price": "350 نقطة",
+          "badge": "مكافأة",
+          "button": "استبدال"
+        },
+        {
+          "type": "coupon",
+          "icon": "truck",
+          "value": "مجاني",
+          "title": "شحن مجاني",
+          "sub": "22 نقطة"
+        }
+      ]
     },
     {
       "headline": [
@@ -41,9 +110,54 @@
         "طلب بطلب."
       ],
       "accent": "طلب بطلب.",
-      "caption": "تُضاف مع كل طلب وتُسحب عند الإلغاء",
+      "caption": "تُحتسب لكل طلب وتُسحب عند الإلغاء",
       "chip": "النقاط",
-      "screenshot": "apps/bannai-loyalty/03-desktop.png"
+      "screenshot": "apps/bannai-loyalty/03-desktop.png",
+      "pieces": [
+        {
+          "type": "list",
+          "title": "نقاط العملاء",
+          "icon": "users",
+          "rows": [
+            {
+              "icon": "user",
+              "title": "نورة العتيبي",
+              "sub": "فضي · 12 طلبًا",
+              "value": "760"
+            },
+            {
+              "icon": "user",
+              "title": "خالد القحطاني",
+              "sub": "ذهبي · 31 طلبًا",
+              "value": "2,140"
+            },
+            {
+              "icon": "user",
+              "title": "ريم الشهري",
+              "sub": "برونزي · 4 طلبات",
+              "value": "180"
+            }
+          ]
+        },
+        {
+          "type": "record",
+          "icon": "box",
+          "pills": [
+            "مكتمل"
+          ],
+          "title": "طلب #10482",
+          "lines": [
+            {
+              "icon": "coin",
+              "text": "+45 نقطة"
+            },
+            {
+              "icon": "clock",
+              "text": "تُضاف بعد 14 يومًا"
+            }
+          ]
+        }
+      ]
     },
     {
       "headline": [
@@ -51,17 +165,66 @@
         "برنامجك."
       ],
       "accent": "برنامجك.",
-      "caption": "الأعضاء والمكافآت ونسبة الضغط",
+      "caption": "الأعضاء والمكافآت والنقاط",
       "chip": "التقارير",
-      "screenshot": "apps/bannai-loyalty/04-desktop.png"
+      "screenshot": "apps/bannai-loyalty/04-desktop.png",
+      "pieces": [
+        {
+          "type": "stat",
+          "label": "الأعضاء النشطون",
+          "value": "1,240",
+          "delta": "12% هذا الشهر",
+          "icon": "users"
+        },
+        {
+          "type": "stat",
+          "label": "مكافآت مستبدلة",
+          "value": "318",
+          "delta": "8%",
+          "icon": "gift"
+        },
+        {
+          "type": "chart",
+          "title": "النقاط الممنوحة والمستبدلة",
+          "bars": [
+            40,
+            55,
+            48,
+            70,
+            64,
+            90
+          ],
+          "compare": [
+            20,
+            30,
+            26,
+            38,
+            41,
+            52
+          ],
+          "labels": [
+            "يونيو",
+            "يوليو",
+            "أغسطس",
+            "سبتمبر",
+            "أكتوبر",
+            "نوفمبر"
+          ],
+          "legend": [
+            "ممنوحة",
+            "مستبدلة"
+          ]
+        }
+      ]
     }
   ],
   "endCard": {
     "headline": [
       "خلّ عميلك يرجع،",
-      "ثبّته من سلة."
+      "ثبّت تطبيق «ولاء بناي» من سلة."
     ],
     "accent": "من سلة.",
     "button": "ثبّت من سلة"
-  }
+  },
+  "appColor": "#1f3d2b"
 }

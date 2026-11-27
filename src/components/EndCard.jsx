@@ -1,5 +1,10 @@
-import { AbsoluteFill, Img, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
-import { colors, font } from '../theme'
+import { createContext, useContext, useLayoutEffect, useRef, useState } from 'react'
+import { AbsoluteFill, cancelRender, continueRender, delayRender, Img, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
+import { colors, font, looks } from '../theme'
+
+// The direction's look (theme.js `looks`) for every scene under it; cream unless a video sets one.
+export const LookContext = createContext(looks.cream)
+export const useLook = () => useContext(LookContext)
 
 export const useEnter = (delay, damping = 16) => {
   const frame = useCurrentFrame()
@@ -14,7 +19,9 @@ export const Rise = ({ delay, distance = 36, style, children }) => {
 
 export const Backdrop = () => {
   const frame = useCurrentFrame()
+  const look = useLook()
   const drift = frame * 0.25
+  if (look !== looks.cream) return <AbsoluteFill style={{ background: look.background }} />
   return (
     <AbsoluteFill
       style={{
@@ -31,28 +38,32 @@ export const Brand = ({ props, size }) => (
   </div>
 )
 
-export const Title = ({ lines, accent, accentColor, size, delay = 4 }) => {
-  const wipe = useEnter(delay + 18, 20)
+// A headline: Bold lines, the accent phrase in copper (bannai.tech's static accent word). Each line
+// stays on one line; a line wider than `maxWidth` shrinks the whole title to fit, measured once
+// the fonts are in, before the frame is drawn.
+export const Title = ({ lines, accent, size, maxWidth, delay = 4 }) => {
+  const box = useRef(null)
+  const look = useLook()
+  const [fit, setFit] = useState(size)
+  const [handle] = useState(() => delayRender('fit title'))
+  useLayoutEffect(() => {
+    document.fonts.ready.then(() => {
+      const widest = Math.max(...[...box.current.querySelectorAll('[data-line]')].map((el) => el.getBoundingClientRect().width))
+      setFit(maxWidth && widest > maxWidth ? Math.floor((size * maxWidth) / widest) : size)
+      continueRender(handle)
+    }, cancelRender)
+  }, [handle, size, maxWidth])
   return (
-    <div style={{ fontSize: size, lineHeight: 1.3, fontWeight: 900, color: colors.brandDark }}>
+    <div ref={box} style={{ fontSize: fit, lineHeight: 1.3, fontWeight: 700, color: look.title }}>
       {lines.map((line, i) => {
         const [before, after] = accent && line.includes(accent) ? line.split(accent) : [line, null]
         return (
-          <Rise key={line} delay={delay + i * 5}>
-            {before}
-            {after !== null && (
-              <span
-                style={{
-                  background: `linear-gradient(transparent 56%, ${accentColor}aa 56%, ${accentColor}aa 94%, transparent 94%) no-repeat`,
-                  backgroundSize: `${wipe * 100}% 100%`,
-                  backgroundPosition: 'inline-start',
-                  padding: '0 10px',
-                }}
-              >
-                {accent}
-              </span>
-            )}
-            {after}
+          <Rise key={line} delay={delay + i * 5} style={{ whiteSpace: 'nowrap' }}>
+            <span data-line>
+              {before}
+              {after !== null && <span style={{ color: look.accent }}>{accent}</span>}
+              {after}
+            </span>
           </Rise>
         )
       })}
@@ -68,16 +79,17 @@ export const EndCard = ({ appName, logo, lang, accentColor, headline, accent, bu
   const { width, height } = useVideoConfig()
   const reel = height > width
   const pop = useEnter(26, 12)
+  const look = useLook()
   return (
-    <AbsoluteFill style={{ ...font, color: colors.ink, alignItems: 'center', justifyContent: 'center', gap: 54, textAlign: 'center', padding: 80 }}>
+    <AbsoluteFill style={{ ...font, color: look.text, alignItems: 'center', justifyContent: 'center', gap: 54, textAlign: 'center', padding: 80 }}>
       <Backdrop />
       <Rise delay={2} style={{ position: 'relative' }}>
         <Brand props={{ appName, logo }} size={52} />
       </Rise>
       <div style={{ position: 'relative' }}>
-        <Title lines={headline} accent={accent} accentColor={accentColor || colors.amber} size={reel ? 88 : 92} delay={8} />
+        <Title lines={headline} accent={accent} size={reel ? 88 : 92} maxWidth={width - 200} delay={8} />
       </div>
-      <div style={{ position: 'relative', transform: `scale(${pop})`, background: colors.brandDark, color: colors.cream, fontSize: 46, fontWeight: 700, padding: '26px 70px', borderRadius: 22 }}>
+      <div style={{ position: 'relative', transform: `scale(${pop})`, ...look.button, fontSize: 46, fontWeight: 700, padding: '26px 70px', borderRadius: 22 }}>
         {button || BUTTONS[lang] || BUTTONS.ar}
       </div>
     </AbsoluteFill>

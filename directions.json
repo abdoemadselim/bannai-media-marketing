@@ -1,0 +1,20 @@
+[
+  {
+    "id": "main",
+    "name": "Outcome",
+    "brief": "The copy as written in the app's listing and props files: what the store owner gets.",
+    "look": { "poster": "brand", "video": "cream" }
+  },
+  {
+    "id": "problem",
+    "name": "Problem first",
+    "brief": "Open on the pain a Salla store owner feels today without this app (the manual, slow or missed thing), then answer it with what the app does. Headlines read like the owner's own thought or question; captions and voiceover turn it into the fix.",
+    "look": { "poster": "cream", "video": "brand" }
+  },
+  {
+    "id": "bold",
+    "name": "Bold and short",
+    "brief": "Punchy, confident and energetic: the fewest words that land, strong verbs, a little playful, like a billboard. No numbers or claims the original doesn't make.",
+    "look": { "poster": "night", "video": "night" }
+  }
+]

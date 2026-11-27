@@ -5,21 +5,42 @@ description: Make a marketplace video for a BannAi app (short reel or 1-minute e
 
 # App video
 
-## 1. Ask first, every time
+## 1. Ask once, at the start, then never again
 
-Read `video-questions.json` and ask all its questions in one `AskUserQuestion` call, using each
-entry's `header`, `question` and option `label` / `description`. Ask even if `video.json` already
-exists (offer the earlier answer first). Skip a question only if the request already answers it.
+Ask the questions in `video-questions.json` marked `"ask": true` (a reel, a long video or both; English,
+Arabic or both) in one AskUserQuestion call, using each question's `question`, `header` and `options`.
+Skip any the request already answers. Questions with `"ask": false` (voice) are never asked: they take
+the request's answer, else the app's `video.json`, else their `default`.
 
-Write the chosen `value`s to `public/apps/<slug>/video.json`:
+After that the run is fully automated: ask nothing else, wait for nothing, confirm nothing between
+steps. Pass the answers as flags; `npm run video` saves them to `public/apps/<slug>/video.json`:
 
-```json
-{ "voice": false, "format": "reel", "languages": ["ar"] }
+```bash
+npm run video -- <slug> --format=reel|full|both --lang=ar|en|ar,en
 ```
+
+## 1b. Understand the app first: its brief
+
+Before checking content or rendering, follow `.claude/skills/app-brief/SKILL.md`: research who the app is for, the problem it
+solves, what owners do today and what the app changes, and write `public/apps/<slug>/brief.md` (or read
+and refresh it if it exists). No questions for this: find it in the sources. The renders refuse to run
+without it, and the voiceover and every direction's copy are built on its problem and angle.
+
+## Directions (several variations, always)
+
+Every run makes the videos in every creative direction in `directions.json` (default all three), each
+with its own copy angle and look: `main` (the listing as written, cream), `problem` (opens on the
+owner's problem, brand green) and `bold` (short and punchy, night). A direction's listing copy (headlines,
+subheads, voiceover) is drafted once by a model from the main listing files, Arabic and English together,
+into `public/apps/<slug>/directions/<id>/listing-<lang>.json`; the cards, benefits and facts stay the
+main file's (and follow it when it changes). Each direction is reviewed for clarity, voiced and rendered
+by itself. `--directions=main,bold` limits the run, `--redraft` writes a direction's copy again. Voice
+costs ElevenLabs credits per direction.
 
 ## 2. Check the content
 
-The video is built from `public/apps/<slug>/listing-<lang>.json` and its captures. If they don't
+The video is built from `public/apps/<slug>/listing-<lang>.json`: each scene shows its slide's drawn
+`pieces` (illustrated cards, never the captures). If they don't
 exist, make the listing images first (see `README.md`). No real people may show.
 
 Fields the video adds to the listing file:
@@ -33,6 +54,11 @@ the whole script to Claude (`claude -p`) for نحو and full تشكيل with cas
 grammar fix, rejects a rewrite, and saves the result to `public/apps/<slug>/vo-script-ar-<format>.json`. To fix a
 pronunciation, correct the marks there and render again. Say only what the app really does.
 
+## Story videos
+
+For a problem-then-solution ad told with made-up illustrated characters (not a feature tour), use
+`.claude/skills/app-story/SKILL.md` instead: it has its own storyboard step and `npm run story`.
+
 ## The end screen
 
 Every app video ends on the same screen, `src/components/EndCard.jsx`: logo and name, a two-line
@@ -43,10 +69,28 @@ this one only if asked.
 ## Clarity review (images, posters and videos)
 
 Every render first sends its text to a second model (Sonnet): the on-screen copy always, and the
-voiceover script when there's voice. If it flags anything, the run stops and saves
-`public/apps/<slug>/review-*.json`. Show the person each issue and suggestion and let them choose:
-rewrite the text in the source file, or keep it by setting `"accepted": true` in the review file.
-Never accept or rewrite without asking.
+voiceover script when there's voice. What it flags goes to a fixer agent (Opus) that rewrites those
+strings in the source file (`listing-<lang>.json` or `props-<lang>.json`), and the text is reviewed
+again, up to 3 rounds (`REVIEW_ROUNDS`). The run never stops for the person: anything still flagged
+after that is kept and stays in `public/apps/<slug>/review-*.json`. Every fix is logged in
+`public/apps/<slug>/fixes.json`; tell the person what changed when you report.
+
+## Poster review and automatic fixes
+
+When posters are rendered (`node scripts/render-app.mjs <slug>`), a second agent (Sonnet, Read tool
+only) opens every poster and looks for what a viewer would notice: text cut off or overlapping, cards
+clipped or squeezed, broken Arabic, low contrast, empty or crowded layouts, screenshots, photos or
+real store data, numbers that don't add up, and spelling. Its findings are saved in
+`public/apps/<slug>/review-posters-<lang>.json`.
+
+Its findings go straight to a fixer agent (Opus), which may edit only the app's `props-<lang>.json`
+and the poster layout `src/app/AppPoster.jsx` (never the card renderer shared with slides, the cover
+and videos). The posters are rendered and reviewed again, up to 3 fix rounds (`--rounds=N`); a fix that
+breaks the render goes back to the fixer with the error. Nothing stops for the person: what's still
+flagged after the last round is kept, and the ad videos are rendered after, from the fixed props.
+Every change is logged in `public/apps/<slug>/fixes.json`; tell the person what was changed and what
+was left. `--no-fix` only reviews, `--no-image-review` skips both. `npm run review:posters -- <slug>`
+reviews posters already rendered without fixing.
 
 ## 3. Render and check
 
@@ -55,5 +99,8 @@ npm run video -- <slug>
 ```
 
 It reads `video.json`, generates any missing voice files, and writes
-`out/apps/<slug>/<slug>-<format>-<lang>.mp4`. Check frames before reporting
-(`npx remotion still src/index.js Listing-<format> /path.png --frame=N --props=...` or open the mp4).
+`out/apps/<slug>/<slug>-<format>-<lang>.mp4` for `main` and the same names under
+`out/apps/<slug>/directions/<id>/` for the other directions. Check frames of every direction before
+reporting (`npx remotion still src/index.js Listing-<format> /path.png --frame=N --props=<out>/props-<format>-<lang>.json`);
+fix what's wrong in that direction's listing file and render it again (`--directions=<id>`), without asking.
+Report every video's path, each direction's opening headline, and what the reviews changed.

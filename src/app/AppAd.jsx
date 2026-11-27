@@ -8,6 +8,8 @@ import { Headline } from '../components/Headline'
 import { MUSIC_FILE, SFX } from '../copy.mjs'
 import { colors, font, Fonts, heroBackground } from '../theme'
 import { BrowserFrame, PhoneFrame } from './frames'
+import { DrawnCollage } from '../listing/ListingVideo'
+import { drawnPieces } from '../../scripts/lib/pieces.mjs'
 import { EndCard } from '../components/EndCard'
 
 // A data-driven ad for one standalone app: hook → one scene per feature (a
@@ -115,10 +117,13 @@ const FeatureScene = ({ props, feature }) => {
   const { fps } = useVideoConfig()
   const { u, width, height, landscape, tall } = useLayout()
   const enter = spring({ frame: frame - 14, fps, config: { damping: 16 } })
-  // Slow push-in, so a still screenshot feels alive.
-  const zoom = interpolate(frame, [0, FEATURE_FRAMES], [1, 1.06])
+  // Slow push-in on a screenshot, so it feels alive. Not on drawn cards: scaling text frame by frame shimmers.
+  const zoom = drawnPieces(feature) ? 1 : interpolate(frame, [0, FEATURE_FRAMES], [1, 1.06])
   const usePhone = tall && feature.mobileScreenshot
-  const shot = usePhone ? (
+  const drawn = drawnPieces(feature)
+  const shot = drawn ? (
+    <DrawnCollage list={drawn} appColor={props.appColor} width={landscape ? width * 0.52 : width * 0.88} height={landscape ? height * 0.78 : height * (tall ? 0.52 : 0.46)} />
+  ) : usePhone ? (
     <PhoneFrame src={feature.mobileScreenshot} height={height * 0.58} />
   ) : (
     <BrowserFrame src={feature.screenshot} width={landscape ? width * 0.52 : width * 0.88} url={props.domain} />

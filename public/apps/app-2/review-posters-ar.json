@@ -1,0 +1,181 @@
+{
+  "source": "274bc4972166d20ff1e23f2bb2c8737986642b33",
+  "accepted": false,
+  "images": [
+    {
+      "file": "out/apps/app-2/app-2-poster-0-ar-4x5.png",
+      "ok": false,
+      "problems": [
+        {
+          "where": "Left card «اشترِ أكثر ووفّر», first tier",
+          "issue": "The tier is labelled «قطعتان», but the app screen says «2 قطع».",
+          "suggestion": "Change the label to «2 قطع», matching the app and the «3 قطع» tier."
+        },
+        {
+          "where": "Left card, price column in both tiers",
+          "issue": "The old price is stacked under the new price. The app shows them side by side on one line. The app card's footnote «يختار العميل خيارات كل قطعة (المقاس).» is also missing.",
+          "suggestion": "Put the new and struck-through prices on one row and add the footnote under the tiers."
+        }
+      ]
+    },
+    {
+      "file": "out/apps/app-2/app-2-poster-1-ar-4x5.png",
+      "ok": false,
+      "problems": [
+        {
+          "where": "Icons on «اشترِ معًا», «كوّن باقتك» and «ترقية»",
+          "issue": "The icons differ from the app. The poster shows a single check, a plus and a straight up arrow, while the app shows a checklist, a puzzle piece and a rising trend arrow.",
+          "suggestion": "Use the app's checklist, puzzle-piece and trending-up icons."
+        },
+        {
+          "where": "«ترقية» card, orange «يناسب» box",
+          "issue": "The single word «سعرًا.» wraps alone onto a second line, which also makes this card taller than the one beside it.",
+          "suggestion": "Balance the line break (for example, move «جودة أو» down with «سعرًا») or reduce the box padding so the sentence fits."
+        },
+        {
+          "where": "Description and «يناسب» text in all four cards",
+          "issue": "The text is very small for phone viewing, especially the thin grey descriptions.",
+          "suggestion": "Increase the card text size and darken the grey, using the spare space above and below the cards."
+        }
+      ]
+    },
+    {
+      "file": "out/apps/app-2/app-2-poster-2-ar-4x5.png",
+      "ok": false,
+      "problems": [
+        {
+          "where": "«كوّن باقتك» card compared with the «الإعدادات» card",
+          "issue": "The storefront card shows only three dresses, but the settings list has four products, including «بلوزة · 89». The app screen also shows the blouse as a fourth product on a second row.",
+          "suggestion": "Add the blouse card (89) on a second row, as in the app."
+        }
+      ]
+    },
+    {
+      "file": "out/apps/app-2/app-2-poster-3-ar-4x5.png",
+      "ok": false,
+      "problems": [
+        {
+          "where": "Total in the «أضف إلى طلبك» card",
+          "issue": "The numbers appear not to add up. The two checked add-ons come to 138.40, but the total is 312.40. The extra 174 is the main product, which appears nowhere on the card.",
+          "suggestion": "Show the main product at 174 as a line in the card or label it next to the total. Alternatively, match the app screen with both boxes unchecked and a total of 174."
+        },
+        {
+          "where": "Add-on rows",
+          "issue": "The layout differs from the app: each add-on should sit in its own bordered box, with the old price beside the new price, not stacked under it.",
+          "suggestion": "Draw a border around each row and put both prices on one line."
+        }
+      ]
+    },
+    {
+      "file": "out/apps/app-2/app-2-poster-4-ar-4x5.png",
+      "ok": false,
+      "problems": [
+        {
+          "where": "Colour card, swatch label",
+          "issue": "The label reads «لون العروض», but the app says «لون الأدوات».",
+          "suggestion": "Use «لون الأدوات»."
+        },
+        {
+          "where": "Colour card, swatches",
+          "issue": "The black square swatch wraps alone onto a second row. The app shows all seven swatches in one row.",
+          "suggestion": "Shrink the swatches or gaps, or widen the card, so all seven fit on one line."
+        },
+        {
+          "where": "«اشترِ أكثر ووفّر» card",
+          "issue": "The first tier says «قطعتان» instead of the app's «2 قطع». Old prices are stacked under new prices instead of beside them, and the footnote about choosing each piece's options is missing.",
+          "suggestion": "Use «2 قطع», put both prices on one row and add the footnote."
+        }
+      ]
+    },
+    {
+      "file": "out/apps/app-2/app-2-poster-0-ar-9x16.png",
+      "ok": false,
+      "problems": [
+        {
+          "where": "Lower card «اشترِ أكثر ووفّر», first tier",
+          "issue": "The tier is labelled «قطعتان», but the app screen says «2 قطع».",
+          "suggestion": "Change the label to «2 قطع»."
+        },
+        {
+          "where": "Lower card, price column in both tiers",
+          "issue": "The old price is stacked under the new price instead of beside it as in the app. The footnote «يختار العميل خيارات كل قطعة (المقاس).» is also missing.",
+          "suggestion": "Put both prices on one row and add the footnote."
+        }
+      ]
+    },
+    {
+      "file": "out/apps/app-2/app-2-poster-1-ar-9x16.png",
+      "ok": false,
+      "problems": [
+        {
+          "where": "Space above and below the card grid",
+          "issue": "There are large empty bands between the subtitle and the cards and between the cards and the button, while the card text is very small for a phone.",
+          "suggestion": "Enlarge the cards and their text, for example in a taller single-column or larger grid layout that fills the story height."
+        },
+        {
+          "where": "Icons on «اشترِ معًا», «كوّن باقتك» and «ترقية»",
+          "issue": "The icons differ from the app's checklist, puzzle piece and rising trend arrow.",
+          "suggestion": "Use the app's icons."
+        },
+        {
+          "where": "«ترقية» card, orange «يناسب» box",
+          "issue": "The single word «سعرًا.» wraps alone onto a second line.",
+          "suggestion": "Balance the line break or give the text more width."
+        }
+      ]
+    },
+    {
+      "file": "out/apps/app-2/app-2-poster-2-ar-9x16.png",
+      "ok": false,
+      "problems": [
+        {
+          "where": "«كوّن باقتك» card compared with the «الإعدادات» card",
+          "issue": "Only three dresses are shown, but the settings list has four products including «بلوزة · 89». The app screen shows the blouse as a fourth product.",
+          "suggestion": "Add the blouse card (89) on a second row, as in the app."
+        },
+        {
+          "where": "Both cards",
+          "issue": "The cards are narrow, using under half the poster width with wide empty margins. The product chips, prices and «اخترت 2 من 3» are very small at phone size.",
+          "suggestion": "Make the cards wider with larger text, tightening vertical spacing or trimming the settings card to make room."
+        }
+      ]
+    },
+    {
+      "file": "out/apps/app-2/app-2-poster-3-ar-9x16.png",
+      "ok": false,
+      "problems": [
+        {
+          "where": "Total in the «أضف إلى طلبك» card",
+          "issue": "The two checked add-ons come to 138.40, but the total is 312.40. The main product (174) is not shown, so the numbers appear wrong.",
+          "suggestion": "Show the main product at 174 in the card or label it next to the total. Alternatively, show the app's unchecked state with a total of 174."
+        },
+        {
+          "where": "Add-on rows",
+          "issue": "The rows lack the app's bordered boxes, and old prices are stacked under new prices instead of beside them.",
+          "suggestion": "Add the row borders and put both prices on one line."
+        },
+        {
+          "where": "Space above and below the card",
+          "issue": "Large empty bands separate the subtitle, the card and the button, so the story looks unfinished.",
+          "suggestion": "Enlarge the card vertically, for example by adding the main product row, or redistribute the spacing."
+        }
+      ]
+    },
+    {
+      "file": "out/apps/app-2/app-2-poster-4-ar-9x16.png",
+      "ok": false,
+      "problems": [
+        {
+          "where": "Colour card, swatch label",
+          "issue": "The label reads «لون العروض», but the app says «لون الأدوات».",
+          "suggestion": "Use «لون الأدوات»."
+        },
+        {
+          "where": "Bottom card «اشترِ أكثر ووفّر»",
+          "issue": "The first tier says «قطعتان» instead of the app's «2 قطع». Old prices are stacked under new prices instead of beside them, and the footnote about choosing each piece's options is missing.",
+          "suggestion": "Use «2 قطع», put both prices on one row and add the footnote."
+        }
+      ]
+    }
+  ]
+}

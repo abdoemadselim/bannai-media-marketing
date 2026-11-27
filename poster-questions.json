@@ -1,0 +1,25 @@
+[
+  {
+    "id": "languages",
+    "ask": true,
+    "header": "Language",
+    "question": "English, Arabic, or both?",
+    "options": [
+      { "value": ["ar"], "label": "Arabic", "description": "Arabic posters only." },
+      { "value": ["en"], "label": "English", "description": "English posters only." },
+      { "value": ["ar", "en"], "label": "Both", "description": "One set of posters per language." }
+    ],
+    "default": ["ar", "en"]
+  },
+  {
+    "id": "formats",
+    "ask": false,
+    "header": "Sizes",
+    "question": "Which poster sizes?",
+    "options": [
+      { "value": ["4x5"], "label": "Feed", "description": "4:5 feed posts." },
+      { "value": ["4x5", "9x16"], "label": "Feed and story", "description": "4:5 feed posts and 9:16 stories." }
+    ],
+    "default": ["4x5", "9x16"]
+  }
+]

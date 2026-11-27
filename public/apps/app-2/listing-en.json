@@ -39,7 +39,69 @@
       ],
       "voiceover": "Want shoppers to order more? Namaa puts ready-made bundles and offers inside your store, including quantity discounts and add-ons, with discounts that apply automatically.",
       "reelVoiceover": "Help shoppers order more.",
-      "reel": true
+      "reel": true,
+      "pieces": [
+        {
+          "type": "bundle",
+          "title": "Frequently bought together",
+          "items": [
+            {
+              "image": "art/dress-sage.svg"
+            },
+            {
+              "image": "art/dress-pink.svg"
+            },
+            {
+              "image": "art/dress-taupe.svg"
+            }
+          ],
+          "rows": [
+            {
+              "check": true,
+              "title": "Dress",
+              "value": "SAR 174"
+            },
+            {
+              "check": true,
+              "title": "Dress",
+              "value": "SAR 149"
+            },
+            {
+              "check": true,
+              "title": "Dress",
+              "value": "SAR 144"
+            }
+          ],
+          "total": "SAR 420.30",
+          "was": "SAR 467",
+          "button": "Add bundle to cart"
+        },
+        {
+          "type": "list",
+          "boxed": true,
+          "title": "Buy more, save more",
+          "rows": [
+            {
+              "selected": true,
+              "title": "2 pieces",
+              "sub": "Save SAR 34.80",
+              "value": "SAR 313.20",
+              "was": "SAR 348"
+            },
+            {
+              "flag": "Most popular",
+              "title": "3 pieces",
+              "sub": "Save SAR 78.30",
+              "value": "SAR 443.70",
+              "was": "SAR 522"
+            }
+          ]
+        }
+      ],
+      "reference": [
+        "apps/app-2/together.png",
+        "apps/app-2/quantity.png"
+      ]
     },
     {
       "headline": [
@@ -63,7 +125,48 @@
         }
       ],
       "voiceover": "Choose from nine kinds of offers, from quantity discounts and upsells to free gifts and cart recommendations. Pick the one that fits your goal.",
-      "reelVoiceover": "Nine kinds of offers."
+      "reelVoiceover": "Nine kinds of offers.",
+      "pieces": [
+        {
+          "type": "tile",
+          "tint": "#2563eb",
+          "icon": "layers",
+          "title": "Quantity discount",
+          "text": "Tiered discounts: the more pieces a shopper buys, the bigger the discount.",
+          "fitLabel": "Best for:",
+          "fit": "Products bought in quantity."
+        },
+        {
+          "type": "tile",
+          "tint": "#c2410c",
+          "icon": "up",
+          "title": "Upgrade",
+          "text": "Suggest a better alternative to the product the shopper is viewing.",
+          "fitLabel": "Best for:",
+          "fit": "Moving shoppers to a higher-end product."
+        },
+        {
+          "type": "tile",
+          "tint": "#4f46e5",
+          "icon": "check",
+          "title": "Buy together",
+          "text": "Offer matching items alongside a product. The shopper picks what they want and adds it all in one tap.",
+          "fitLabel": "Best for:",
+          "fit": "Products that go together."
+        },
+        {
+          "type": "tile",
+          "tint": "#db2777",
+          "icon": "plus",
+          "title": "Build your bundle",
+          "text": "The shopper picks products from a list, like: pick 3 and the cheapest is free.",
+          "fitLabel": "Best for:",
+          "fit": "More pieces per order."
+        }
+      ],
+      "reference": [
+        "apps/app-2/types.png"
+      ]
     },
     {
       "headline": [
@@ -96,7 +199,68 @@
       ],
       "voiceover": "Let shoppers build their own bundle: you set the products and the reward, they choose what they like, and you preview it all before saving.",
       "reelVoiceover": "Shoppers build their own.",
-      "reel": true
+      "reel": true,
+      "pieces": [
+        {
+          "type": "picker",
+          "title": "Build your bundle",
+          "rule": "Pick 3, cheapest 20% off",
+          "status": "2 of 3 picked",
+          "items": [
+            {
+              "image": "art/dress-sage.svg",
+              "title": "Dress",
+              "price": "SAR 174",
+              "on": true
+            },
+            {
+              "image": "art/dress-pink.svg",
+              "title": "Dress",
+              "price": "SAR 149",
+              "on": true
+            },
+            {
+              "image": "art/dress-taupe.svg",
+              "title": "Dress",
+              "price": "SAR 144"
+            }
+          ],
+          "button": "Add my bundle to cart",
+          "buttonOff": true
+        },
+        {
+          "type": "form",
+          "title": "Settings",
+          "fields": [
+            {
+              "label": "Products the shopper picks from",
+              "chips": [
+                "Dress · SAR 174",
+                "Dress · SAR 149",
+                "Dress · SAR 144",
+                "Blouse · SAR 89"
+              ]
+            },
+            {
+              "label": "How many the shopper picks",
+              "value": "3"
+            },
+            {
+              "label": "Reward",
+              "value": "Percent off the cheapest",
+              "select": true
+            },
+            {
+              "label": "Discount (%)",
+              "value": "20"
+            }
+          ]
+        }
+      ],
+      "reference": [
+        "apps/app-2/build-set.png",
+        "apps/app-2/settings.png"
+      ]
     },
     {
       "headline": [
@@ -108,7 +272,7 @@
       "benefits": [
         "Free or discounted add-ons",
         "Live prices from your store",
-        "One button adds the bundle"
+        "One button adds the product and its add-ons"
       ],
       "chips": [],
       "columns": 2,
@@ -124,7 +288,35 @@
       ],
       "voiceover": "On the product page, offer free or discounted add-ons that shoppers add to the cart in a single tap.",
       "reelVoiceover": "Add-ons in one tap.",
-      "reel": true
+      "reel": true,
+      "pieces": [
+        {
+          "type": "list",
+          "title": "Add to your order",
+          "rows": [
+            {
+              "check": true,
+              "image": "art/jacket.svg",
+              "title": "Jacket",
+              "value": "SAR 67.20",
+              "was": "SAR 84"
+            },
+            {
+              "check": true,
+              "image": "art/blouse.svg",
+              "title": "Blouse",
+              "value": "SAR 71.20",
+              "was": "SAR 89"
+            }
+          ],
+          "totalLabel": "Total:",
+          "total": "SAR 312.40",
+          "button": "Add product to cart"
+        }
+      ],
+      "reference": [
+        "apps/app-2/addons.png"
+      ]
     },
     {
       "headline": [
@@ -152,7 +344,61 @@
         }
       ],
       "voiceover": "And everything matches your store's colors and wording, in Arabic and English.",
-      "reelVoiceover": "Your colors, your words."
+      "reelVoiceover": "Your colors, your words.",
+      "pieces": [
+        {
+          "type": "swatches",
+          "title": "Colors and shape",
+          "sub": "By default, your store's own colors.",
+          "label": "Widget color",
+          "colors": [
+            "#2f6b55",
+            "#2a44d4",
+            "#7b35e8",
+            "#b0283a",
+            "#b4521c",
+            "#2f394a"
+          ],
+          "custom": "#111111",
+          "active": 3
+        },
+        {
+          "type": "form",
+          "fields": [
+            {
+              "label": "Card shape",
+              "value": "Rounded corners",
+              "select": true
+            }
+          ]
+        },
+        {
+          "color": "#b0283a",
+          "type": "list",
+          "boxed": true,
+          "title": "Buy more, save more",
+          "rows": [
+            {
+              "selected": true,
+              "title": "2 pieces",
+              "sub": "Save SAR 34.80",
+              "value": "SAR 313.20",
+              "was": "SAR 348"
+            },
+            {
+              "flag": "Most popular",
+              "title": "3 pieces",
+              "sub": "Save SAR 78.30",
+              "value": "SAR 443.70",
+              "was": "SAR 522"
+            }
+          ]
+        }
+      ],
+      "reference": [
+        "apps/app-2/appearance.png",
+        "apps/app-2/quantity.png"
+      ]
     }
   ],
   "end": {
@@ -163,5 +409,25 @@
     "accent": "right in your store.",
     "button": "Enable it on BannAi",
     "voiceover": "Namaa BannAi. Enable it today from the BannAi marketplace."
-  }
+  },
+  "story": {
+    "chips": [
+      "BUNDLES: A CUSTOM THEME REBUILD",
+      "VOLUME PRICING: A DASHBOARD MAZE",
+      "AUTO-APPLIED PRICES: HAND-TYPED BANNERS",
+      "Upgrades: an email thread",
+      "Free gift: a calendar reminder",
+      "Recommendations: a spreadsheet",
+      "Items per bundle: a back-and-forth chat",
+      "Bundle preview: publish and hope"
+    ],
+    "vo": [
+      "The shopper came for one dress and would have bought three. The offer never showed. Namaa BannAi.",
+      "Namaa BannAi brings the offer into the store itself: bundles, volume deals, add-ons, and a discount that applies automatically.",
+      "Every goal gets its weapon: tiered discounts, a nudge to the better product, a gift bar racing to full, cart recommendations.",
+      "Then let shoppers build their own bundle. You choose the products, the number of pieces, and a discount on the cheapest item, and preview it live before you save.",
+      "Namaa BannAi. Enable it today from the BannAi marketplace."
+    ]
+  },
+  "appColor": "#1f3d2b"
 }

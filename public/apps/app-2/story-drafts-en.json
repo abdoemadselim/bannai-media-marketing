@@ -1,0 +1,62 @@
+[
+  {
+    "tone": "deadpan",
+    "chips": [
+      "QUANTITY DISCOUNTS: A CART-ONLY SURPRISE",
+      "BOUGHT TOGETHER: A THEME EDIT",
+      "ADD-ONS: A DEVELOPER TICKET",
+      "Better product: a chat message",
+      "Free gift: a sticky note",
+      "Cart picks: guesswork",
+      "Pick-your-pieces: a phone call",
+      "Cheapest-item discount: a calculator"
+    ],
+    "vo": [
+      "Another night, another order with exactly one item in it. Someone should fix that. Namaa BannAi.",
+      "It puts bundles, quantity deals and add-ons right in your store, and the discount applies itself. No theme edits. No tickets.",
+      "Pick an offer for the goal: tiered pricing, an upgrade, a free gift with a progress bar, cart recommendations.",
+      "Or let shoppers build their own bundle. You choose the products and pieces; the cheapest one gets the discount.",
+      "Namaa BannAi. Enable it today from the BannAi marketplace."
+    ]
+  },
+  {
+    "tone": "playful",
+    "chips": [
+      "ADD-ON PRODUCTS: A 'DON'T FORGET' DM",
+      "AUTO DISCOUNTS: A COUPON IN THE CAPTION",
+      "TIERED DEALS: A HANDWRITTEN PRICE LIST",
+      "Upgrades: a voice note",
+      "Gift progress bar: a mental note",
+      "Cart suggestions: a broadcast message",
+      "Store products: a screenshot collage",
+      "Live preview: fingers crossed"
+    ],
+    "vo": [
+      "What if the shopper saw your deal before the cart, not after? Meet Namaa BannAi.",
+      "Now the deal lives inside your store: buy more, pair it up, tap to add an extra. The discount applies itself.",
+      "Nine offer types to play with: bigger tiers, fancier upgrades, a gift bar that fills up, cart suggestions.",
+      "And the fun part: shoppers build their own bundle from your products, pick their pieces, and watch the cheapest one get cheaper.",
+      "Namaa BannAi. Enable it today from the BannAi marketplace."
+    ]
+  },
+  {
+    "tone": "dramatic",
+    "chips": [
+      "BUNDLES: A CUSTOM THEME REBUILD",
+      "VOLUME PRICING: A DASHBOARD MAZE",
+      "AUTO-APPLIED PRICES: HAND-TYPED BANNERS",
+      "Step-up offers: an email thread",
+      "Free-gift goal: a calendar reminder",
+      "Recommendations: a spreadsheet",
+      "Piece count: a back-and-forth chat",
+      "Bundle preview: publish and pray"
+    ],
+    "vo": [
+      "The shopper came for one dress. Three would have fit. The offer never showed. Namaa BannAi.",
+      "Namaa BannAi brings the offer into the store itself: bundles, volume deals, add-ons, and a discount that applies automatically.",
+      "Every goal gets its weapon: tiered discounts, a nudge to the better product, a gift bar racing to full, cart recommendations.",
+      "Then hand shoppers the power: your products, your piece count, the cheapest item discounted, and a live preview before you save.",
+      "Namaa BannAi. Enable it today from the BannAi marketplace."
+    ]
+  }
+]

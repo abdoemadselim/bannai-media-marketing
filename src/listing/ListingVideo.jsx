@@ -1,12 +1,14 @@
-import { AbsoluteFill, Audio, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
+import { useLayoutEffect, useRef, useState } from 'react'
+import { AbsoluteFill, Audio, cancelRender, continueRender, delayRender, Img, interpolate, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion'
 import { linearTiming, TransitionSeries } from '@remotion/transitions'
 import { fade } from '@remotion/transitions/fade'
 import { slide as slideIn } from '@remotion/transitions/slide'
 import { getAudioDurationInSeconds, getImageDimensions } from '@remotion/media-utils'
 import { MUSIC_FILE, SFX } from '../copy.mjs'
-import { colors, font, Fonts, FPS } from '../theme'
+import { colors, font, Fonts, FPS, lookOf } from '../theme'
 import { sceneSlides } from './scenes.mjs'
-import { Backdrop, Brand, EndCard, Rise, Title, useEnter } from '../components/EndCard'
+import { Backdrop, Brand, EndCard, LookContext, Rise, Title, useEnter, useLook } from '../components/EndCard'
+import { drawnPieces, pieceHtml, piecesCss, WIDE } from '../../scripts/lib/pieces.mjs'
 
 // An app's marketplace video, built from the same listing file as its slide
 // images: one scene per slide (its captures fly in beside the copy), then the
@@ -24,7 +26,7 @@ export const calculateListingMetadata = async ({ props }) => {
     sceneSlides(props, props.format).map(async (slide) => ({
       ...slide,
       crops: await Promise.all(
-        slide.crops.map(async (crop) => {
+        (drawnPieces(slide) ? [] : slide.crops || []).map(async (crop) => {
           const { width, height } = await getImageDimensions(staticFile(crop.src))
           return { x: 0, y: 0, w: width, h: height, ...crop, imageWidth: width }
         }),
@@ -88,7 +90,7 @@ const Card = ({ crop, delay }) => {
   )
 }
 
-const Collage = ({ crops, width, height }) => (
+export const Collage = ({ crops, width, height }) => (
   <div style={{ width, height, display: 'flex', gap: 48, alignItems: 'center', justifyContent: 'center' }}>
     {arrange(crops, width, height, 48).map((col, i) => (
       <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 48, alignItems: 'center' }}>
@@ -99,6 +101,49 @@ const Collage = ({ crops, width, height }) => (
     ))}
   </div>
 )
+
+// The illustrative cards (a slide's or ad feature's `pieces`), the same ones the slides and posters
+// show (`still` for posters: no entrance). Laid out at a natural width, measured once the fonts are in, then zoomed (as type size, so
+// it reflows) to the largest size that fits the box, before the frame is drawn.
+export const DrawnCollage = ({ list, width, height, appColor, maxZoom = 2.5, still = false }) => {
+  const grid = useRef(null)
+  const [handle] = useState(() => delayRender('fit pieces'))
+  // A tall box stacks up to three cards in one column.
+  const single = list.length === 1 || (list.length <= 3 && height > width * 0.9 && !list.some((p) => WIDE.includes(p.type)))
+  useLayoutEffect(() => {
+    document.fonts.ready.then(() => {
+      const el = grid.current
+      el.style.zoom = 1
+      const natural = el.getBoundingClientRect()
+      el.style.zoom = Math.min(width / natural.width, height / natural.height, maxZoom)
+      continueRender(handle)
+    }, cancelRender)
+  }, [handle, height, width, maxZoom])
+  return (
+    <div style={{ width, height, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <style>{piecesCss}</style>
+      <div ref={grid} className={`grid${single ? ' single' : ''}`} style={{ width: single ? 520 : 960, ...(appColor ? { '--app': appColor } : {}) }}>
+        {list.map((p, i) => (
+          <div key={i} style={{ columnSpan: WIDE.includes(p.type) ? 'all' : undefined, ...(p.color ? { '--app': p.color } : {}) }}>
+            {still ? <div dangerouslySetInnerHTML={{ __html: pieceHtml(p, { imageUrl: staticFile }) }} /> : <DrawnCard delay={16 + i * 8} html={pieceHtml(p, { imageUrl: staticFile })} />}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// Rises in once, then holds still: no floating, no scaling, so the drawn text stays crisp.
+const DrawnCard = ({ html, delay }) => {
+  const p = useEnter(delay, 18)
+  return <div style={{ opacity: Math.min(1, p * 1.4), transform: p < 0.999 ? `translateY(${Math.round((1 - p) * 90)}px)` : undefined }} dangerouslySetInnerHTML={{ __html: html }} />
+}
+
+/** A slide's visual: its drawn pieces, or its screenshot crops when it has none (or `useScreenshots`). */
+export const SlideVisual = ({ slide, width, height, appColor }) => {
+  const drawn = drawnPieces(slide)
+  return drawn ? <DrawnCollage list={drawn} width={width} height={height} appColor={appColor || slide.appColor} /> : <Collage crops={slide.crops} width={width} height={height} />
+}
 
 const Benefits = ({ items, accentColor, sceneFrames }) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
@@ -114,17 +159,19 @@ const Benefits = ({ items, accentColor, sceneFrames }) => (
 
 const SlideScene = ({ slide, accentColor, frames }) => {
   const frame = useCurrentFrame()
+  const look = useLook()
   const { width, height } = useVideoConfig()
   const reel = height > width
-  const push = interpolate(frame, [0, frames], [1, 1.035])
+  // A slow push-in on screenshots only: drawn text shimmers when it scales frame by frame.
+  const push = drawnPieces(slide) ? 1 : interpolate(frame, [0, frames], [1, 1.035])
   const copy = (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 30, alignItems: reel ? 'center' : 'flex-start', textAlign: reel ? 'center' : 'start', width: reel ? width - 140 : 760 }}>
       <Rise delay={0}>
         <Brand props={slide} size={reel ? 40 : 34} />
       </Rise>
-      <Title lines={slide.headline} accent={slide.accent} accentColor={accentColor} size={reel ? 82 : 70} />
+      <Title lines={slide.headline} accent={slide.accent} size={reel ? 82 : 70} maxWidth={reel ? width - 140 : 760} />
       {slide.subhead && (
-        <Rise delay={18} style={{ fontSize: reel ? 40 : 34, color: colors.mutedInk, lineHeight: 1.6 }}>
+        <Rise delay={18} style={{ fontSize: reel ? 40 : 34, color: look.muted, lineHeight: 1.6 }}>
           {slide.subhead}
         </Rise>
       )}
@@ -136,7 +183,7 @@ const SlideScene = ({ slide, accentColor, frames }) => {
       <Backdrop />
       <div style={{ position: 'relative' }}>{copy}</div>
       <div style={{ position: 'relative', transform: `scale(${push})` }}>
-        <Collage crops={slide.crops} width={reel ? width - 100 : 980} height={reel ? 1050 : 880} />
+        <SlideVisual slide={slide} width={reel ? width - 100 : 980} height={reel ? 1000 : 880} />
       </div>
     </AbsoluteFill>
   )
@@ -146,6 +193,8 @@ export const ListingVideo = (props) => {
   const { scenes = [], frames = [], voice } = props
   if (!frames.length) return null
   const accentColor = props.accentColor || colors.amber
+  // `look` comes from the direction (directions.json); a listing without one stays cream.
+  const look = lookOf(props.look)
   const starts = frames.map((_, i) => total(frames.slice(0, i + 1)) - frames[i])
   const all = [
     ...scenes.map((slide, i) => <SlideScene slide={slide} accentColor={accentColor} frames={frames[i]} />),
@@ -154,7 +203,8 @@ export const ListingVideo = (props) => {
   const end = total(frames)
   const music = voice ? 0.14 : 0.4
   return (
-    <AbsoluteFill style={{ ...font, direction: props.lang === 'ar' ? 'rtl' : 'ltr', color: colors.ink, background: colors.cream }}>
+    <LookContext.Provider value={look}>
+    <AbsoluteFill style={{ ...font, direction: props.lang === 'ar' ? 'rtl' : 'ltr', color: look.text, background: look.background }}>
       <Fonts />
       <Audio loop src={staticFile(MUSIC_FILE)} volume={(f) => music * interpolate(f, [0, 20, end - 45, end], [0, 1, 1, 0], { extrapolateRight: 'clamp' })} />
       {voice?.map((file, i) => (
@@ -178,5 +228,6 @@ export const ListingVideo = (props) => {
         ])}
       </TransitionSeries>
     </AbsoluteFill>
+    </LookContext.Provider>
   )
 }

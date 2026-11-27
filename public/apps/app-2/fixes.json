@@ -1,0 +1,342 @@
+[
+  {
+    "at": "2026-11-26T19:36:20.870Z",
+    "what": "copy (public/apps/app-2/review-copy-ar.json)",
+    "problems": [
+      {
+        "item": {
+          "app": "نماء بناي",
+          "headline": [
+            "عميلك يطلب أكثر،",
+            "وأنت تكسب أكثر."
+          ],
+          "subhead": "باقات وعروض جاهزة داخل متجرك.",
+          "benefits": [
+            "خصم الكمية",
+            "منتجات تُشترى معًا",
+            "منتجات إضافية",
+            "الخصم يُطبَّق تلقائيًا"
+          ],
+          "chips": [
+            "صفحة المنتج",
+            "السلة",
+            "الرئيسية"
+          ],
+          "cards": [
+            "يُشترى عادةً معًا",
+            "فستان",
+            "174 ر.س",
+            "فستان",
+            "149 ر.س",
+            "فستان",
+            "144 ر.س",
+            "420.30 ر.س",
+            "467 ر.س",
+            "أضف الباقة للسلة",
+            "اشترِ أكثر ووفّر",
+            "2 قطع",
+            "وفّر 34.80 ر.س",
+            "313.20 ر.س",
+            "348 ر.س",
+            "الأكثر طلبًا",
+            "3 قطع",
+            "وفّر 78.30 ر.س",
+            "443.70 ر.س",
+            "522 ر.س"
+          ]
+        },
+        "ok": false,
+        "issue": "Grammar: \"2 قطع\" is incorrect in Arabic. Two items take the dual form.",
+        "suggestion": "2 قطع → قطعتان",
+        "number": 1
+      },
+      {
+        "item": {
+          "app": "نماء بناي",
+          "headline": [
+            "بألوان متجرك،",
+            "وبنصوصك."
+          ],
+          "subhead": "شكل العروض يتبع هوية متجرك.",
+          "benefits": [
+            "اختيار لون العروض",
+            "شكل البطاقات",
+            "عناوين بالعربية والإنجليزية",
+            "معاينة للجوال والحاسوب"
+          ],
+          "cards": [
+            "الألوان والشكل",
+            "الافتراضي هو ألوان متجرك نفسها.",
+            "لون الأدوات",
+            "شكل البطاقات",
+            "زوايا مستديرة",
+            "اشترِ أكثر ووفّر",
+            "2 قطع",
+            "وفّر 34.80 ر.س",
+            "313.20 ر.س",
+            "348 ر.س",
+            "الأكثر طلبًا",
+            "3 قطع",
+            "وفّر 78.30 ر.س",
+            "443.70 ر.س",
+            "522 ر.س"
+          ]
+        },
+        "ok": false,
+        "issue": "\"لون الأدوات\" is unclear to someone new to the app: \"الأدوات\" reads like ordinary tools, while the rest of the slide calls them offers (\"العروض\"). Also, \"2 قطع\" is incorrect in Arabic, as two items take the dual form.",
+        "suggestion": "لون الأدوات → لون العروض، 2 قطع → قطعتان",
+        "number": 5
+      }
+    ],
+    "changes": [
+      {
+        "file": "public/apps/app-2/listing-ar.json",
+        "change": "Changed the quantity-discount row title \"2 قطع\" to \"قطعتان\" (the Arabic dual form) on both slides, lines 86 and 419. This fixes the grammar issue in both flagged items."
+      },
+      {
+        "file": "public/apps/app-2/listing-ar.json",
+        "change": "Changed the swatches label \"لون الأدوات\" to \"لون العروض\" (line 389), so it uses the same word for offers as the rest of the slide. This fixes the unclear-term issue in the second item."
+      }
+    ]
+  },
+  {
+    "at": "2026-11-26T19:52:10.886Z",
+    "what": "copy (public/apps/app-2/review-copy-en.json)",
+    "problems": [
+      {
+        "item": {
+          "app": "Namaa BannAi",
+          "headline": [
+            "Nine ways to grow",
+            "your cart value."
+          ],
+          "subhead": "Pick the offer type that fits your goal.",
+          "benefits": [
+            "Tiered quantity discounts",
+            "Upsell to a better product",
+            "Free gift with a progress bar",
+            "Cart recommendations"
+          ],
+          "cards": [
+            "Quantity discount",
+            "Tiered discounts: the more pieces a shopper buys, the bigger the discount.",
+            "Best for:",
+            "Products bought in quantity.",
+            "Upgrade",
+            "Suggest a better alternative to the product the shopper is viewing.",
+            "Best for:",
+            "Moving shoppers to a higher-end product.",
+            "Buy together",
+            "The product with items that go with it. The shopper picks what they want and adds it in one tap.",
+            "Best for:",
+            "Products that go together.",
+            "Build your bundle",
+            "The shopper picks products from a list, like: pick 3 and the cheapest is free.",
+            "Best for:",
+            "More pieces per order."
+          ]
+        },
+        "ok": false,
+        "issue": "In the \"Buy together\" card, \"The product with items that go with it.\" is a verbless fragment with a circular-sounding \"with ... with it\". At a glance, it isn't clear what the offer does.",
+        "suggestion": "The product with items that go with it. The shopper picks what they want and adds it in one tap. → Offer matching items alongside a product. The shopper picks what they want and adds it all in one tap.",
+        "number": 2
+      }
+    ],
+    "changes": [
+      {
+        "file": "public/apps/app-2/listing-en.json",
+        "change": "Rewrote the \"Buy together\" card text from \"The product with items that go with it. The shopper picks what they want and adds it in one tap.\" to \"Offer matching items alongside a product. The shopper picks what they want and adds it all in one tap.\" This replaces the verbless, circular fragment with a clear statement of what the offer does, as the reviewer suggested."
+      }
+    ]
+  },
+  {
+    "at": "2026-11-26T20:42:00.033Z",
+    "what": "copy (public/apps/app-2/review-copy-ar.json)",
+    "problems": [
+      {
+        "item": {
+          "app": "نماء بناي",
+          "headline": [
+            "منتجك يبيع،",
+            "والإضافات تكبّر السلة."
+          ],
+          "subhead": "اعرض المنتجات المكمّلة ليضيفها عميلك بضغطة.",
+          "benefits": [
+            "إضافات مجانية أو بخصم",
+            "أسعار من متجرك مباشرة",
+            "زر واحد يضيف الباقة"
+          ],
+          "cards": [
+            "أضف إلى طلبك",
+            "جاكيت",
+            "67.20 ر.س",
+            "84 ر.س",
+            "بلوزة",
+            "71.20 ر.س",
+            "89 ر.س",
+            "الإجمالي:",
+            "174 ر.س",
+            "أضف المنتج للسلة"
+          ]
+        },
+        "ok": false,
+        "issue": "The benefit says one button adds the bundle, but the card's button says \"Add the product to cart\" and the total (174) includes neither add-on (67.20 and 71.20). The scene appears to add only the main product, so it doesn't support the claim. If the add-ons are meant to be selected, show the bundle total and button label.",
+        "suggestion": "أضف المنتج للسلة → أضف الباقة للسلة، 174 ر.س → 312.40 ر.س",
+        "number": 4
+      }
+    ],
+    "changes": [
+      {
+        "file": "public/apps/app-2/listing-ar.json",
+        "change": "On the «أضف إلى طلبك» card, I changed the button from «أضف المنتج للسلة» to «أضف الباقة للسلة». The button now matches the benefit «زر واحد يضيف الباقة»."
+      },
+      {
+        "file": "public/apps/app-2/listing-ar.json",
+        "change": "On the same card, I changed the total from 174 ر.س to 312.40 ر.س, which is 174 + 67.20 + 71.20. The total now includes both add-ons, so it shows the full bundle."
+      },
+      {
+        "file": "public/apps/app-2/listing-ar.json",
+        "change": "I also set \"check\" to true on the جاكيت and بلوزة rows, which is beyond the text you flagged. With the boxes unchecked, the card would show both add-ons as unselected next to a total that includes them, so the scene would still contradict itself. No other text changed."
+      }
+    ]
+  },
+  {
+    "at": "2026-11-26T21:07:44.300Z",
+    "what": "copy (public/apps/app-2/review-copy-en.json)",
+    "problems": [
+      {
+        "item": {
+          "app": "Namaa BannAi",
+          "headline": [
+            "Your product sells,",
+            "add-ons grow the cart."
+          ],
+          "subhead": "Show matching products, added in one tap.",
+          "benefits": [
+            "Free or discounted add-ons",
+            "Live prices from your store",
+            "One button adds the bundle"
+          ],
+          "cards": [
+            "Add to your order",
+            "Jacket",
+            "SAR 67.20",
+            "SAR 84",
+            "Blouse",
+            "SAR 71.20",
+            "SAR 89",
+            "Total:",
+            "SAR 174",
+            "Add product to cart"
+          ]
+        },
+        "ok": false,
+        "issue": "The widget doesn't support the bundle claim. The total (SAR 174) doesn't match the listed add-ons (SAR 67.20 and SAR 71.20), no SAR 174 item appears in the text, and the button says \"Add product to cart\" while the benefit says \"One button adds the bundle\". The suggestion assumes SAR 174 is the main product and shows the state with both add-ons selected.",
+        "suggestion": "\"Total: SAR 174\" → \"Total: SAR 312.40\"; \"Add product to cart\" → \"Add bundle to cart\"",
+        "number": 4
+      }
+    ],
+    "changes": [
+      {
+        "file": "public/apps/app-2/listing-en.json",
+        "change": "Add-ons widget: changed \"Total: SAR 174\" to \"Total: SAR 312.40\" (the SAR 174 dress plus SAR 67.20 and SAR 71.20). The total now matches the listed add-ons. The non-breaking space after SAR is kept, as elsewhere in the file."
+      },
+      {
+        "file": "public/apps/app-2/listing-en.json",
+        "change": "Add-ons widget: changed the button from \"Add product to cart\" to \"Add bundle to cart\" so it matches the benefit \"One button adds the bundle\"."
+      },
+      {
+        "file": "public/apps/app-2/listing-en.json",
+        "change": "Add-ons widget: set \"check\" to true on the Jacket and Blouse rows so both add-ons show as selected, which is the state the SAR 312.40 total describes. This is a display flag, not on-screen text."
+      }
+    ]
+  },
+  {
+    "at": "2026-11-26T21:32:27.770Z",
+    "what": "copy (public/apps/app-2/review-app-copy-ar.json)",
+    "problems": [
+      {
+        "item": {
+          "app": "نماء بناي",
+          "headline": [
+            "بألوان متجرك،",
+            "وبنصوصك."
+          ],
+          "caption": "شكل العروض يتبع هوية متجرك.",
+          "chip": "بألوان متجرك",
+          "cards": [
+            "الألوان والشكل",
+            "الافتراضي هو ألوان متجرك نفسها.",
+            "لون العروض",
+            "شكل البطاقات",
+            "زوايا مستديرة",
+            "اشترِ أكثر ووفّر",
+            "قطعتان",
+            "وفّر 34.80 ر.س",
+            "313.20 ر.س",
+            "348 ر.س",
+            "الأكثر طلبًا",
+            "3 قطع",
+            "وفّر 78.30 ر.س",
+            "443.70 ر.س",
+            "522 ر.س"
+          ]
+        },
+        "ok": false,
+        "issue": "The headline claims the offers use your own texts (\"وبنصوصك\"), but the scene shows only colour and card-shape settings, with nothing about editing text. The headline also never says what takes the store's colours.",
+        "suggestion": "«بألوان متجرك، وبنصوصك.» → «عروضك، بألوان متجرك.»",
+        "number": 5
+      }
+    ],
+    "changes": [
+      {
+        "file": "public/apps/app-2/props-ar.json",
+        "change": "Changed the headline from «بألوان متجرك، / وبنصوصك.» to «عروضك، / بألوان متجرك.». This drops the text-editing claim the scene doesn't show and says the offers are what take the store's colours. I moved the accent from «وبنصوصك.» to «بألوان متجرك.» so it still matches a line of the headline."
+      }
+    ]
+  },
+  {
+    "at": "2026-11-26T21:32:54.515Z",
+    "what": "copy (public/apps/app-2/review-app-copy-en.json)",
+    "problems": [
+      {
+        "item": {
+          "app": "Namaa BannAi",
+          "headline": [
+            "Your colors,",
+            "your words."
+          ],
+          "caption": "Widgets that match your store.",
+          "chip": "Your colors",
+          "cards": [
+            "Colors and shape",
+            "By default, your store's own colors.",
+            "Widget color",
+            "Card shape",
+            "Rounded corners",
+            "Buy more, save more",
+            "2 pieces",
+            "Save SAR 34.80",
+            "SAR 313.20",
+            "SAR 348",
+            "Most popular",
+            "3 pieces",
+            "Save SAR 78.30",
+            "SAR 443.70",
+            "SAR 522"
+          ]
+        },
+        "ok": false,
+        "issue": "The headline promises \"your words\", but the scene only shows color and card shape settings. Nothing shows that the store owner can edit the widget text.",
+        "suggestion": "your words. → your card shape.",
+        "number": 5
+      }
+    ],
+    "changes": [
+      {
+        "file": "public/apps/app-2/props-en.json",
+        "change": "Changed the headline's second line from \"your words.\" to \"your card shape.\" and updated the accent to match, so the headline promises only what the slide shows (the widget color and card shape settings). This fixes the headline promising editable widget text that the scene never shows."
+      }
+    ]
+  }
+]

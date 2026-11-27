@@ -1,0 +1,88 @@
+{
+  "source": "cfe9cec6469e8d152f3632c05248928a5ee3e627",
+  "accepted": false,
+  "items": [
+    {
+      "item": {
+        "line": "The shopper came for one dress and would have bought three. The offer never showed. Namaa BannAi.",
+        "onScreen": [
+          "Namaa BannAi",
+          "BUNDLES: A CUSTOM THEME REBUILD",
+          "VOLUME PRICING: A DASHBOARD MAZE",
+          "AUTO-APPLIED PRICES: HAND-TYPED BANNERS",
+          "Upgrades: an email thread",
+          "Free gift: a calendar reminder",
+          "Recommendations: a spreadsheet",
+          "Items per bundle: a back-and-forth chat",
+          "Bundle preview: publish and hope"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "line": "Namaa BannAi brings the offer into the store itself: bundles, volume deals, add-ons, and a discount that applies automatically.",
+        "onScreen": [
+          "Namaa BannAi",
+          "Bigger orders,",
+          "higher earnings.",
+          "Ready-made bundles and offers inside your store.",
+          "Quantity discounts",
+          "Frequently bought together",
+          "Add-on products",
+          "Discounts apply automatically",
+          "Bought together",
+          "Quantity discount",
+          "Add-ons"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "line": "Every goal gets its weapon: tiered discounts, a nudge to the better product, a gift bar racing to full, cart recommendations.",
+        "onScreen": [
+          "Namaa BannAi",
+          "Nine ways to grow",
+          "your cart value.",
+          "Pick the offer type that fits your goal.",
+          "Tiered quantity discounts",
+          "Upsell to a better product",
+          "Free gift with a progress bar",
+          "Cart recommendations",
+          "Choose a bundle type"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "line": "Then let shoppers build their own bundle. You choose the products, the number of pieces, and a discount on the cheapest item, and preview it live before you save.",
+        "onScreen": [
+          "Namaa BannAi",
+          "Let shoppers build",
+          "their own bundle.",
+          "You set the products and reward. They choose.",
+          "Products from your store",
+          "Number of pieces to pick",
+          "Discount on the cheapest item",
+          "Live preview before saving",
+          "What shoppers see",
+          "Your settings"
+        ]
+      },
+      "ok": true
+    },
+    {
+      "item": {
+        "line": "Namaa BannAi. Enable it today from the BannAi marketplace.",
+        "onScreen": [
+          "Namaa BannAi",
+          "Grow every order,",
+          "right in your store."
+        ]
+      },
+      "ok": true
+    }
+  ]
+}

@@ -1,30 +1,37 @@
 [
   {
+    "id": "format",
+    "ask": true,
+    "header": "Length",
+    "question": "A short reel, a long video, or both?",
+    "options": [
+      { "value": "reel", "label": "Reel", "description": "About 18 seconds, vertical 9:16, three highlights." },
+      { "value": "full", "label": "Long video", "description": "About 1 minute, landscape 16:9, every feature with its benefits." },
+      { "value": "both", "label": "Both", "description": "A reel and a long video." }
+    ],
+    "default": "full"
+  },
+  {
+    "id": "languages",
+    "ask": true,
+    "header": "Language",
+    "question": "English, Arabic, or both?",
+    "options": [
+      { "value": ["ar"], "label": "Arabic", "description": "Arabic only." },
+      { "value": ["en"], "label": "English", "description": "English text; the app screens stay as captured." },
+      { "value": ["ar", "en"], "label": "Both", "description": "One set of videos per language." }
+    ],
+    "default": ["ar", "en"]
+  },
+  {
     "id": "voice",
+    "ask": false,
     "header": "Voice",
     "question": "Should the video have a voiceover? (Voice uses ElevenLabs credits.)",
     "options": [
       { "value": false, "label": "No voice", "description": "Music and on-screen text only." },
       { "value": true, "label": "With voice", "description": "Narrated by ElevenLabs; Arabic is فصحى with full تشكيل." }
-    ]
-  },
-  {
-    "id": "format",
-    "header": "Length",
-    "question": "A short reel or a full explainer?",
-    "options": [
-      { "value": "reel", "label": "Short reel", "description": "About 18 seconds, vertical 9:16, three highlights." },
-      { "value": "full", "label": "Full explainer", "description": "About 1 minute, landscape 16:9, every feature with its benefits." }
-    ]
-  },
-  {
-    "id": "languages",
-    "header": "Language",
-    "question": "Which languages?",
-    "options": [
-      { "value": ["ar"], "label": "Arabic", "description": "Arabic only." },
-      { "value": ["en"], "label": "English", "description": "English text; the app screens stay as captured." },
-      { "value": ["ar", "en"], "label": "Both", "description": "One video per language." }
-    ]
+    ],
+    "default": true
   }
 ]

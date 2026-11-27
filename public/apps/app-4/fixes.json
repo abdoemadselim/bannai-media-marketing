@@ -1,0 +1,67 @@
+[
+  {
+    "at": "2026-11-26T17:03:55.112Z",
+    "what": "copy (public/apps/app-4/review-copy-en.json)",
+    "problems": [
+      {
+        "item": {
+          "app": "BannAi Offers",
+          "headline": [
+            "Show visitors offers,",
+            "turn them into buyers."
+          ],
+          "subhead": "Popups, bars and notices inside your store.",
+          "benefits": [
+            "Popups with a discount code",
+            "Bars across the top of the store",
+            "Small notices in the page corner",
+            "Floating buttons and WhatsApp"
+          ],
+          "chips": [
+            "Home",
+            "Product page",
+            "Cart"
+          ],
+          "cards": [
+            "SAR 45 left for free shipping",
+            "Welcome to our store",
+            "10% off your first order with code",
+            "WELCOME10",
+            "Shop now",
+            "Someone in Riyadh bought Oud Perfume",
+            "4 minutes ago",
+            "18 people added this to cart today"
+          ]
+        },
+        "ok": false,
+        "issue": "\"Floating buttons and WhatsApp\" is unclear: WhatsApp reads as a separate feature, possibly messaging, rather than a kind of floating button.",
+        "suggestion": "Floating buttons and WhatsApp → Floating buttons, including WhatsApp",
+        "number": 1
+      },
+      {
+        "item": {
+          "app": "BannAi Offers",
+          "headline": [
+            "Your offers in front of every visitor,",
+            "at the right moment."
+          ],
+          "button": "Enable it on BannAi"
+        },
+        "ok": false,
+        "issue": "\"Every visitor\" contradicts the earlier targeting message (\"for the right visitor\", \"You choose when, where and who\").",
+        "suggestion": "Your offers in front of every visitor, → Your offers in front of the right visitor,",
+        "number": 6
+      }
+    ],
+    "changes": [
+      {
+        "file": "public/apps/app-4/listing-en.json",
+        "change": "Benefit \"Floating buttons and WhatsApp\" → \"Floating buttons, including WhatsApp\". It now reads as one kind of floating button, not a separate messaging feature."
+      },
+      {
+        "file": "public/apps/app-4/listing-en.json",
+        "change": "End-screen headline line \"Your offers in front of every visitor,\" → \"Your offers in front of the right visitor,\". This matches the targeting message. The accent line \"at the right moment.\" and the closing call to action are unchanged."
+      }
+    ]
+  }
+]

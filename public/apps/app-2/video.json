@@ -1,1 +1,1 @@
-{ "voice": false, "format": "reel", "languages": ["ar"] }
+{ "voice": true, "format": "full", "languages": ["ar", "en"] }

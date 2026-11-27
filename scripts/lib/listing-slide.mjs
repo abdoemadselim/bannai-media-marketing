@@ -1,9 +1,11 @@
-// HTML for one marketplace listing slide: a collage of real UI crops on one
-// side, the app's pitch on the other. Pure string in, string out; render.mjs
-// screenshots it. Crops are pixel boxes into the app's own screenshots.
+// HTML for one marketplace listing slide: the app's illustrative cards (`pieces`,
+// drawn in pieces.mjs) on one side, the app's pitch on the other. Pure string in,
+// string out; render-listing.mjs screenshots it. A slide with `useScreenshots` (or
+// no pieces) shows crops instead: pixel boxes into the app's own captures.
 import { pathToFileURL } from 'node:url'
 import { join } from 'node:path'
 import { imageSize } from './image-size.mjs'
+import { drawnPieces, pieces, piecesCss } from './pieces.mjs'
 
 export const SLIDE = { width: 1600, height: 900 }
 
@@ -64,13 +66,34 @@ const mark = (line, accent) => {
   return `${esc(before)}<span class="mark">${esc(accent)}</span>${esc(after.join(accent))}`
 }
 
+// The pieces grow or shrink (as type size, so they reflow) until they fill `room`; any text that
+// runs past its card's edge is reported in window.__clipped and fails the render.
+export const FIT_SCRIPT = (room, roomWidth) => `<script>
+document.fonts.ready.then(() => {
+  const grid = document.querySelector('.grid')
+  for (let z = 1.3; z >= 0.45; z -= 0.02) {
+    grid.style.zoom = z
+    const r = grid.getBoundingClientRect()
+    if (r.height <= ${room} && ${roomWidth ? `r.width <= ${roomWidth}` : 'true'}) break
+  }
+  window.__clipped = [...grid.querySelectorAll('.piece *')].flatMap((el) => {
+    const card = el.closest('.piece').getBoundingClientRect()
+    const r = el.getBoundingClientRect()
+    return r.width && (r.right > card.right + 1 || r.left < card.left - 1) ? [el.textContent.trim().slice(0, 40)] : []
+  })
+  window.__fitted = true
+})
+</script>`
+
 export function listingSlide(root, listing) {
   const rtl = listing.lang === 'ar'
   const accent = listing.accentColor || '#f3b55f'
-  const crops = listing.crops.map((c) => boxed(root, c))
-  const columns = layout(crops, listing.columns || 2)
-    .map((col) => `<div class="col">${col.map((c) => card(root, c)).join('')}</div>`)
-    .join('')
+  const drawn = drawnPieces(listing)
+  const columns = drawn
+    ? pieces(drawn, { single: listing.columns === 1 || drawn.length === 1, appColor: listing.appColor, imageUrl: (image) => fileUrl(root, 'public', image) })
+    : layout(listing.crops.map((c) => boxed(root, c)), listing.columns || 2)
+        .map((col) => `<div class="col">${col.map((c) => card(root, c)).join('')}</div>`)
+        .join('')
   const benefits = listing.benefits.map((b) => `<li><i>✓</i>${esc(b)}</li>`).join('')
   const chips = (listing.chips || []).map((c) => `<span class="chip">${esc(c)}</span>`).join('')
   const headline = listing.headline.map((line) => `<div>${mark(line, listing.accent)}</div>`).join('')
@@ -84,8 +107,8 @@ body{font-family:'Thmanyah Sans',sans-serif;color:#223229;display:flex;align-ite
 .copy{flex:1;padding:0 56px;display:flex;flex-direction:column;gap:22px}
 .brand{display:flex;align-items:center;gap:16px;font-size:28px;font-weight:700}
 .brand img{width:48px;height:48px;border-radius:12px}
-h1{font-size:56px;line-height:1.3;font-weight:900;color:#14271c}
-.mark{background:linear-gradient(transparent 56%,${accent}aa 56%,${accent}aa 94%,transparent 94%);padding:0 10px;border-radius:6px;box-decoration-break:clone}
+h1{font-size:56px;line-height:1.3;font-weight:700;color:#14271c}
+.mark{color:#d98b3f}
 .sub{font-size:24px;line-height:1.6;color:#5b6b5e;font-weight:500}
 ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
 li{display:flex;align-items:center;gap:14px;font-size:24px;font-weight:700}
@@ -97,6 +120,8 @@ li i{flex:none;width:30px;height:30px;border-radius:50%;background:${accent};col
 .card{position:relative;overflow:hidden;border-radius:22px;background:#fff;box-shadow:0 18px 50px rgba(20,39,28,.16),0 2px 6px rgba(20,39,28,.06)}
 .card img{position:absolute;max-width:none}
 .slot{position:relative}
+${piecesCss}
+.collage .grid{column-gap:28px}
 .tag{position:absolute;top:-28px;inset-inline-start:22px;white-space:nowrap;background:#14271c;color:#fbf7f0;font-size:19px;font-weight:700;padding:5px 16px;border-radius:10px;box-shadow:0 6px 16px rgba(20,39,28,.22)}
 </style></head><body>
 <section class="copy">
@@ -107,5 +132,5 @@ li i{flex:none;width:30px;height:30px;border-radius:50%;background:${accent};col
   ${chips ? `<div class="chips">${chips}</div>` : ''}
 </section>
 <section class="collage">${columns}</section>
-</body></html>`
+${drawn ? FIT_SCRIPT(SLIDE.height - COLLAGE.pad * 2) : ''}</body></html>`
 }

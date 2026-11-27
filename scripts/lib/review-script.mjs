@@ -1,12 +1,16 @@
 // A clarity review by a second model of everything a viewer reads or hears,
-// before it's rendered or spent on. Flagged text stops the run until it's
-// rewritten, or the review is accepted as is.
+// before it's rendered or spent on. Flagged text goes to a fixer agent that
+// rewrites it in the source file, and is reviewed again (up to REVIEW_ROUNDS
+// times). The run never stops for a person: what's left is logged and kept.
 import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { askClaude } from './ask-claude.mjs'
+import { FIX_MODEL, runFixer } from './fix-agent.mjs'
+import { drawnPieces, pieceStrings } from './pieces.mjs'
 
 const MODEL = process.env.REVIEW_MODEL || 'sonnet'
+const ROUNDS = Number(process.env.REVIEW_ROUNDS || 3)
 
 const KINDS = {
   voiceover:
@@ -17,6 +21,7 @@ const KINDS = {
 const prompt = (kind) => `You review ${KINDS[kind]}
 The audience is Salla store owners who have never seen the app.
 «متجر بناي» is the name of BannAi's app marketplace, and the closing call to action «فعّله من متجر بناي» ("Enable it on BannAi") is fixed on every video by design: never flag it, on screen or spoken.
+The "cards" are drawings of the app's real screens and use the app's own wording: don't flag a card's wording as unclear. If a card and the slide's text disagree, the suggestion changes the slide's text (headline, subhead, benefits), not the card.
 Judge each item for clarity: is the meaning obvious the first time? Flag it only for a real problem: a confusing or ambiguous phrase, a feature or product name that reads like ordinary words, a sentence too long to follow, a claim its scene doesn't support, a grammar or spelling mistake, or a contradiction between items. Do not flag matters of taste, missing diacritics or style you would merely do differently.
 Reply with a JSON array only, one object per item, in order: {"ok": true} or {"ok": false, "issue": "<the problem, in English>", "suggestion": "<in the text's language>"}. A suggestion adds no new claims.
 
@@ -31,11 +36,7 @@ function ask(kind, items) {
   return review
 }
 
-/**
- * Exits, listing the problems, unless every item is clear or the review in
- * `cacheFile` has `"accepted": true`. Reviewed again only when the text changes.
- */
-export function review(kind, items, cacheFile) {
+function check(kind, items, cacheFile) {
   const source = createHash('sha1').update(prompt(kind) + JSON.stringify(items)).digest('hex')
   let saved = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : null
   if (saved?.source !== source) {
@@ -50,29 +51,68 @@ export function review(kind, items, cacheFile) {
     saved = { source, accepted: false, items: items.map((item, i) => ({ item, ...results[i] })) }
     writeFileSync(cacheFile, JSON.stringify(saved, null, 2))
   }
-  const flagged = saved.items.map((r, i) => ({ ...r, number: i + 1 })).filter((r) => !r.ok)
-  if (!flagged.length || saved.accepted) return
-  const report = flagged.map((r) => `${r.number}. ${r.item.line ?? r.item.headline?.join(' ') ?? ''}\n   issue:      ${r.issue}\n   suggestion: ${r.suggestion}`).join('\n')
-  console.error(
-    `\nThe ${kind} has ${flagged.length} unclear item(s) (${cacheFile}):\n${report}\n` +
-      `Rewrite them in the source file, or set "accepted": true in the review file to keep them, then run again.`,
-  )
-  process.exit(1)
+  return saved
+}
+
+const fixPrompt = (kind, flagged) => `A clarity reviewer flagged ${KINDS[kind].split('.')[0]}. Rewrite each flagged item in the source
+file(s) below: apply the reviewer's suggestion, or a better fix for the same issue. Find each item's text in the file
+(Arabic may carry تشكيل there that the item shows without; keep the file's style). Change only the flagged text,
+keep its meaning and language, add no new claims (say only what the app really does). Drawn cards ("pieces") copy the
+app's real screens: keep their wording as the app has it, and when a card and the slide's text disagree, change the
+slide's text (headline, subhead, benefits), not the card. Keep headlines short enough
+for one line, and leave the closing call to action «فعّله من متجر بناي» / "Enable it on BannAi" as it is.
+
+Flagged items:
+${JSON.stringify(flagged.map(({ item, issue, suggestion }) => ({ item, issue, suggestion })), null, 2)}`
+
+/**
+ * Reviews `build()` (or a list of items) and, when anything is flagged, has a fixer agent rewrite it
+ * in `files` (the source files it comes from), then builds and reviews again, up to ROUNDS times.
+ * Never stops the run: anything still flagged after that (or with no `files` to fix) is logged and kept.
+ * Reviewed again only when the text changes; `"accepted": true` in `cacheFile` keeps it as is.
+ */
+export function review(kind, build, cacheFile, files = []) {
+  const itemsOf = typeof build === 'function' ? build : () => build
+  for (let round = 0; ; round++) {
+    const saved = check(kind, itemsOf(), cacheFile)
+    const flagged = saved.items.map((r, i) => ({ ...r, number: i + 1 })).filter((r) => !r.ok)
+    if (!flagged.length || saved.accepted) return
+    const report = flagged.map((r) => `${r.number}. ${r.item.line ?? r.item.headline?.join(' ') ?? ''}\n   issue:      ${r.issue}\n   suggestion: ${r.suggestion}`).join('\n')
+    console.warn(`\nThe ${kind} has ${flagged.length} unclear item(s) (${cacheFile}):\n${report}`)
+    if (!files.length || round >= ROUNDS) {
+      console.warn(`kept as is after ${round} fix round(s); see ${cacheFile}`)
+      return
+    }
+    console.log(`fixing them with a fixer agent (${FIX_MODEL})…`)
+    runFixer({ prompt: fixPrompt(kind, flagged), editable: files, log: { dir: dirname(cacheFile), what: `${kind} (${cacheFile})`, problems: flagged } })
+  }
 }
 
 const TEXT_FIELDS = ['headline', 'subhead', 'caption', 'benefits', 'chips', 'chip', 'button']
 const textOf = (block) => Object.fromEntries(TEXT_FIELDS.filter((key) => block?.[key]?.length).map((key) => [key, block[key]]))
 
-/** The on-screen text of a listing file: its slides (with crop labels) and end card. */
-export function reviewListingCopy(listing, dir, lang) {
-  const slides = (listing.slides || [listing]).map((slide) => ({ ...listing, ...slide }))
-  const items = slides.map((slide) => ({ app: listing.appName, ...textOf(slide), labels: slide.crops.map((c) => c.label).filter(Boolean) }))
-  if (listing.end) items.push({ app: listing.appName, ...textOf(listing.end) })
-  review('copy', items, join(dir, `review-copy-${lang}.json`))
+/** The on-screen text of a listing file: its slides (with the text on their drawn cards, or crop labels) and end card. */
+export function reviewListingCopy(dir, lang) {
+  const file = join(dir, `listing-${lang}.json`)
+  const build = () => {
+    const listing = JSON.parse(readFileSync(file, 'utf8'))
+    const slides = (listing.slides || [listing]).map((slide) => ({ ...listing, ...slide }))
+    const items = slides.map((slide) => {
+      const drawn = drawnPieces(slide)
+      return { app: listing.appName, ...textOf(slide), ...(drawn ? { cards: pieceStrings(drawn) } : { labels: (slide.crops || []).map((c) => c.label).filter(Boolean) }) }
+    })
+    if (listing.end) items.push({ app: listing.appName, ...textOf(listing.end) })
+    return items
+  }
+  review('copy', build, join(dir, `review-copy-${lang}.json`), [file])
 }
 
 /** The on-screen text of a standalone app's props file (render-app.mjs). */
-export function reviewAppCopy(props, dir, lang) {
-  const items = [props.hook, ...props.features, props.endCard].map((block) => ({ app: props.appName, ...textOf(block) }))
-  review('copy', items, join(dir, `review-app-copy-${lang}.json`))
+export function reviewAppCopy(dir, lang) {
+  const file = join(dir, `props-${lang}.json`)
+  const build = () => {
+    const props = JSON.parse(readFileSync(file, 'utf8'))
+    return [props.hook, ...props.features, props.endCard].map((block) => ({ app: props.appName, ...textOf(block), ...(drawnPieces(block) ? { cards: pieceStrings(block.pieces) } : {}) }))
+  }
+  review('copy', build, join(dir, `review-app-copy-${lang}.json`), [file])
 }

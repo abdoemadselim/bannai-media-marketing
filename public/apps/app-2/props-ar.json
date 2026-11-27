@@ -1,0 +1,314 @@
+{
+  "slug": "app-2",
+  "lang": "ar",
+  "appName": "نماء بناي",
+  "logo": "apps/app-2/logo.png",
+  "domain": "bannai.tech",
+  "accentColor": "#f3b55f",
+  "appColor": "#1f3d2b",
+  "tagline": "باقات وعروض ترفع قيمة كل طلب",
+  "hook": {
+    "headline": [
+      "عميلك يطلب أكثر،",
+      "وأنت تكسب أكثر."
+    ],
+    "accent": "تكسب أكثر."
+  },
+  "hero": {
+    "pieces": [
+      {
+        "type": "bundle",
+        "title": "يُشترى عادةً معًا",
+        "items": [
+          {
+            "image": "art/dress-sage.svg"
+          },
+          {
+            "image": "art/dress-pink.svg"
+          },
+          {
+            "image": "art/dress-taupe.svg"
+          }
+        ],
+        "rows": [
+          {
+            "check": true,
+            "title": "فستان",
+            "value": "174 ر.س"
+          },
+          {
+            "check": true,
+            "title": "فستان",
+            "value": "149 ر.س"
+          },
+          {
+            "check": true,
+            "title": "فستان",
+            "value": "144 ر.س"
+          }
+        ],
+        "total": "420.30 ر.س",
+        "was": "467 ر.س",
+        "button": "أضف الباقة للسلة"
+      },
+      {
+        "type": "list",
+        "boxed": true,
+        "title": "اشترِ أكثر ووفّر",
+        "rows": [
+          {
+            "selected": true,
+            "title": "2 قطع",
+            "sub": "وفّر 34.80 ر.س",
+            "value": "313.20 ر.س",
+            "was": "348 ر.س"
+          },
+          {
+            "flag": "الأكثر طلبًا",
+            "title": "3 قطع",
+            "sub": "وفّر 78.30 ر.س",
+            "value": "443.70 ر.س",
+            "was": "522 ر.س"
+          }
+        ],
+        "note": "يختار العميل خيارات كل قطعة (المقاس)."
+      }
+    ],
+    "reference": [
+      "apps/app-2/together.png",
+      "apps/app-2/quantity.png"
+    ]
+  },
+  "features": [
+    {
+      "headline": [
+        "تسع طرق",
+        "ترفع قيمة السلة."
+      ],
+      "accent": "قيمة السلة.",
+      "caption": "اختر النوع الذي يناسب هدفك.",
+      "chip": "تسعة أنواع",
+      "pieces": [
+        {
+          "type": "tile",
+          "tint": "#2563eb",
+          "icon": "layers",
+          "title": "خصم الكمية",
+          "text": "خصومات متدرجة: كلما اشترى العميل قطعًا أكثر زاد الخصم.",
+          "fitLabel": "يناسب:",
+          "fit": "المنتجات التي تُشترى بكميات."
+        },
+        {
+          "type": "tile",
+          "tint": "#c2410c",
+          "icon": "chart",
+          "title": "ترقية",
+          "text": "اقترح على العميل بديلًا أفضل للمنتج الذي يشاهده.",
+          "fitLabel": "يناسب:",
+          "fit": "دفع العميل نحو منتج أعلى جودة أو سعرًا."
+        },
+        {
+          "type": "tile",
+          "tint": "#4f46e5",
+          "icon": "check",
+          "title": "اشترِ معًا",
+          "text": "المنتج مع منتجات مكمّلة له. يحدد العميل ما يريده منها ويضيفه بزر واحد.",
+          "fitLabel": "يناسب:",
+          "fit": "المنتجات التي يكمّل بعضها بعضًا."
+        },
+        {
+          "type": "tile",
+          "tint": "#db2777",
+          "icon": "plus",
+          "title": "كوّن باقتك",
+          "text": "يختار العميل المنتجات من قائمة، مثل: اختر 3 والأرخص مجاني.",
+          "fitLabel": "يناسب:",
+          "fit": "رفع عدد القطع في الطلب."
+        }
+      ],
+      "reference": [
+        "apps/app-2/types.png"
+      ]
+    },
+    {
+      "headline": [
+        "عميلك يكوّن",
+        "باقته بنفسه."
+      ],
+      "accent": "باقته بنفسه.",
+      "caption": "أنت تحدد المنتجات والمكافأة، وهو يختار.",
+      "chip": "كوّن باقتك",
+      "pieces": [
+        {
+          "type": "picker",
+          "title": "كوّن باقتك",
+          "rule": "اختر 3 والأرخص بخصم 20%",
+          "status": "اخترت 2 من 3",
+          "items": [
+            {
+              "image": "art/dress-sage.svg",
+              "title": "فستان",
+              "price": "174 ر.س",
+              "on": true
+            },
+            {
+              "image": "art/dress-pink.svg",
+              "title": "فستان",
+              "price": "149 ر.س",
+              "on": true
+            },
+            {
+              "image": "art/dress-taupe.svg",
+              "title": "فستان",
+              "price": "144 ر.س"
+            }
+          ],
+          "button": "أضف باقتي للسلة",
+          "buttonOff": true
+        },
+        {
+          "type": "form",
+          "title": "الإعدادات",
+          "fields": [
+            {
+              "label": "قائمة المنتجات التي يختار منها العميل",
+              "chips": [
+                "فستان · 174 ر.س",
+                "فستان · 149 ر.س",
+                "فستان · 144 ر.س",
+                "بلوزة · 89 ر.س"
+              ]
+            },
+            {
+              "label": "عدد ما يختاره العميل",
+              "value": "3"
+            },
+            {
+              "label": "المكافأة",
+              "value": "نسبة خصم على الأرخص",
+              "select": true
+            },
+            {
+              "label": "نسبة الخصم (%)",
+              "value": "20"
+            }
+          ]
+        }
+      ],
+      "reference": [
+        "apps/app-2/build-set.png",
+        "apps/app-2/settings.png"
+      ]
+    },
+    {
+      "headline": [
+        "منتجك يبيع،",
+        "والإضافات تكبّر السلة."
+      ],
+      "accent": "تكبّر السلة.",
+      "caption": "اعرض المنتجات المكمّلة ليضيفها عميلك بضغطة.",
+      "chip": "منتجات إضافية",
+      "pieces": [
+        {
+          "type": "list",
+          "title": "أضف إلى طلبك",
+          "boxed": true,
+          "rows": [
+            {
+              "check": false,
+              "image": "art/jacket.svg",
+              "title": "جاكيت",
+              "value": "67.20 ر.س",
+              "was": "84 ر.س"
+            },
+            {
+              "check": false,
+              "image": "art/blouse.svg",
+              "title": "بلوزة",
+              "value": "71.20 ر.س",
+              "was": "89 ر.س"
+            }
+          ],
+          "totalLabel": "الإجمالي:",
+          "total": "312.40 ر.س",
+          "button": "أضف المنتج للسلة"
+        }
+      ],
+      "reference": [
+        "apps/app-2/addons.png"
+      ]
+    },
+    {
+      "headline": [
+        "عروضك،",
+        "بألوان متجرك."
+      ],
+      "accent": "بألوان متجرك.",
+      "caption": "شكل العروض يتبع هوية متجرك.",
+      "chip": "بألوان متجرك",
+      "pieces": [
+        {
+          "type": "swatches",
+          "title": "الألوان والشكل",
+          "sub": "الافتراضي هو ألوان متجرك نفسها.",
+          "label": "لون الأدوات",
+          "colors": [
+            "#2f6b55",
+            "#2a44d4",
+            "#7b35e8",
+            "#b0283a",
+            "#b4521c",
+            "#2f394a"
+          ],
+          "custom": "#111111",
+          "active": 3
+        },
+        {
+          "type": "form",
+          "fields": [
+            {
+              "label": "شكل البطاقات",
+              "value": "زوايا مستديرة",
+              "select": true
+            }
+          ]
+        },
+        {
+          "color": "#b0283a",
+          "type": "list",
+          "boxed": true,
+          "title": "اشترِ أكثر ووفّر",
+          "rows": [
+            {
+              "selected": true,
+              "title": "2 قطع",
+              "sub": "وفّر 34.80 ر.س",
+              "value": "313.20 ر.س",
+              "was": "348 ر.س"
+            },
+            {
+              "flag": "الأكثر طلبًا",
+              "title": "3 قطع",
+              "sub": "وفّر 78.30 ر.س",
+              "value": "443.70 ر.س",
+              "was": "522 ر.س"
+            }
+          ],
+          "note": "يختار العميل خيارات كل قطعة (المقاس)."
+        }
+      ],
+      "reference": [
+        "apps/app-2/appearance.png",
+        "apps/app-2/quantity.png"
+      ]
+    }
+  ],
+  "endCard": {
+    "headline": [
+      "ارفع قيمة كل طلب،",
+      "في متجرك."
+    ],
+    "accent": "في متجرك.",
+    "button": "فعّله من متجر بناي"
+  }
+}

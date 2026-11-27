@@ -25,6 +25,11 @@ const page = await browser.newPage({ viewport: COVER, deviceScaleFactor: 2 })
 const html = join(mkdtempSync(join(tmpdir(), 'cover-')), 'cover.html')
 writeFileSync(html, coverImage(resolve('.'), listing))
 await page.goto(pathToFileURL(html).href, { waitUntil: 'load' })
+await page.evaluate(async () => {
+  await document.fonts.ready
+  const urls = [...document.querySelectorAll('[style*="background-image"]')].map((el) => getComputedStyle(el).backgroundImage.slice(5, -2))
+  await Promise.all(urls.map((u) => new Promise((ok) => { const i = new Image(); i.onload = i.onerror = ok; i.src = u })))
+})
 const target = join(out, `${slug}-cover.jpg`)
 await page.screenshot({ path: target, type: 'jpeg', quality: 90 })
 console.log(target)

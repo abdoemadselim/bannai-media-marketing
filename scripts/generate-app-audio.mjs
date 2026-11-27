@@ -25,11 +25,12 @@ const dir = join('public', 'apps', slug)
 for (const lang of langs) {
   const propsFile = join(dir, `props-${lang}.json`)
   if (!existsSync(propsFile)) continue
-  const props = JSON.parse(readFileSync(propsFile, 'utf8'))
+  const read = () => JSON.parse(readFileSync(propsFile, 'utf8'))
+  // Check clarity (a fixer agent rewrites flagged lines in the props file), then every line, before
+  // spending any credits; one bare line stops the run.
+  review('voiceover', () => { const p = read(); return [p.hook, ...p.features, p.endCard].filter((s) => s.voiceover).map((s) => ({ line: s.voiceover, onScreen: s.headline })) }, join(dir, `review-app-voiceover-${lang}.json`), [propsFile])
+  const props = read()
   const lines = [props.hook.voiceover, ...props.features.map((f) => f.voiceover), props.endCard.voiceover]
-  // Check clarity, then every line, before spending any credits; one bare line stops the run.
-  const scenes = [props.hook, ...props.features, props.endCard]
-  review('voiceover', scenes.filter((s) => s.voiceover).map((s) => ({ line: s.voiceover, onScreen: s.headline })), join(dir, `review-app-voiceover-${lang}.json`))
   if (lang === 'ar') lines.forEach((text, i) => text && assertTashkeel(text, `${propsFile} scene ${i}`))
   for (const [i, text] of lines.entries()) {
     const file = join(dir, `vo-${lang}-${i}.mp3`)

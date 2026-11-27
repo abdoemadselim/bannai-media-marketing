@@ -10,6 +10,7 @@ import { AppAd, appAdFrames, calculateAppAdMetadata } from './app/AppAd'
 import { AppPoster } from './app/AppPoster'
 import appExample from './app/example.json'
 import { ListingVideo, calculateListingMetadata } from './listing/ListingVideo'
+import { StoryVideo, calculateStoryMetadata } from './story/StoryVideo'
 import listingExample from '../public/apps/app-2/listing-ar.json'
 
 // One standalone app's ad and posters, driven by --props (salla-standalone skill).
@@ -76,6 +77,16 @@ export const RemotionRoot = () => (
         durationInFrames={FPS}
       />
     ))}
+    <Composition
+      id="Story-full"
+      component={StoryVideo}
+      defaultProps={{ ...listingExample, voice: [], story: { chips: [], vo: [] } }}
+      calculateMetadata={calculateStoryMetadata}
+      fps={FPS}
+      width={1920}
+      height={1080}
+      durationInFrames={FPS}
+    />
     {APP_FORMATS.map((f) => (
       <Composition
         key={`app-${f.id}`}

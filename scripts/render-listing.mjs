@@ -9,6 +9,8 @@ import { join, resolve } from 'node:path'
 import { chromium } from 'playwright'
 import { listingSlide, SLIDE } from './lib/listing-slide.mjs'
 import { reviewListingCopy } from './lib/review-script.mjs'
+import { assertFits } from './lib/fit.mjs'
+import { requireBrief } from './lib/brief.mjs'
 
 const [slug, ...rest] = process.argv.slice(2)
 if (!slug) {
@@ -16,6 +18,8 @@ if (!slug) {
   process.exit(1)
 }
 const opt = Object.fromEntries(rest.map((a) => { const [k, v] = a.replace(/^--/, '').split('='); return [k, v ?? true] }))
+// The intention and solution behind the app come first (.claude/skills/app-brief/SKILL.md).
+requireBrief(slug)
 const root = resolve('.')
 const out = join('out', 'apps', slug)
 mkdirSync(out, { recursive: true })
@@ -25,7 +29,7 @@ const langs = (opt.lang || 'ar,en').split(',')
 for (const lang of langs) {
   const dir = join('public', 'apps', slug)
   const file = join(dir, `listing-${lang}.json`)
-  if (existsSync(file)) reviewListingCopy(JSON.parse(readFileSync(file, 'utf8')), dir, lang)
+  if (existsSync(file)) reviewListingCopy(dir, lang)
 }
 
 const browser = await chromium.launch()
@@ -45,9 +49,11 @@ for (const lang of langs) {
     writeFileSync(html, listingSlide(root, slide))
     await page.goto(pathToFileURL(html).href, { waitUntil: 'load' })
     await page.evaluate(() => document.fonts.ready)
+    await assertFits(page, `${lang} slide ${i + 1}`)
     const suffix = listing.slides ? `-${i + 1}` : ''
     const target = join(out, `${slug}-listing-${lang}${suffix}.png`)
-    await page.screenshot({ path: target })
+    // A screenshot that hangs once (a busy machine) is taken again rather than failing the run.
+    await page.screenshot({ path: target }).catch(() => page.reload({ waitUntil: 'load' }).then(() => page.screenshot({ path: target, timeout: 90_000 })))
     console.log(target)
   }
 }

@@ -1,0 +1,375 @@
+{
+  "slug": "app-3",
+  "lang": "en",
+  "appName": "BannAi Loyalty",
+  "logo": "apps/app-3/logo.svg",
+  "domain": "bannai.tech",
+  "accentColor": "#f3b55f",
+  "appColor": "#1f3d2b",
+  "tagline": "Points and rewards that bring customers back",
+  "hook": {
+    "headline": [
+      "They buy once,",
+      "then come back for more."
+    ],
+    "accent": "come back for more."
+  },
+  "hero": {
+    "pieces": [
+      {
+        "type": "widget",
+        "color": "#0f766e",
+        "icon": "gift",
+        "title": "Rewards program",
+        "bigLabel": "Welcome, Sarah. Your points",
+        "big": "740 pts",
+        "progress": 49,
+        "progressLabel": "760 points to Gold",
+        "items": [
+          {
+            "icon": "percent",
+            "text": "5% off",
+            "value": "100 pts"
+          },
+          {
+            "icon": "truck",
+            "text": "Free shipping",
+            "value": "300 pts"
+          }
+        ],
+        "button": "Redeem"
+      },
+      {
+        "type": "coupon",
+        "color": "#0f766e",
+        "icon": "ticket",
+        "value": "5%",
+        "title": "Discount coupon",
+        "sub": "Valid for 30 days",
+        "code": "LOYAL5"
+      },
+      {
+        "type": "hint",
+        "icon": "sparkle",
+        "text": "Points are added automatically after an order completes"
+      }
+    ]
+  },
+  "features": [
+    {
+      "headline": [
+        "Points for every purchase,",
+        "and on birthdays."
+      ],
+      "accent": "and on birthdays.",
+      "caption": "Choose how customers earn points and set the amounts.",
+      "chip": "1 point per riyal",
+      "pieces": [
+        {
+          "type": "list",
+          "title": "Ways to earn",
+          "icon": "coin",
+          "rows": [
+            {
+              "icon": "cart",
+              "title": "Shopping",
+              "sub": "Per riyal spent",
+              "value": "1"
+            },
+            {
+              "icon": "user",
+              "title": "Joining",
+              "sub": "With the first order",
+              "value": "50"
+            },
+            {
+              "icon": "star",
+              "title": "Product review",
+              "sub": "Per review",
+              "value": "20"
+            },
+            {
+              "icon": "gift",
+              "title": "Birthday",
+              "sub": "Once a year",
+              "value": "100"
+            }
+          ]
+        },
+        {
+          "type": "stat",
+          "icon": "clock",
+          "label": "Pending points",
+          "value": "45 pts",
+          "note": "Added 14 days after the order completes"
+        },
+        {
+          "type": "hint",
+          "icon": "done",
+          "text": "Points are taken back if an order is canceled or returned"
+        }
+      ]
+    },
+    {
+      "headline": [
+        "Points in,",
+        "a coupon out."
+      ],
+      "accent": "a coupon out.",
+      "caption": "You set the rewards. Customers redeem them from your store.",
+      "chip": "A fixed or percentage discount",
+      "pieces": [
+        {
+          "type": "list",
+          "title": "Rewards",
+          "icon": "gift",
+          "rows": [
+            {
+              "icon": "tag",
+              "title": "SAR 20 off",
+              "sub": "Fixed discount",
+              "value": "200 pts"
+            },
+            {
+              "icon": "percent",
+              "title": "10% off",
+              "sub": "Percentage",
+              "value": "400 pts"
+            },
+            {
+              "icon": "truck",
+              "title": "Free shipping",
+              "sub": "On all products",
+              "value": "300 pts"
+            },
+            {
+              "icon": "gift",
+              "title": "Free gift",
+              "sub": "Silver and up",
+              "value": "600 pts"
+            }
+          ]
+        },
+        {
+          "type": "coupon",
+          "color": "#0f766e",
+          "icon": "ticket",
+          "value": "SAR 20",
+          "title": "SAR 20 off",
+          "sub": "Single use · valid 30 days",
+          "code": "LOYAL20"
+        },
+        {
+          "type": "hint",
+          "icon": "tag",
+          "text": "On all products, or on chosen products and categories"
+        }
+      ]
+    },
+    {
+      "headline": [
+        "Three tiers,",
+        "higher tiers earn more."
+      ],
+      "accent": "higher tiers earn more.",
+      "caption": "Bigger point multipliers for your most loyal customers.",
+      "chip": "Bronze, Silver and Gold",
+      "pieces": [
+        {
+          "type": "list",
+          "title": "Tiers",
+          "icon": "layers",
+          "rows": [
+            {
+              "icon": "star",
+              "title": "Gold",
+              "sub": "From 1,500 points",
+              "value": "×1.5"
+            },
+            {
+              "icon": "star",
+              "title": "Silver",
+              "sub": "From 500 points",
+              "value": "×1.25"
+            },
+            {
+              "icon": "star",
+              "title": "Bronze",
+              "sub": "From 0 points",
+              "value": "×1"
+            }
+          ]
+        },
+        {
+          "type": "stat",
+          "icon": "up",
+          "label": "Points multiplier",
+          "value": "×1.5",
+          "note": "For Gold customers"
+        },
+        {
+          "type": "hint",
+          "icon": "clock",
+          "text": "60 points expire in 14 days. Redeem them now."
+        }
+      ]
+    },
+    {
+      "headline": [
+        "See how it's performing,",
+        "in numbers."
+      ],
+      "accent": "in numbers.",
+      "caption": "Members, rewards and points on one dashboard.",
+      "chip": "Active members",
+      "pieces": [
+        {
+          "type": "stat",
+          "icon": "users",
+          "label": "Active members",
+          "value": "1,240",
+          "delta": "12% this month"
+        },
+        {
+          "type": "stat",
+          "icon": "gift",
+          "label": "Rewards this month",
+          "value": "86",
+          "note": "Rewards redeemed"
+        },
+        {
+          "type": "chart",
+          "title": "Points given and redeemed",
+          "bars": [
+            32,
+            38,
+            41,
+            47,
+            52,
+            58,
+            61,
+            66,
+            72,
+            79,
+            84,
+            92
+          ],
+          "compare": [
+            12,
+            15,
+            19,
+            21,
+            24,
+            27,
+            30,
+            33,
+            36,
+            40,
+            43,
+            47
+          ],
+          "legend": [
+            "Given",
+            "Redeemed"
+          ]
+        },
+        {
+          "type": "list",
+          "title": "Top customers by points",
+          "icon": "users",
+          "rows": [
+            {
+              "icon": "user",
+              "title": "Noura",
+              "pill": "Gold",
+              "value": "1,860"
+            },
+            {
+              "icon": "user",
+              "title": "Fahad",
+              "pill": "Silver",
+              "value": "1,420"
+            },
+            {
+              "icon": "user",
+              "title": "Reem",
+              "pill": "Silver",
+              "value": "980"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "headline": [
+        "Your loyalty window,",
+        "in your store's colors."
+      ],
+      "accent": "your store's colors.",
+      "caption": "Pick the window's color, title and launcher button.",
+      "chip": "Window color and pattern",
+      "pieces": [
+        {
+          "type": "swatches",
+          "title": "Window color",
+          "icon": "palette",
+          "colors": [
+            "#0f766e",
+            "#2563eb",
+            "#7c3aed",
+            "#be123c",
+            "#c2410c"
+          ],
+          "active": 3,
+          "options": [
+            "No pattern",
+            "Dots",
+            "Stripes"
+          ],
+          "option": 1
+        },
+        {
+          "type": "widget",
+          "color": "#be123c",
+          "icon": "gift",
+          "title": "Rewards program",
+          "bigLabel": "Welcome, Khalid. Your points",
+          "big": "320 pts",
+          "progress": 64,
+          "progressLabel": "180 points to Silver",
+          "button": "Redeem"
+        },
+        {
+          "type": "list",
+          "title": "Launcher button",
+          "icon": "settings",
+          "rows": [
+            {
+              "icon": "gift",
+              "title": "Shape",
+              "value": "Icon"
+            },
+            {
+              "icon": "layers",
+              "title": "Size",
+              "value": "Medium"
+            },
+            {
+              "icon": "eye",
+              "title": "Side",
+              "value": "Right"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "headline": [
+      "Bring them back,",
+      "to your store."
+    ],
+    "accent": "to your store.",
+    "button": "Enable it on BannAi"
+  }
+}

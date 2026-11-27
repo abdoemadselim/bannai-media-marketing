@@ -1,11 +1,54 @@
-# bannai-video
+# bannai-media-marketing (Bannai Marketing)
 
-Marketplace listing images and videos for BannAi apps, run locally by Claude. See `README.md`.
+Marketplace listing images, card covers and videos for BannAi apps, run locally by Claude. See `README.md`.
 
-- **Before generating any video**, follow `.claude/skills/app-video/SKILL.md`: ask its questions
-  (`video-questions.json`) and wait for the answers.
-- No real people in any image or video.
+- **Ask the up-front questions once, then never again.** Posters ask the language
+  (`poster-questions.json`); videos ask reel, long or both, and the language (`video-questions.json`).
+  Only the questions marked `"ask": true`, in one AskUserQuestion call, and only those the request
+  doesn't already answer. After that the run is fully automated: never ask anything, wait for or
+  confirm anything along the way. Report what was made and what was changed at the end.
+- **Understand the app before making anything.** Every skill first writes or refreshes the app brief,
+  `public/apps/<slug>/brief.md` (`.claude/skills/app-brief/SKILL.md`): who it's for, the problem, what
+  owners do today, what the app changes, what isn't verified, the angle, researched from the app and
+  the sibling repos without asking. The renders refuse to run without it, and all copy is built on it.
+- **Always several directions.** Posters and videos are made in every creative direction in
+  `directions.json` (each its own copy angle and look; `main` is the files as written, the others live
+  in `public/apps/<slug>/directions/<id>/` and render to `out/apps/<slug>/directions/<id>/`).
+- For posters follow `.claude/skills/app-posters/SKILL.md`; for a video `.claude/skills/app-video/SKILL.md`; for a story video (a problem-then-solution ad
+  with made-up illustrated characters) `.claude/skills/app-story/SKILL.md`; to capture an app and make
+  its slides and cover `.claude/skills/app-listing/SKILL.md`.
+- **Output is illustrated, never screenshots.** Slides, the cover, posters and videos show drawn cards
+  (`pieces`, see "Drawn cards" in `README.md`) in the app's style, and product pictures from
+  `public/art/`. The captures are only the reference for what to draw: they must still be sharp (2x)
+  and show a demo store. A card that runs past its edge fails the render: shorten the text.
+- **Drawn cards are as close to the real thing as possible**: copy the captured screen's layout and
+  order, its labels and wording, its fields and states (checkboxes, the selected option, badges, old
+  prices, disabled buttons) and the same product drawings, changing only the data to the demo store.
+  Draw nothing the screen doesn't have (no invented widgets or notices). Each slide lists the captures
+  it copies in `reference`; the poster review compares against them.
+- In videos, drawn cards rise in once and then hold still: no floating, no slow zoom (scaling drawn
+  text frame by frame makes it shimmer). Headlines are Bold with the accent phrase in copper, one
+  line each (they shrink to fit rather than wrap).
+- **No real merchant data in any image or video**: no real store names, customers, orders, emails or
+  logos of a real store. Use a demo store, and look at every shot at full size. If a shot shows real
+  data, delete it and say so.
+- No real people and no product photos in any image or video. Fictional, illustrated characters are
+  fine (the story video's).
 - Every app video ends with `src/components/EndCard.jsx`.
-- A clarity review that flags text stops the render. Show the person the suggestions; never accept or rewrite without asking.
-- Only look at the app being captured: never save, toggle or delete anything in it.
+- Reviews fix themselves, they never stop the run: the clarity review (on-screen text and voiceover) and
+  the poster review (a second agent looks at every finished poster) send what they flag to a fixer
+  agent, which edits the source, and everything is reviewed again (up to 3 rounds). Every fix is
+  logged in `public/apps/<slug>/fixes.json`: tell the person what was changed, and what was still
+  flagged after the last round.
+- Only look at the app being captured: never save, submit, toggle or delete anything in it.
+- Never sign in for the person: they type their own password in the capture window, or use a browser
+  they are already signed in to.
+- Test data in a captured app ("test", "new product") is replaced in the page with believable titles
+  before capture, never in the app itself, and the person is told.
+- Brand colors and fonts live in `src/theme.js` (Arabic and English are both Thmanyah Sans) and the
+  closing button text in `src/components/EndCard.jsx`.
 - Ask before committing.
+- Landing pages for these apps are built in `../bannai-landing` from this repo's `public/apps/<slug>/`
+  (logo, captures, `props-<lang>.json`, `listing-<lang>.json`) and `out/apps/<slug>/` (slides, posters,
+  cover, videos) with `pnpm media <slug>` there. Keep the file names the scripts write, and make the
+  images here, never there.

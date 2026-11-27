@@ -23,7 +23,52 @@
       "accent": "in your store.",
       "caption": "Balance and rewards, in your store's colors",
       "chip": "Store widget",
-      "screenshot": "apps/bannai-loyalty/01-desktop.png"
+      "screenshot": "apps/bannai-loyalty/01-desktop.png",
+      "pieces": [
+        {
+          "type": "widget",
+          "color": "#be123c",
+          "icon": "gift",
+          "title": "Rewards program",
+          "bigLabel": "Hi Sara, your balance",
+          "big": "240 points",
+          "progress": 24,
+          "progressLabel": "760 points to Gold",
+          "items": [
+            {
+              "icon": "truck",
+              "text": "Free shipping",
+              "value": "22 pts"
+            },
+            {
+              "icon": "percent",
+              "text": "SAR 20 off",
+              "value": "200 pts"
+            }
+          ],
+          "button": "Redeem"
+        },
+        {
+          "type": "swatches",
+          "title": "Widget color",
+          "icon": "palette",
+          "colors": [
+            "#0f766e",
+            "#2563eb",
+            "#7c3aed",
+            "#be123c",
+            "#c2410c",
+            "#334155"
+          ],
+          "active": 3,
+          "options": [
+            "No pattern",
+            "Dots",
+            "Stripes"
+          ],
+          "option": 2
+        }
+      ]
     },
     {
       "headline": [
@@ -33,7 +78,31 @@
       "accent": "into coupons.",
       "caption": "A discount, free shipping or a gift",
       "chip": "Rewards",
-      "screenshot": "apps/bannai-loyalty/02-desktop.png"
+      "screenshot": "apps/bannai-loyalty/02-desktop.png",
+      "pieces": [
+        {
+          "type": "coupon",
+          "value": "SAR 20",
+          "title": "Off the next order",
+          "sub": "Created in Salla when redeemed",
+          "code": "LOYAL20"
+        },
+        {
+          "type": "product",
+          "image": "art/perfume.svg",
+          "title": "Gift perfume",
+          "price": "350 points",
+          "badge": "Reward",
+          "button": "Redeem"
+        },
+        {
+          "type": "coupon",
+          "icon": "truck",
+          "value": "Free",
+          "title": "Free shipping",
+          "sub": "22 points"
+        }
+      ]
     },
     {
       "headline": [
@@ -41,9 +110,54 @@
         "single order."
       ],
       "accent": "single order.",
-      "caption": "Added per order, taken back on cancel",
+      "caption": "Added per order, taken back if it's canceled",
       "chip": "Points",
-      "screenshot": "apps/bannai-loyalty/03-desktop.png"
+      "screenshot": "apps/bannai-loyalty/03-desktop.png",
+      "pieces": [
+        {
+          "type": "list",
+          "title": "Customer points",
+          "icon": "users",
+          "rows": [
+            {
+              "icon": "user",
+              "title": "Noura A.",
+              "sub": "Silver · 12 orders",
+              "value": "760"
+            },
+            {
+              "icon": "user",
+              "title": "Khalid Q.",
+              "sub": "Gold · 31 orders",
+              "value": "2,140"
+            },
+            {
+              "icon": "user",
+              "title": "Reem S.",
+              "sub": "Bronze · 4 orders",
+              "value": "180"
+            }
+          ]
+        },
+        {
+          "type": "record",
+          "icon": "box",
+          "pills": [
+            "Completed"
+          ],
+          "title": "Order #10482",
+          "lines": [
+            {
+              "icon": "coin",
+              "text": "+45 points"
+            },
+            {
+              "icon": "clock",
+              "text": "To be added in 14 days"
+            }
+          ]
+        }
+      ]
     },
     {
       "headline": [
@@ -51,9 +165,57 @@
         "program does."
       ],
       "accent": "program does.",
-      "caption": "Members, rewards redeemed, clicks",
+      "caption": "Members, rewards redeemed, points",
       "chip": "Reports",
-      "screenshot": "apps/bannai-loyalty/04-desktop.png"
+      "screenshot": "apps/bannai-loyalty/04-desktop.png",
+      "pieces": [
+        {
+          "type": "stat",
+          "label": "Active members",
+          "value": "1,240",
+          "delta": "12% this month",
+          "icon": "users"
+        },
+        {
+          "type": "stat",
+          "label": "Rewards redeemed",
+          "value": "318",
+          "delta": "8%",
+          "icon": "gift"
+        },
+        {
+          "type": "chart",
+          "title": "Points given and redeemed",
+          "bars": [
+            40,
+            55,
+            48,
+            70,
+            64,
+            90
+          ],
+          "compare": [
+            20,
+            30,
+            26,
+            38,
+            41,
+            52
+          ],
+          "labels": [
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov"
+          ],
+          "legend": [
+            "Given",
+            "Redeemed"
+          ]
+        }
+      ]
     }
   ],
   "endCard": {
@@ -63,5 +225,6 @@
     ],
     "accent": "Install from Salla.",
     "button": "Install on Salla"
-  }
+  },
+  "appColor": "#1f3d2b"
 }
