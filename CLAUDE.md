@@ -1,6 +1,6 @@
 # bannai-media-marketing (Bannai Marketing)
 
-Marketplace listing images, card covers and videos for BannAi apps, run locally by Claude. See `README.md`.
+Marketplace listing images, card covers and videos for BannAi apps, run locally by Claude. See `README.md` to use it and `docs/reference.md` for how it works.
 
 - **Ask the up-front questions once, then never again.** Posters ask the language
   (`poster-questions.json`); videos ask reel, long or both, and the language (`video-questions.json`).
@@ -18,7 +18,7 @@ Marketplace listing images, card covers and videos for BannAi apps, run locally 
   with made-up illustrated characters) `.claude/skills/app-story/SKILL.md`; to capture an app and make
   its slides and cover `.claude/skills/app-listing/SKILL.md`.
 - **Output is illustrated, never screenshots.** Slides, the cover, posters and videos show drawn cards
-  (`pieces`, see "Drawn cards" in `README.md`) in the app's style, and product pictures from
+  (`pieces`, see "Drawn cards" in `docs/reference.md`) in the app's style, and product pictures from
   `public/art/`. The captures are only the reference for what to draw: they must still be sharp (2x)
   and show a demo store. A card that runs past its edge fails the render: shorten the text.
 - **Drawn cards are as close to the real thing as possible**: copy the captured screen's layout and

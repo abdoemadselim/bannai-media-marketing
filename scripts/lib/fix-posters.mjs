@@ -8,7 +8,7 @@ import { FIX_MODEL, runFixer } from './fix-agent.mjs'
 const prompt = (flagged, slug) => `You fix marketing posters for the BannAi app "${slug}" that a reviewer flagged.
 The posters are rendered with Remotion from the props files; the layout is src/app/AppPoster.jsx, which draws the
 props' illustrated cards ("pieces") with DrawnCollage (src/listing/ListingVideo.jsx) and the card renderer
-scripts/lib/pieces.mjs (its CSS is \`piecesCss\`). Read those, and README.md's "Drawn cards" for the piece fields.
+scripts/lib/pieces.mjs (its CSS is \`piecesCss\`). Read those, and docs/reference.md's "Drawn cards" for the piece fields.
 
 DrawnCollage and pieces.mjs are shared with listing slides, the cover and videos: don't edit them. To change how
 cards sit on a poster, do it in AppPoster.jsx (its own props to DrawnCollage, or a <style> scoped to the poster).
@@ -16,7 +16,7 @@ cards sit on a poster, do it in AppPoster.jsx (its own props to DrawnCollage, or
 Each props feature's \`reference\` lists the real app screens (captures under public/) its cards copy. Open them:
 the cards should be as close to the real thing as possible: the same layout, fields, labels, states and wording as
 the screen, with only demo data. Pieces support checkboxes, option cards, old prices, pickers, forms and tiles
-(README.md, "Drawn cards").
+(docs/reference.md, "Drawn cards").
 
 A props file may set \`look\` (brand, cream or night, from directions.json): the poster's color treatment. Keep it;
 a layout fix in AppPoster.jsx must work in every look.

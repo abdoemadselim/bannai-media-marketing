@@ -78,7 +78,7 @@ The `story` block, in `public/apps/<slug>/listing-<lang>.json` beside `slides` a
 
 `vo` has exactly five lines: the intro, one per slide of the first three (written for the story, in the
 same voice as the intro, not the slide's feature `voiceover`), then the end card (`end.voiceover`). The scenes use the first three `slides` and their
-`pieces` (drawn cards, see "Drawn cards" in `README.md`), so those must exist; the captures they are
+`pieces` (drawn cards, see "Drawn cards" in `docs/reference.md`), so those must exist; the captures they are
 drawn from must show no real merchant data.
 Write Arabic as plain فصحى, the render adds نحو and تشكيل.
 

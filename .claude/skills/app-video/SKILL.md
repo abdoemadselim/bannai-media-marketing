@@ -41,7 +41,7 @@ costs ElevenLabs credits per direction.
 
 The video is built from `public/apps/<slug>/listing-<lang>.json`: each scene shows its slide's drawn
 `pieces` (illustrated cards, never the captures). If they don't
-exist, make the listing images first (see `README.md`). No real people may show.
+exist, make the listing images first (see `docs/reference.md`). No real people may show.
 
 Fields the video adds to the listing file:
 - `end`: `{ "headline": [..], "accent", "button", "voiceover" }`, the closing card.

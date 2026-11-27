@@ -6,7 +6,7 @@ description: Capture a BannAi app and make its listing slides and card cover (Ar
 # App listing: capture, write, render
 
 The listing file (`public/apps/<slug>/listing-<lang>.json`) and its captures are what slides, covers
-and videos are made from. Make them first and make them good. The full steps are in `README.md`;
+and videos are made from. Make them first and make them good. The full steps are in `docs/reference.md`;
 this is the order of work and the judgment calls.
 
 ## 1. Settle, without asking
@@ -27,7 +27,7 @@ brief's solution needs.
 
 ## 2. Capture
 
-Pick the way (README, "Listing image for an app"):
+Pick the way (`docs/reference.md`, "Listing image for an app"):
 - **Script** (`node scripts/capture.mjs`) for an app with its own address, signing in once in its window.
 - **Claude in Chrome** in the person's own signed-in browser for apps embedded in BannAi (load the
   `claude-in-chrome` skill first). Scale the app iframe with CSS so it renders sharp, zoom one
@@ -53,9 +53,9 @@ language from that language's screens.
 
 ## 4. Write
 
-Follow `README.md`: a two-line headline with an accent phrase, a subhead, four benefits, up to three
+Follow `docs/reference.md`: a two-line headline with an accent phrase, a subhead, four benefits, up to three
 chips, `appColor` (the app's primary color), and 2-4 drawn `pieces` per slide ("Drawn cards" in
-`README.md`). Draw each card from a capture, as close to the real thing as possible: the same layout,
+`docs/reference.md`). Draw each card from a capture, as close to the real thing as possible: the same layout,
 order, labels, wording, fields and states (checkboxes, the selected option, badges, old prices) the
 screen shows, nothing it doesn't, and set the slide's `reference` to those captures. Only the data
 changes: believable made-up names, numbers and product illustrations (`public/art/`, more via
