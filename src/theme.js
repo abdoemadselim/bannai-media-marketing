@@ -25,15 +25,21 @@ const fontFaces = Object.entries(weights)
       `@font-face { font-family: 'Thmanyah Sans'; src: url('${staticFile(`fonts/thmanyahsans-${name}.woff2`)}') format('woff2'); font-weight: ${weight}; }`,
   )
   .join('\n')
+// Tajawal, the font of app.bannai.tech itself: a listing picks it with "font": "Tajawal".
+const tajawal = { Regular: 400, Medium: 500, Bold: 700, ExtraBold: 800, Black: 900 }
+const tajawalFaces = Object.entries(tajawal)
+  .map(([name, weight]) => `@font-face { font-family: 'Tajawal'; src: url('${staticFile(`fonts/Tajawal-${name}.ttf`)}') format('truetype'); font-weight: ${weight}; }`)
+  .join('\n')
 
-export const Fonts = () => <style>{fontFaces}</style>
+export const Fonts = () => <style>{fontFaces + '\n' + tajawalFaces}</style>
 
-export const font = { fontFamily: "'Thmanyah Sans', sans-serif" }
+// The family comes from `--font` (set by a video from its listing's `font`), Thmanyah Sans by default.
+export const font = { fontFamily: "var(--font, 'Thmanyah Sans'), sans-serif" }
 
 export const heroBackground = `linear-gradient(180deg, ${colors.heroTop} 0%, ${colors.heroMid} 45%, ${colors.brand} 100%)`
 
-// A direction's look (directions.json): the same layouts in three color treatments. `cream` is the
-// listing video's default, `brand` the poster's. Drawn cards stay white on every look.
+// A direction's look (directions.json): exactly three, the green `brand`, the `cream` and the dark `night`
+// (copy on the reading side). `cream` is the listing video's default, `brand` the poster's. Don't add a fourth. Drawn cards stay white on every look.
 export const looks = {
   cream: {
     background: `radial-gradient(900px 700px at 18% 12%, ${colors.sand} 0%, transparent 70%), radial-gradient(900px 700px at 88% 96%, ${colors.copperSoft} 0%, transparent 70%), ${colors.cream}`,

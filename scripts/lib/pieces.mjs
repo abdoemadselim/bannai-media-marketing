@@ -132,6 +132,17 @@ const PIECES = {
 
   // A notice line in the app's tint ("3 products will sell out this week").
   hint: (p) => `<div class="piece wide hint">${icon(p.icon || 'sparkle')}<span>${esc(p.text)}</span></div>`,
+
+  // A builder conversation (BannAi's chat): `messages` ([{ me, text }]: the owner's in a sand bubble,
+  // the builder's as plain text), an optional `question` card ({ step, text, options, skip, next }),
+  // `meta` lines under it ([{ icon, text }], "took 1m 49s · cost 4 credits") and an `input` placeholder.
+  chat: (p) => `<div class="piece pad chat">${head(p)}${(p.messages || [])
+    .map((m) => `<div class="${m.me ? 'bub' : 'said'}">${esc(m.text)}</div>`)
+    .join('')}${p.question ? `<div class="qcard"><span class="sub sm">${esc(p.question.step)}</span><b>${esc(p.question.text)}</b>${pills(p.question.options)}<div class="qfoot">${p.question.next ? `<span class="qn">${esc(p.question.next)}</span>` : ''}${p.question.skip ? `<span>${esc(p.question.skip)}</span>` : ''}</div></div>` : ''}${p.meta ? `<div class="cmeta">${p.meta.map(line).join('')}</div>` : ''}${p.input ? `<div class="inp cin"><span>${esc(p.input)}</span><i class="send">${ICONS.up}</i></div>` : ''}</div>`,
+
+  // The builder's start prompt: a small `badge`, the `title` question, a `sub` line, the box with its
+  // `placeholder` (or a typed `value`) and the suggestion chips (`suggestions`: [{ icon, text }]).
+  prompt: (p) => `<div class="piece pad prompt">${p.badge ? `<span class="pbadge">${ICONS.sparkle}${esc(p.badge)}</span>` : ''}<h3>${esc(p.title)}</h3>${p.sub ? `<div class="sub">${esc(p.sub)}</div>` : ''}<div class="inp pbox"><span class="${p.value ? 'typed' : ''}">${esc(p.value || p.placeholder)}</span><i class="send">${ICONS.up}</i></div>${p.suggestions ? `<div class="pills">${p.suggestions.map((s) => `<span class="pill">${s.icon ? icon(s.icon) : ''}${esc(s.text)}</span>`).join('')}</div>` : ''}</div>`,
 }
 
 /** Pieces that take a whole row. */
@@ -147,7 +158,7 @@ export const piecesCss = `
 .grid>div:has(.piece.wide):not(:first-child){margin-top:28px}
 .grid.single{columns:1}
 .grid>div{--app-soft:color-mix(in srgb,var(--app) 12%,#fff)}
-.piece{font-family:'Thmanyah Sans',sans-serif;background:#fff;border:1px solid #e7e1d6;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(20,39,28,.14),0 2px 6px rgba(20,39,28,.05);color:#1f2a24;font-size:23px}
+.piece{font-family:var(--font,'Thmanyah Sans'),sans-serif;background:#fff;border:1px solid #e7e1d6;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(20,39,28,.14),0 2px 6px rgba(20,39,28,.05);color:#1f2a24;font-size:23px}
 .piece.wide{grid-column:1/-1}
 .piece svg{width:1em;height:1em;flex:none}
 .piece.pad{padding:26px 28px;display:flex;flex-direction:column;gap:16px}
@@ -273,6 +284,25 @@ export const piecesCss = `
 .piece.otile{gap:12px}
 .piece .oi{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:var(--t);background:color-mix(in srgb,var(--t) 14%,#fff)}
 .piece .fit{border-radius:14px;padding:12px 16px;font-size:20px;color:var(--t);background:color-mix(in srgb,var(--t) 8%,#fff)}
+.piece.chat{gap:18px}
+.piece .bub{align-self:flex-start;max-width:88%;background:#f3ecdf;border-radius:18px;padding:14px 20px;line-height:1.55}
+.piece .said{line-height:1.6;color:#1f2a24}
+.piece .qcard{border:1px solid #e7e1d6;border-radius:18px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.piece .qcard b{font-size:24px}
+.piece .qfoot{display:flex;align-items:center;justify-content:space-between;font-size:19px;color:#4b5a50}
+.piece .qn{background:var(--app);color:#fff;border-radius:10px;padding:4px 16px;font-weight:700}
+.piece .cmeta{display:flex;gap:22px;flex-wrap:wrap}
+.piece .cmeta .meta{font-size:19px}
+.piece .cin,.piece .pbox{display:flex;align-items:center;justify-content:space-between;gap:14px;color:#8a968d}
+.piece .cin,.piece .pbox{background:#fff;border:1.5px solid #e7e1d6}
+.piece .pbox{min-height:96px;align-items:flex-end}
+.piece .pbox .typed{color:#1f2a24;align-self:flex-start}
+.piece .send{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--app);color:#fff;font-size:20px;flex:none}
+.piece.prompt{align-items:center;text-align:center}
+.piece.prompt .pbox{width:100%;text-align:start}
+.piece.prompt .pills{justify-content:center}
+.piece.prompt .pill{display:inline-flex;align-items:center;gap:8px}
+.piece .pbadge{display:inline-flex;align-items:center;gap:8px;font-size:18px;color:var(--app);background:var(--app-soft);border-radius:99px;padding:4px 14px}
 `
 
 /** One piece's HTML. */
@@ -290,7 +320,7 @@ export function pieces(list, { single = false, imageUrl, appColor } = {}) {
 }
 
 /** Every string drawn in the pieces (for the clarity review). */
-const SKIP = new Set(['type', 'image', 'icon', 'colors', 'bars', 'compare', 'active', 'option', 'progress', 'on', 'down', 'pillOn', 'check', 'selected', 'boxed', 'select', 'custom', 'buttonOff', 'tint', 'color'])
+const SKIP = new Set(['type', 'image', 'icon', 'colors', 'bars', 'compare', 'active', 'option', 'progress', 'on', 'down', 'pillOn', 'check', 'selected', 'boxed', 'select', 'custom', 'buttonOff', 'tint', 'color', 'me'])
 export const pieceStrings = (value, key) =>
   SKIP.has(key) ? [] : typeof value === 'string' ? [value] : Array.isArray(value) ? value.flatMap((v) => pieceStrings(v)) : value && typeof value === 'object' ? Object.entries(value).flatMap(([k, v]) => pieceStrings(v, k)) : []
 

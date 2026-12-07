@@ -15,11 +15,13 @@ const fontFaces = (root) =>
     .map(([name, weight]) => `@font-face{font-family:'Thmanyah Sans';src:url('${pathToFileURL(join(root, 'public/fonts', `thmanyahsans-${name}.woff2`)).href}') format('woff2');font-weight:${weight}}`)
     .join('')
 
-// Where the middle, side and side pieces sit: centre x, top, width, tilt.
+// Where the middle, side and side pieces sit: centre x, top, width, tilt; cy is the vertical
+// centre a drawn piece is placed on, so short and tall cards both sit in the middle band that
+// survives the crop (at 4.2:1 only about y 70-450 shows).
 const SPOTS = [
-  { x: 800, top: 46, width: 400, tilt: 0, z: 3 },
-  { x: 1150, top: 96, width: 340, tilt: 5, z: 2 },
-  { x: 450, top: 96, width: 340, tilt: -5, z: 1 },
+  { x: 800, top: 46, cy: 260, width: 400, tilt: 0, z: 3 },
+  { x: 1180, top: 96, cy: 290, width: 340, tilt: 5, z: 2 },
+  { x: 420, top: 96, cy: 290, width: 340, tilt: -5, z: 1 },
 ]
 
 function piece(root, crop, spot) {
@@ -34,7 +36,9 @@ function piece(root, crop, spot) {
 
 // A drawn piece, laid out 460px wide and zoomed to the spot's width.
 function drawn(root, piece, spot, appColor) {
-  return `<div class="drawn" style="left:${spot.x - spot.width / 2}px;top:${spot.top}px;width:460px;zoom:${spot.width / 460};transform:rotate(${spot.tilt}deg);z-index:${spot.z}">${pieces([piece], { single: true, appColor, imageUrl: (image) => pathToFileURL(join(root, 'public', image)).href })}</div>`
+  // zoom scales left/top too, so divide them; translateY(-50%) centres the card on cy.
+  const z = spot.width / 460
+  return `<div class="drawn" data-x="${spot.x}" data-cy="${spot.cy}" data-w="${spot.width}" style="left:${(spot.x - spot.width / 2) / z}px;top:${spot.cy / z}px;width:460px;zoom:${z};transform:translateY(-50%) rotate(${spot.tilt}deg);z-index:${spot.z}">${pieces([piece], { single: true, appColor, imageUrl: (image) => pathToFileURL(join(root, 'public', image)).href })}</div>`
 }
 
 /**
@@ -54,7 +58,16 @@ body{position:relative;font-family:'Thmanyah Sans',sans-serif;background:${BG}}
 .drawn{position:absolute}
 ${piecesCss}
 .piece{box-shadow:0 22px 60px rgba(20,39,28,.22),0 2px 8px rgba(20,39,28,.08)}
-</style></head><body dir="${listing.lang === 'ar' ? 'rtl' : 'ltr'}">${list.slice(0, SPOTS.length).map((p, i) => drawn(root, p, SPOTS[i], listing.appColor)).join('')}</body></html>`
+</style></head><body dir="${listing.lang === 'ar' ? 'rtl' : 'ltr'}">${list.slice(0, SPOTS.length).map((p, i) => drawn(root, p, SPOTS[i], listing.appColor)).join('')}
+<script>
+// A card taller than the band that survives the crop is zoomed down until it fits (kept centred).
+for (const d of document.querySelectorAll('.drawn')) {
+  const max = 360, h = d.getBoundingClientRect().height
+  if (h <= max) continue
+  const z = parseFloat(d.style.zoom) * max / h, w = d.dataset.w * max / h
+  d.style.zoom = z; d.style.left = (d.dataset.x - w / 2) / z + 'px'; d.style.top = d.dataset.cy / z + 'px'
+}
+</script></body></html>`
   }
   const crops = listing.cover?.crops || first.crops
   return `<!doctype html><html><head><meta charset="utf-8"><style>

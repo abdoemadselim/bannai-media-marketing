@@ -17,6 +17,10 @@ Marketplace listing images, card covers and videos for BannAi apps, run locally 
 - For posters follow `.claude/skills/app-posters/SKILL.md`; for a video `.claude/skills/app-video/SKILL.md`; for a story video (a problem-then-solution ad
   with made-up illustrated characters) `.claude/skills/app-story/SKILL.md`; to capture an app and make
   its slides and cover `.claude/skills/app-listing/SKILL.md`.
+- For Salla's app page (Salla Partners "Features & Media": 1600×900 screenshots, banners, key
+  benefits, the YouTube link) follow `.claude/skills/salla-images/SKILL.md`; for Instagram feed posts
+  and stories with captions `.claude/skills/instagram-posters/SKILL.md`; for the store description
+  (short and full, Arabic and English) `.claude/skills/app-description/SKILL.md`.
 - **Output is illustrated, never screenshots.** Slides, the cover, posters and videos show drawn cards
   (`pieces`, see "Drawn cards" in `docs/reference.md`) in the app's style, and product pictures from
   `public/art/`. The captures are only the reference for what to draw: they must still be sharp (2x)
@@ -44,6 +48,12 @@ Marketplace listing images, card covers and videos for BannAi apps, run locally 
   agent, which edits the source, and everything is reviewed again (up to 3 rounds). Every fix is
   logged in `public/apps/<slug>/fixes.json`: tell the person what was changed, and what was still
   flagged after the last round.
+- **Keep runs light on tokens.** The renders print one line per file, the posters still flagged and a
+  "fixes this run" list at the end: report from that output, never by reading `fixes.json` or the
+  `review-*.json` files whole (they keep every past run). Don't re-check by eye what the poster review
+  already checked: open only what's still flagged plus one sample. Grep large files (`AppPoster.jsx`,
+  `pieces.mjs`, `docs/reference.md`, sibling repos) for the part you need instead of reading them whole.
+  Clarity fixes run on Sonnet (`TEXT_FIX_MODEL`), poster layout fixes on Opus (`FIX_MODEL`).
 - Only look at the app being captured: never save, submit, toggle or delete anything in it.
 - Never sign in for the person: they type their own password in the capture window, or use a browser
   they are already signed in to.
@@ -51,6 +61,9 @@ Marketplace listing images, card covers and videos for BannAi apps, run locally 
   before capture, never in the app itself, and the person is told.
 - Brand colors and fonts live in `src/theme.js` (Arabic and English are both Thmanyah Sans) and the
   closing screen in `src/components/EndCard.jsx`.
+- **Every poster has the same frame**: the app-name pill (logo + name) at the top and the website
+  (`domain`, `bannai.tech` by default) at the bottom, for every app, direction and format. Exactly three looks: the green (`brand`), the
+  cream and the dark `night`.
 - **No call-to-action button** («فعّله من متجر بناي» / "Enable it on BannAi" or any other) on posters,
   slides, covers or the video end screen. Don't add one back.
 - Ask before committing.

@@ -31,12 +31,17 @@ export const Backdrop = () => {
   )
 }
 
-export const Brand = ({ props, size }) => (
-  <div style={{ display: 'flex', alignItems: 'center', gap: size * 0.5, fontSize: size, fontWeight: 700 }}>
-    {props.logo && <Img src={staticFile(props.logo)} style={{ width: size * 1.7, height: size * 1.7, borderRadius: size * 0.4 }} />}
-    {props.appName}
-  </div>
-)
+// `logoLight` (optional) is drawn instead of `logo` on the dark looks, where a dark logo would vanish.
+export const Brand = ({ props, size }) => {
+  const look = useLook()
+  const logo = look !== looks.cream && props.logoLight ? props.logoLight : props.logo
+  return (
+    <div style={{ display: 'flex', alignItems: 'center', gap: size * 0.5, fontSize: size, fontWeight: 700 }}>
+      {logo && <Img src={staticFile(logo)} style={{ width: size * 1.7, height: size * 1.7, borderRadius: size * 0.4 }} />}
+      {props.appName}
+    </div>
+  )
+}
 
 // A headline: Bold lines, the accent phrase in copper (bannai.tech's static accent word). Each line
 // stays on one line; a line wider than `maxWidth` shrinks the whole title to fit, measured once
@@ -54,7 +59,7 @@ export const Title = ({ lines, accent, size, maxWidth, delay = 4 }) => {
     }, cancelRender)
   }, [handle, size, maxWidth])
   return (
-    <div ref={box} style={{ fontSize: fit, lineHeight: 1.3, fontWeight: 700, color: look.title }}>
+    <div ref={box} style={{ fontSize: fit, lineHeight: 1.3, fontWeight: 'var(--title-weight, 700)', color: look.title }}>
       {lines.map((line, i) => {
         const [before, after] = accent && line.includes(accent) ? line.split(accent) : [line, null]
         return (
@@ -73,7 +78,7 @@ export const Title = ({ lines, accent, size, maxWidth, delay = 4 }) => {
 
 // The closing screen of every app video: the app's logo and name and a two-line headline with one
 // phrase marked. No call-to-action button. Change it here only.
-export const EndCard = ({ appName, logo, lang, accentColor, headline, accent }) => {
+export const EndCard = ({ appName, logo, logoLight, lang, accentColor, headline, accent }) => {
   const { width, height } = useVideoConfig()
   const reel = height > width
   const look = useLook()
@@ -81,7 +86,7 @@ export const EndCard = ({ appName, logo, lang, accentColor, headline, accent }) 
     <AbsoluteFill style={{ ...font, color: look.text, alignItems: 'center', justifyContent: 'center', gap: 54, textAlign: 'center', padding: 80 }}>
       <Backdrop />
       <Rise delay={2} style={{ position: 'relative' }}>
-        <Brand props={{ appName, logo }} size={52} />
+        <Brand props={{ appName, logo, logoLight }} size={52} />
       </Rise>
       <div style={{ position: 'relative' }}>
         <Title lines={headline} accent={accent} size={reel ? 88 : 92} maxWidth={width - 200} delay={8} />

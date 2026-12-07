@@ -12,7 +12,17 @@ exists* and *for whom*. The renderers refuse to run without it (`scripts/lib/bri
 This step doesn't ask the person anything (the skill's up-front questions are the only ones). Find
 the answers yourself, and mark what you couldn't confirm as not verified.
 
+## 0. Reuse it when it's current
+
+If `brief.md` exists and the app hasn't changed since it was written (no newer captures, listing or
+props files in `public/apps/<slug>/`, and the request doesn't say the app changed), use it as it is
+and skip the research below. Researching again costs a lot and changes nothing.
+
 ## 1. Research, from real sources only
+
+Search before you read: Grep the sibling repos for the app's name and slug, and read only the files
+and sections that match. Never read a whole directory or a whole large file (a lockfile, a build, a
+data dump), and stop as soon as each section below has a source.
 
 Read, in this order, and note which file each point comes from:
 - The app's own brief or prompt: `../app-gaps` (search for the app's name or slug), the builder chat or

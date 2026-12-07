@@ -6,7 +6,7 @@ import { createHash } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { askClaude } from './ask-claude.mjs'
-import { FIX_MODEL, runFixer } from './fix-agent.mjs'
+import { TEXT_FIX_MODEL, runFixer } from './fix-agent.mjs'
 import { drawnPieces, pieceStrings } from './pieces.mjs'
 
 const MODEL = process.env.REVIEW_MODEL || 'sonnet'
@@ -30,23 +30,34 @@ Items:
 
 const valid = (review, count) => Array.isArray(review) && review.length === count && review.every((r) => r?.ok === true || (r?.ok === false && r.issue && r.suggestion))
 
-function ask(kind, items) {
-  const review = askClaude(MODEL, prompt(kind) + JSON.stringify(items, null, 2))
+// Decisions the person made about the wording (a source file's `"keep"`: ["..."]): never flagged or changed.
+const keepOf = (files) =>
+  files.flatMap((f) => {
+    try {
+      return f.endsWith('.json') ? JSON.parse(readFileSync(f, 'utf8')).keep || [] : []
+    } catch {
+      return []
+    }
+  })
+const keepNote = (keep) => (keep.length ? `\nDecided by the owner, so never flag or change these:\n${keep.map((k) => `- ${k}`).join('\n')}\n` : '')
+
+function ask(kind, items, keep = []) {
+  const review = askClaude(MODEL, prompt(kind) + keepNote(keep) + JSON.stringify(items, null, 2))
   if (!valid(review, items.length)) throw new Error('the review came back in the wrong shape')
   return review
 }
 
-function check(kind, items, cacheFile) {
-  const source = createHash('sha1').update(prompt(kind) + JSON.stringify(items)).digest('hex')
+function check(kind, items, cacheFile, keep = []) {
+  const source = createHash('sha1').update(prompt(kind) + keepNote(keep) + JSON.stringify(items)).digest('hex')
   let saved = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : null
   if (saved?.source !== source) {
     console.log(`checking the ${kind}'s clarity with Claude (${MODEL})…`)
     let results
     try {
-      results = ask(kind, items)
+      results = ask(kind, items, keep)
     } catch (error) {
       console.warn(`retrying once: ${error.message}`)
-      results = ask(kind, items)
+      results = ask(kind, items, keep)
     }
     saved = { source, accepted: false, items: items.map((item, i) => ({ item, ...results[i] })) }
     writeFileSync(cacheFile, JSON.stringify(saved, null, 2))
@@ -74,7 +85,8 @@ ${JSON.stringify(flagged.map(({ item, issue, suggestion }) => ({ item, issue, su
 export function review(kind, build, cacheFile, files = []) {
   const itemsOf = typeof build === 'function' ? build : () => build
   for (let round = 0; ; round++) {
-    const saved = check(kind, itemsOf(), cacheFile)
+    const keep = keepOf(files)
+    const saved = check(kind, itemsOf(), cacheFile, keep)
     const flagged = saved.items.map((r, i) => ({ ...r, number: i + 1 })).filter((r) => !r.ok)
     if (!flagged.length || saved.accepted) return
     const report = flagged.map((r) => `${r.number}. ${r.item.line ?? r.item.headline?.join(' ') ?? ''}\n   issue:      ${r.issue}\n   suggestion: ${r.suggestion}`).join('\n')
@@ -83,8 +95,8 @@ export function review(kind, build, cacheFile, files = []) {
       console.warn(`kept as is after ${round} fix round(s); see ${cacheFile}`)
       return
     }
-    console.log(`fixing them with a fixer agent (${FIX_MODEL})…`)
-    runFixer({ prompt: fixPrompt(kind, flagged), editable: files, log: { dir: dirname(cacheFile), what: `${kind} (${cacheFile})`, problems: flagged } })
+    console.log(`fixing them with a fixer agent (${TEXT_FIX_MODEL})…`)
+    runFixer({ model: TEXT_FIX_MODEL, prompt: fixPrompt(kind, flagged) + keepNote(keep), editable: files, log: { dir: dirname(cacheFile), what: `${kind} (${cacheFile})`, problems: flagged } })
   }
 }
 

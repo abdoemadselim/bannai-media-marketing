@@ -1,0 +1,388 @@
+[
+  {
+    "id": "top-products",
+    "name_ar": "المنتجات الأكثر مبيعًا",
+    "name_en": "Best sellers",
+    "category": "reports",
+    "prompt_ar": "ابغى صفحة تعرض أكثر 10 منتجات مبيعًا هذا الشهر مع عدد القطع والإيراد",
+    "prompt_en": "Show my 10 best-selling products this month with units sold and revenue",
+    "salla_scopes": [
+      "orders.read",
+      "products.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "ضيف فلتر أختار فيه الفترة",
+        "en": "Add a date range filter"
+      },
+      {
+        "ar": "قارن كل منتج بمبيعاته الشهر الماضي",
+        "en": "Compare each product with last month"
+      }
+    ]
+  },
+  {
+    "id": "slow-products",
+    "name_ar": "المنتجات الراكدة",
+    "name_en": "Slow movers",
+    "category": "inventory",
+    "prompt_ar": "اعرض لي المنتجات اللي ما انباعت من 30 يوم وكم باقي منها في المخزون",
+    "prompt_en": "List products with no sales in 30 days and how many are left in stock",
+    "salla_scopes": [
+      "orders.read",
+      "products.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "خلني أغير المدة من 30 إلى 60 أو 90 يوم",
+        "en": "Let me switch the period to 60 or 90 days"
+      },
+      {
+        "ar": "رتّبها حسب قيمة المخزون الراكد",
+        "en": "Sort by the value of the unsold stock"
+      }
+    ]
+  },
+  {
+    "id": "low-stock",
+    "name_ar": "قرب ينفد",
+    "name_en": "Running low",
+    "category": "inventory",
+    "prompt_ar": "ابغى قائمة بالمنتجات اللي كميتها أقل من 5",
+    "prompt_en": "List products with fewer than 5 units left",
+    "salla_scopes": [
+      "products.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "خلني أحدد الحد لكل منتج",
+        "en": "Let me set the limit per product"
+      },
+      {
+        "ar": "ضيف زر يصدّر القائمة PDF",
+        "en": "Add a PDF export button"
+      }
+    ]
+  },
+  {
+    "id": "restock-order",
+    "name_ar": "طلبية المورد",
+    "name_en": "Supplier order",
+    "category": "inventory",
+    "prompt_ar": "احسب لي كم أطلب من كل منتج بناءً على مبيعات آخر 30 يوم",
+    "prompt_en": "Suggest how much of each product to reorder from the last 30 days of sales",
+    "salla_scopes": [
+      "orders.read",
+      "products.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "خلني أعدّل الكمية المقترحة قبل التصدير",
+        "en": "Let me edit the suggested quantity before exporting"
+      },
+      {
+        "ar": "اجمعها في ملف أرسله للمورد",
+        "en": "Put it in a file I can send to my supplier"
+      }
+    ]
+  },
+  {
+    "id": "bought-together",
+    "name_ar": "تُشترى معًا",
+    "name_en": "Bought together",
+    "category": "reports",
+    "prompt_ar": "اعرض المنتجات اللي يشتريها العملاء مع بعض في نفس الطلب",
+    "prompt_en": "Show which products are bought together in the same order",
+    "salla_scopes": [
+      "orders.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "اعرض بس الأزواج اللي تكررت أكثر من 5 مرات",
+        "en": "Only show pairs seen more than 5 times"
+      },
+      {
+        "ar": "ضيف صور المنتجات جنب كل زوج",
+        "en": "Add product photos to each pair"
+      }
+    ]
+  },
+  {
+    "id": "city-sales",
+    "name_ar": "المبيعات حسب المدينة",
+    "name_en": "Sales by city",
+    "category": "reports",
+    "prompt_ar": "ابغى تقرير بالمبيعات وعدد الطلبات من كل مدينة",
+    "prompt_en": "Report sales and order count for each city",
+    "salla_scopes": [
+      "orders.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "ضيف رسم بياني لأعلى 5 مدن",
+        "en": "Chart the top 5 cities"
+      },
+      {
+        "ar": "اعرض متوسط قيمة الطلب لكل مدينة",
+        "en": "Show average order value per city"
+      }
+    ]
+  },
+  {
+    "id": "payment-methods",
+    "name_ar": "طرق الدفع",
+    "name_en": "Payment methods",
+    "category": "reports",
+    "prompt_ar": "اعرض كم طلب ومبلغ من كل طريقة دفع",
+    "prompt_en": "Show orders and totals for each payment method",
+    "salla_scopes": [
+      "orders.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "اعرض النسبة المئوية لكل طريقة",
+        "en": "Show each method's percentage"
+      },
+      {
+        "ar": "قارنها بالشهر الماضي",
+        "en": "Compare with last month"
+      }
+    ]
+  },
+  {
+    "id": "peak-hours",
+    "name_ar": "أوقات الذروة",
+    "name_en": "Peak hours",
+    "category": "reports",
+    "prompt_ar": "متى أكثر وقت يطلبون فيه العملاء؟ اعرضها حسب اليوم والساعة",
+    "prompt_en": "Show when customers order most, by day and hour",
+    "salla_scopes": [
+      "orders.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "اعرضها كخريطة حرارية",
+        "en": "Show it as a heatmap"
+      },
+      {
+        "ar": "اكتب لي أفضل وقت أنزل فيه عرض",
+        "en": "Tell me the best time to start an offer"
+      }
+    ]
+  },
+  {
+    "id": "daily-summary",
+    "name_ar": "ملخص اليوم",
+    "name_en": "Daily summary",
+    "category": "reports",
+    "prompt_ar": "ابغى شاشة وحدة فيها طلبات اليوم ومبيعاته ومقارنة بأمس",
+    "prompt_en": "One screen with today's orders and sales compared with yesterday",
+    "salla_scopes": [
+      "orders.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "ضيف مقارنة بنفس اليوم من الأسبوع الماضي",
+        "en": "Compare with the same day last week"
+      },
+      {
+        "ar": "ضيف أكثر منتج انباع اليوم",
+        "en": "Add today's best seller"
+      }
+    ]
+  },
+  {
+    "id": "late-orders",
+    "name_ar": "الطلبات المتأخرة",
+    "name_en": "Late orders",
+    "category": "operations",
+    "prompt_ar": "اعرض الطلبات اللي لها أكثر من يومين وما تغيرت حالتها",
+    "prompt_en": "List orders whose status hasn't changed for more than two days",
+    "salla_scopes": [
+      "orders.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "لوّن الطلبات اللي تجاوزت 5 أيام بالأحمر",
+        "en": "Highlight orders older than 5 days in red"
+      },
+      {
+        "ar": "خلني أفلتر حسب حالة الطلب",
+        "en": "Filter by order status"
+      }
+    ]
+  },
+  {
+    "id": "packing-list",
+    "name_ar": "قائمة التجهيز",
+    "name_en": "Packing list",
+    "category": "operations",
+    "prompt_ar": "اجمع منتجات طلبات اليوم في قائمة وحدة للتجهيز وأقدر أطبعها",
+    "prompt_en": "Combine the products from today's orders into one printable picking list",
+    "salla_scopes": [
+      "orders.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "رتّبها حسب اسم المنتج واعرض المقاس واللون",
+        "en": "Sort by product name and show size and colour"
+      },
+      {
+        "ar": "ضيف مربع أعلّم فيه اللي تجهّز",
+        "en": "Add a checkbox for packed items"
+      }
+    ]
+  },
+  {
+    "id": "top-customers",
+    "name_ar": "أفضل العملاء",
+    "name_en": "Top customers",
+    "category": "customers",
+    "prompt_ar": "مين أكثر العملاء شراءً؟ اعرضهم مع عدد طلباتهم ومجموع ما دفعوا",
+    "prompt_en": "Rank customers by spend, with their order count",
+    "salla_scopes": [
+      "customers.read",
+      "orders.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "ضيف تاريخ آخر طلب لكل عميل",
+        "en": "Add each customer's last order date"
+      },
+      {
+        "ar": "خلني أصدّرهم في ملف",
+        "en": "Let me export them"
+      }
+    ]
+  },
+  {
+    "id": "win-back",
+    "name_ar": "استرجاع العملاء",
+    "name_en": "Win back",
+    "category": "customers",
+    "prompt_ar": "ابغى قائمة بالعملاء اللي ما طلبوا من 60 يوم، وأسوي لهم كوبون خصم",
+    "prompt_en": "List customers with no order in 60 days and create a discount coupon for them",
+    "salla_scopes": [
+      "customers.read",
+      "orders.read",
+      "marketing.read_write"
+    ],
+    "follow_ups": [
+      {
+        "ar": "خلني أغير المدة والخصم",
+        "en": "Let me change the period and the discount"
+      },
+      {
+        "ar": "اعرض كم واحد منهم رجع واستخدم الكوبون",
+        "en": "Show how many came back and used the coupon"
+      }
+    ]
+  },
+  {
+    "id": "new-vs-returning",
+    "name_ar": "جدد وعائدون",
+    "name_en": "New vs returning",
+    "category": "customers",
+    "prompt_ar": "كم عميل جديد وكم عميل رجع يشتري هذا الشهر؟",
+    "prompt_en": "How many customers this month are new and how many came back?",
+    "salla_scopes": [
+      "customers.read",
+      "orders.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "اعرضها لآخر 6 شهور",
+        "en": "Show the last 6 months"
+      },
+      {
+        "ar": "قارن متوسط طلب الجديد بالعائد",
+        "en": "Compare their average order value"
+      }
+    ]
+  },
+  {
+    "id": "coupon-report",
+    "name_ar": "أداء الكوبونات",
+    "name_en": "Coupon results",
+    "category": "marketing",
+    "prompt_ar": "اعرض كل كوبون وكم طلب استخدمه وكم جاب مبيعات",
+    "prompt_en": "Show how many orders used each coupon and the sales it brought",
+    "salla_scopes": [
+      "orders.read",
+      "marketing.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "اعرض مبلغ الخصم اللي أعطيته لكل كوبون",
+        "en": "Show the discount given per coupon"
+      },
+      {
+        "ar": "رتّبها من الأكثر استخدامًا",
+        "en": "Sort by most used"
+      }
+    ]
+  },
+  {
+    "id": "quick-coupon",
+    "name_ar": "كوبون سريع",
+    "name_en": "Quick coupon",
+    "category": "marketing",
+    "prompt_ar": "ابغى أنشئ كوبون خصم لمدة 48 ساعة بضغطة وحدة",
+    "prompt_en": "Create a 48-hour discount coupon in one click",
+    "salla_scopes": [
+      "marketing.read_write"
+    ],
+    "follow_ups": [
+      {
+        "ar": "خلني أحدد حد أدنى للطلب",
+        "en": "Let me set a minimum order"
+      },
+      {
+        "ar": "اعرض الكوبونات اللي أنشأتها وكم باقي على انتهائها",
+        "en": "List my coupons with time left"
+      }
+    ]
+  },
+  {
+    "id": "sales-goal",
+    "name_ar": "هدف الشهر",
+    "name_en": "Monthly goal",
+    "category": "reports",
+    "prompt_ar": "أحدد هدف مبيعات للشهر ويوريني كم وصلت وكم باقي",
+    "prompt_en": "Let me set a monthly sales target and show progress",
+    "salla_scopes": [
+      "orders.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "ضيف كم لازم أبيع يوميًا عشان أوصل",
+        "en": "Show the daily sales needed to reach it"
+      },
+      {
+        "ar": "احفظ أهداف الشهور السابقة وقارنها",
+        "en": "Keep past months' goals and compare"
+      }
+    ]
+  },
+  {
+    "id": "missing-info",
+    "name_ar": "منتجات ناقصة البيانات",
+    "name_en": "Incomplete products",
+    "category": "catalog",
+    "prompt_ar": "اعرض المنتجات اللي بدون صورة أو بدون وصف",
+    "prompt_en": "List products without a photo or a description",
+    "salla_scopes": [
+      "products.read"
+    ],
+    "follow_ups": [
+      {
+        "ar": "ضيف رابط يفتح المنتج عشان أعدّله",
+        "en": "Add a link to edit each product"
+      },
+      {
+        "ar": "اعرض نسبة المنتجات المكتملة",
+        "en": "Show the share of complete products"
+      }
+    ]
+  }
+]

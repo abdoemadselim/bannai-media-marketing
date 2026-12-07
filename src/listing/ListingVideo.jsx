@@ -7,6 +7,12 @@ import { getAudioDurationInSeconds, getImageDimensions } from '@remotion/media-u
 import { MUSIC_FILE, SFX } from '../copy.mjs'
 import { colors, font, Fonts, FPS, lookOf } from '../theme'
 import { sceneSlides } from './scenes.mjs'
+import { BuilderScene } from './BuilderScene'
+import { StepsScene } from './StepsScene'
+import { SupportScene } from './SupportScene'
+import { TutorialScene } from './TutorialScene'
+import { MarketplaceScene } from './MarketplaceScene'
+import { HookScene } from './HookScene'
 import { Backdrop, Brand, EndCard, LookContext, Rise, Title, useEnter, useLook } from '../components/EndCard'
 import { drawnPieces, pieceHtml, piecesCss, WIDE } from '../../scripts/lib/pieces.mjs'
 
@@ -34,7 +40,8 @@ export const calculateListingMetadata = async ({ props }) => {
       ),
     })),
   )
-  const base = [...slides.map(() => SCENE_FRAMES[props.format]), END_FRAMES[props.format]]
+  // A slide's `seconds` sets its own length (a builder scene shows several apps).
+  const base = [...slides.map((s) => (s.seconds ? s.seconds * FPS : SCENE_FRAMES[props.format])), END_FRAMES[props.format]]
   // A spoken line longer than its scene stretches the scene.
   const frames = await Promise.all(
     base.map(async (length, i) => {
@@ -43,7 +50,18 @@ export const calculateListingMetadata = async ({ props }) => {
       return Math.max(Math.round(length), Math.ceil(seconds * FPS) + VOICE_DELAY + TRANSITION * 2)
     }),
   )
-  return { durationInFrames: total(frames), props: { ...props, scenes: slides, frames } }
+  // A builder or steps scene voiced as a dialogue shows each app or step on the turn that names it:
+  // the frame each turn starts at, from the take's `<file>.json`.
+  const scenes = await Promise.all(
+    slides.map(async (slide, i) => {
+      if (!(slide.hook || slide.builder || slide.steps || slide.support || slide.tutorial) || !props.voice?.[i]) return slide
+      const res = await fetch(staticFile(props.voice[i].replace(/\.mp3$/, '.json'))).catch(() => null)
+      if (!res?.ok) return slide
+      const { turns } = await res.json()
+      return { ...slide, turnFrames: turns.map((s) => VOICE_DELAY + Math.round(s * FPS)) }
+    }),
+  )
+  return { durationInFrames: total(frames), props: { ...props, scenes, frames } }
 }
 
 const MAX_SCALE = 1.5
@@ -190,6 +208,8 @@ const SlideScene = ({ slide, accentColor, frames }) => {
   )
 }
 
+const reelOf = (props) => props.format === 'reel'
+
 export const ListingVideo = (props) => {
   const { scenes = [], frames = [], voice } = props
   if (!frames.length) return null
@@ -198,14 +218,14 @@ export const ListingVideo = (props) => {
   const look = lookOf(props.look)
   const starts = frames.map((_, i) => total(frames.slice(0, i + 1)) - frames[i])
   const all = [
-    ...scenes.map((slide, i) => <SlideScene slide={slide} accentColor={accentColor} frames={frames[i]} />),
-    <EndCard appName={props.appName} logo={props.logo} lang={props.lang} accentColor={accentColor} {...props.end} />,
+    ...scenes.map((slide, i) => (slide.hook && !reelOf(props) ? <HookScene slide={slide} frames={frames[i]} /> : slide.tutorial?.scene === 'marketplace' ? <MarketplaceScene slide={slide} frames={frames[i]} /> : slide.tutorial ? <TutorialScene slide={slide} frames={frames[i]} /> : slide.builder && !reelOf(props) ? <BuilderScene slide={slide} frames={frames[i]} /> : slide.steps && !reelOf(props) ? <StepsScene slide={slide} frames={frames[i]} /> : slide.support && !reelOf(props) ? <SupportScene slide={slide} frames={frames[i]} /> : <SlideScene slide={slide} accentColor={accentColor} frames={frames[i]} />)),
+    <EndCard appName={props.appName} logo={props.logo} logoLight={props.logoLight} lang={props.lang} accentColor={accentColor} {...props.end} />,
   ]
   const end = total(frames)
   const music = voice ? 0.14 : 0.4
   return (
     <LookContext.Provider value={look}>
-    <AbsoluteFill style={{ ...font, direction: props.lang === 'ar' ? 'rtl' : 'ltr', color: look.text, background: look.background }}>
+    <AbsoluteFill style={{ ...font, ...(props.font && { '--font': `'${props.font}'`, '--title-weight': props.titleWeight || 800 }), direction: props.lang === 'ar' ? 'rtl' : 'ltr', color: look.text, background: look.background }}>
       <Fonts />
       <Audio loop src={staticFile(MUSIC_FILE)} volume={(f) => music * interpolate(f, [0, 20, end - 45, end], [0, 1, 1, 0], { extrapolateRight: 'clamp' })} />
       {voice?.map((file, i) => (

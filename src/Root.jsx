@@ -11,6 +11,7 @@ import { AppPoster } from './app/AppPoster'
 import appExample from './app/example.json'
 import { ListingVideo, calculateListingMetadata } from './listing/ListingVideo'
 import { StoryVideo, calculateStoryMetadata } from './story/StoryVideo'
+import { VersusVideo, calculateVersusMetadata } from './story/VersusVideo'
 import listingExample from '../public/apps/app-2/listing-ar.json'
 
 // One standalone app's ad and posters, driven by --props (salla-standalone skill).
@@ -87,6 +88,16 @@ export const RemotionRoot = () => (
       height={1080}
       durationInFrames={FPS}
     />
+    <Composition
+      id="Versus-full"
+      component={VersusVideo}
+      defaultProps={{ ...listingExample, voice: [], scenes: [], names: {} }}
+      calculateMetadata={calculateVersusMetadata}
+      fps={FPS}
+      width={1920}
+      height={1080}
+      durationInFrames={FPS}
+    />
     {APP_FORMATS.map((f) => (
       <Composition
         key={`app-${f.id}`}
@@ -100,7 +111,7 @@ export const RemotionRoot = () => (
         durationInFrames={appAdFrames(appExample)}
       />
     ))}
-    {APP_FORMATS.filter((f) => f.id !== '16x9').map((f) => (
+    {APP_FORMATS.map((f) => (
       <Still
         key={`app-poster-${f.id}`}
         id={`AppPoster-${f.id}`}

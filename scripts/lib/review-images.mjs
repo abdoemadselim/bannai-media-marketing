@@ -49,29 +49,38 @@ function ask(files, context) {
   return review
 }
 
+const sha1 = (data) => createHash('sha1').update(data).digest('hex')
+
 /**
  * Returns the flagged images (`[{ file, problems }]`), printing their problems, or [] when every
- * image looks right or the review in `cacheFile` has `"accepted": true`. Reviewed again only
- * when an image changes. The caller fixes them (fix-posters.mjs) or stops the run.
+ * image looks right or the review in `cacheFile` has `"accepted": true`. Each image is cached by its
+ * own bytes: in a fix round only the posters that changed are opened again (a text fix re-renders a
+ * few; a layout fix all of them). The caller fixes them (fix-posters.mjs) or stops the run.
  */
 export function reviewImages(files, cacheFile, context = '') {
   if (!files.length) return []
-  const hash = createHash('sha1').update(prompt(files, context))
-  for (const f of files) hash.update(readFileSync(f))
-  const source = hash.digest('hex')
-  let saved = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : null
-  if (saved?.source !== source) {
-    console.log(`reviewing ${files.length} image(s) with a second agent (${MODEL})…`)
+  const promptKey = sha1(prompt([], context))
+  const previous = existsSync(cacheFile) ? JSON.parse(readFileSync(cacheFile, 'utf8')) : null
+  const key = (file, hash) => `${resolve(file)}:${hash}`
+  const known = new Map(previous?.prompt === promptKey ? (previous.images || []).filter((r) => r.hash).map((r) => [key(r.file, r.hash), r]) : [])
+  const hashes = files.map((f) => sha1(readFileSync(f)))
+  const todo = files.filter((f, i) => !known.has(key(f, hashes[i])))
+  if (todo.length) {
+    console.log(`reviewing ${todo.length} of ${files.length} image(s) with a second agent (${MODEL}); the rest are unchanged since their review…`)
     let results
     try {
-      results = ask(files, context)
+      results = ask(todo, context)
     } catch (error) {
       console.warn(`retrying once: ${error.message}`)
-      results = ask(files, context)
+      results = ask(todo, context)
     }
-    saved = { source, accepted: false, images: files.map((file, i) => ({ ...results[i], file })) }
-    writeFileSync(cacheFile, JSON.stringify(saved, null, 2))
+    todo.forEach((file, i) => {
+      const hash = hashes[files.indexOf(file)]
+      known.set(key(file, hash), { ...results[i], file, hash })
+    })
   }
+  const saved = { prompt: promptKey, accepted: todo.length ? false : Boolean(previous?.accepted), images: files.map((f, i) => known.get(key(f, hashes[i]))) }
+  writeFileSync(cacheFile, JSON.stringify(saved, null, 2))
   const flagged = saved.images.filter((r) => !r.ok)
   if (!flagged.length) {
     console.log(`image review: all ${files.length} look right`)

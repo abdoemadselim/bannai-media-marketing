@@ -17,6 +17,7 @@ import { reviewAppCopy } from './lib/review-script.mjs'
 import { reviewImages } from './lib/review-images.mjs'
 import { fixPosters } from './lib/fix-posters.mjs'
 import { requireBrief } from './lib/brief.mjs'
+import { remotion } from './lib/remotion.mjs'
 import { directionDir, directionOut, ensureDirection, pickDirections } from './lib/directions.mjs'
 
 const args = process.argv.slice(2)
@@ -31,7 +32,6 @@ const langs = (opt.lang || 'ar,en').split(',')
 const formats = (opt.formats || '4x5,9x16,16x9').split(',')
 // The intention and solution behind the app come first (.claude/skills/app-brief/SKILL.md).
 const brief = requireBrief(slug)
-const remotion = (args) => execFileSync('npx', ['remotion', ...args], { stdio: 'inherit' })
 
 const failed = []
 for (const direction of pickDirections(opt.directions)) {
@@ -45,6 +45,9 @@ for (const direction of pickDirections(opt.directions)) {
 }
 // The gallery page of every poster, for Claude to publish as one artifact (scripts/poster-gallery.mjs).
 if (!opt['no-posters']) execFileSync('node', ['scripts/poster-gallery.mjs', slug], { stdio: 'inherit' })
+// The post copy beside every poster (scripts/post-copy.mjs), when the app has a posts-<lang>.json.
+const postLangs = langs.filter((lang) => existsSync(join('public', 'apps', slug, `posts-${lang}.json`)))
+if (!opt['no-posters'] && postLangs.length) execFileSync('node', ['scripts/post-copy.mjs', slug, `--lang=${postLangs.join(',')}`], { stdio: 'inherit' })
 if (failed.length) {
   console.error(`failed direction(s): ${failed.join(', ')}`)
   process.exit(1)
@@ -65,7 +68,11 @@ function renderDirection(direction) {
   const reviewCopy = () => present.forEach((lang) => reviewAppCopy(dir, lang))
 
   function renderPosters(lang) {
-    const props = readProps(lang)
+    // Every poster of every app and direction has the same frame: the app-name pill (logo + name) at
+    // the top and the website at the bottom. They come from the main props, so a direction can't drop them.
+    const main = JSON.parse(readFileSync(join('public/apps', slug, `props-${lang}.json`), 'utf8'))
+    const props = { ...readProps(lang), appName: main.appName, logo: main.logo, domain: main.domain || 'bannai.tech' }
+    if (!props.appName || !props.logo) throw new Error(`public/apps/${slug}/props-${lang}.json needs appName and logo: every poster shows them in the pill at the top`)
     const files = []
     for (const f of formats.filter((x) => x !== '16x9')) {
       for (let poster = 0; poster <= props.features.length; poster++) {

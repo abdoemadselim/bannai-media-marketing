@@ -8,7 +8,10 @@ import { FIX_MODEL, runFixer } from './fix-agent.mjs'
 const prompt = (flagged, slug) => `You fix marketing posters for the BannAi app "${slug}" that a reviewer flagged.
 The posters are rendered with Remotion from the props files; the layout is src/app/AppPoster.jsx, which draws the
 props' illustrated cards ("pieces") with DrawnCollage (src/listing/ListingVideo.jsx) and the card renderer
-scripts/lib/pieces.mjs (its CSS is \`piecesCss\`). Read those, and docs/reference.md's "Drawn cards" for the piece fields.
+scripts/lib/pieces.mjs (its CSS is \`piecesCss\`). These files are large: read only what a problem needs.
+- A text problem (wording, spelling, a line too long) is fixed in the props file alone: don't open the code.
+- A layout problem: Grep AppPoster.jsx for the part involved and read that region, not the whole file.
+- Changing a card's fields: Grep docs/reference.md for "Drawn cards" and read that section only.
 
 DrawnCollage and pieces.mjs are shared with listing slides, the cover and videos: don't edit them. To change how
 cards sit on a poster, do it in AppPoster.jsx (its own props to DrawnCollage, or a <style> scoped to the poster).

@@ -3,6 +3,7 @@
 //   npm run story -- <slug> --draft [--lang=...]   (three story takes from the listing, no voice)
 //   npm run story -- <slug> [--lang=ar,en]
 import { execFileSync } from 'node:child_process'
+import { remotion } from './lib/remotion.mjs'
 import { createHash } from 'node:crypto'
 import { createWriteStream, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -86,6 +87,5 @@ for (const lang of langs) {
   const propsFile = join(out, `props-story-${lang}.json`)
   writeFileSync(propsFile, JSON.stringify({ ...listing, voice: files }))
   const target = join(out, `${slug}-story-${lang}.mp4`)
-  execFileSync('npx', ['remotion', 'render', 'src/index.js', 'Story-full', target, `--props=${propsFile}`], { stdio: 'inherit' })
-  console.log(target)
+  remotion(['render', 'src/index.js', 'Story-full', target, `--props=${propsFile}`])
 }

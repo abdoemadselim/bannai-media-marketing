@@ -8,3 +8,7 @@ out
 /.profile
 /.env
 .DS_Store
+
+# Per-app files (captures, props, briefs, voice, reviews) stay local; only the template is tracked
+/public/apps/*
+!/public/apps/example/

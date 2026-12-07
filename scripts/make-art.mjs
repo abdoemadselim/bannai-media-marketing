@@ -106,6 +106,12 @@ const ART = {
     defs: lin('coffee-f', [[0, '#b07a52'], [1, '#5c341c']], 1, 1),
     body: `<path d="M29 30h42l-4.5 56h-33z" fill="url(#coffee-f)"/><path d="M27 23h46v9H27z" fill="#3f2312"/><rect x="35" y="45" width="30" height="21" rx="3" fill="#fff4e0"/><ellipse cx="50" cy="55.5" rx="6" ry="4.2" fill="#7a4628"/><path d="M50 51.5v8" stroke="#fff4e0" stroke-width="1.1"/><path d="M33 34l3 48" stroke="#e7bf98" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path d="M35 72h30" stroke="#e8a33d" stroke-width="3"/>`,
   }),
+  // The accounting app's cover (real profit after every cost): a piggy bank, gold coins and a parcel.
+  piggybank: svg('piggybank', {
+    bg: ['#f2faf4', '#d4ecdb'],
+    defs: `${lin('piggybank-f', [[0, '#ffc2d4'], [0.55, '#f27aa0'], [1, '#c2416c']], 1, 1)}${lin('piggybank-coin', [[0, '#fff0b0'], [0.5, '#f2c23e'], [1, '#b8860b']], 1, 1)}${lin('piggybank-box', [[0, '#e9c08a'], [1, '#b57d3f']], 1, 1)}`,
+    body: `<rect x="62" y="40" width="26" height="22" rx="2" fill="url(#piggybank-box)"/><path d="M62 47h26" stroke="#8f5e2a" stroke-width="1.2"/><rect x="72" y="40" width="6" height="22" fill="#d9a865"/><path d="M28 60l-2 14h7l1-11M58 61l1 13h-7l-1-11" fill="#c2416c"/><ellipse cx="44" cy="56" rx="24" ry="19" fill="url(#piggybank-f)"/><path d="M33 39l-4-9 10 5z" fill="#e8668f"/><ellipse cx="22" cy="58" rx="6" ry="5.4" fill="#f59bb7" stroke="#c2416c" stroke-width="1"/><circle cx="20.4" cy="57.6" r="1" fill="#8a2346"/><circle cx="23.6" cy="57.6" r="1" fill="#8a2346"/><circle cx="31" cy="49" r="1.9" fill="#3a1424"/><rect x="38" y="38.5" width="12" height="2.6" rx="1.3" fill="#8a2346"/><path d="M68 52q6-1 4 5" fill="none" stroke="#c2416c" stroke-width="1.8" stroke-linecap="round"/><path d="M30 46c-3 6-3 14 2 20" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".55" fill="none"/>${[[44, 22], [40, 14]].map(([x, y]) => `<g><ellipse cx="${x}" cy="${y}" rx="6" ry="6" fill="url(#piggybank-coin)" stroke="#a37508" stroke-width=".8"/><path d="M${x} ${y - 3}v6" stroke="#a37508" stroke-width="1.2" stroke-linecap="round"/></g>`).join('')}${[0, 1, 2].map((i) => `<ellipse cx="80" cy="${84 - i * 4}" rx="8" ry="2.6" fill="url(#piggybank-coin)" stroke="#a37508" stroke-width=".7"/>`).join('')}`,
+  }),
   skincare: svg('skincare', {
     bg: ['#f6f2ff', '#ddd2fa'],
     defs: lin('skincare-f', [[0, '#ffffff'], [1, '#ece4fb']], 1, 0),

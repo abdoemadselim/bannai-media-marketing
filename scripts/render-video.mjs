@@ -7,6 +7,7 @@
 // out/apps/<slug>/<slug>-<format>-<lang>.mp4 as before; other directions write the same names under
 // out/apps/<slug>/directions/<id>/.
 import { execFileSync } from 'node:child_process'
+import { remotion } from './lib/remotion.mjs'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { reviewListingCopy } from './lib/review-script.mjs'
@@ -71,8 +72,7 @@ async function renderDirection(direction) {
       writeFileSync(propsFile, JSON.stringify({ ...readListing(lang), format, voice }))
       // A silent cut gets its own name, so it doesn't replace the narrated one.
       const target = join(out, `${slug}-${format}-${lang}${answers.voice ? '' : '-silent'}.mp4`)
-      execFileSync('npx', ['remotion', 'render', 'src/index.js', `Listing-${format}`, target, `--props=${propsFile}`], { stdio: 'inherit' })
-      console.log(target)
+      remotion(['render', 'src/index.js', `Listing-${format}`, target, `--props=${propsFile}`])
     }
   }
 }

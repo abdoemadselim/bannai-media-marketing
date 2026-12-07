@@ -23,7 +23,8 @@
     "audio:app": "node --env-file=.env.local scripts/generate-app-audio.mjs",
     "story": "node --env-file-if-exists=.env.local scripts/render-story.mjs",
     "pulse": "node scripts/make-pulse.mjs",
-    "gallery": "node scripts/poster-gallery.mjs"
+    "gallery": "node scripts/poster-gallery.mjs",
+    "versus": "node --env-file-if-exists=.env.local scripts/render-versus.mjs"
   },
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.79.0",

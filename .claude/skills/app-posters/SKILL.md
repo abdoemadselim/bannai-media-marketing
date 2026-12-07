@@ -37,6 +37,12 @@ hook names the brief's problem; the features follow the brief's solution order. 
 app has no listing file either, make it first with `.claude/skills/app-listing/SKILL.md` (also
 without asking anything).
 
+**The same frame on every poster, for every app.** Each poster opens with the app-name pill at the
+top (the logo on its light chip and `appName`, in the look's pill style) and closes with the website
+(`domain`, `bannai.tech` unless the app has its own) at the bottom. `appName`, `logo` and `domain`
+are required in the main props; every direction takes them from there, so no direction or layout
+drops them. Don't remove either, move them or add a different header or footer.
+
 ## 4. Render every direction
 
 ```bash
@@ -54,17 +60,20 @@ This renders the posters once per creative direction in `directions.json` (defau
 A direction's copy is drafted once by a model from the main props (Arabic and English together),
 saved in `public/apps/<slug>/directions/<id>/props-<lang>.json`, and kept in step with the main file's
 cards. `--redraft` writes it again; `--directions=main,bold` renders only some. Each direction goes
-through the clarity review, the poster review and the fixer rounds by itself ("Poster review and
-automatic fixes" in `.claude/skills/app-video/SKILL.md`). A direction that fails doesn't stop the
-others.
+through the clarity review, the poster review (a second agent opens every poster) and the fixer rounds
+by itself, all inside the script: there's nothing to read or do about them. A direction that fails
+doesn't stop the others. The render prints one line per poster, the posters still flagged after the
+last round, and a "fixes this run" list at the end: that output is the report's source.
 
 To add a direction, add an entry to `directions.json` (`id`, `name`, a `brief` for the copywriter and
-a `look` per medium from `src/theme.js` `looks`).
+a `look` per medium from `src/theme.js` `looks`). There are exactly three looks, the green `brand`,
+the `cream` and the dark `night`: every direction uses one of them, never a new one.
 
 ## 5. Check
 
-Open at least poster 0 of every direction and language at full size. Fix what's wrong (text cut off,
-a wrapped headline, low contrast) in that direction's props file and render that direction again
+The poster review has already looked at every poster, so don't open them all again. Open poster 0 of
+`main` in one language, and every poster the render says is still flagged. Check the app-name pill is at
+the top and the website at the bottom. Fix what's wrong (text cut off, a wrapped headline, low contrast) in that direction's props file and render that direction again
 (`--directions=<id>`), without asking.
 
 ## 6. Publish the gallery and report
@@ -84,4 +93,5 @@ size). `npm run gallery -- <slug>` rebuilds it alone. Publish it with the Artifa
 
 Then report, in one message: the gallery link, the brief's one-line angle, where each direction's posters are (`out/apps/<slug>/` for `main`,
 `out/apps/<slug>/directions/<id>/` for the others), each direction's hook headline, what the reviews
-changed (`public/apps/<slug>/fixes.json`) and anything still flagged after the last round.
+changed (the render's "fixes this run" list; don't open `fixes.json`, it keeps every past run) and anything
+still flagged after the last round.

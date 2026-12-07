@@ -26,7 +26,7 @@ export const directionOut = (slug, direction) => (direction.id === 'main' ? join
 
 // The strings a direction rewrites. Cards (`pieces`), chips, benefits, buttons and the story are kept.
 const COPY_KEYS = ['tagline', 'headline', 'accent', 'subhead', 'caption', 'voiceover', 'reelVoiceover']
-const SKIP = ['pieces', 'crops', 'story', 'reference', 'cover']
+const SKIP = ['pieces', 'crops', 'story', 'reference', 'cover', 'builder', 'steps', 'support', 'tutorial', 'tutorialShared', 'reelText', 'voiceSettings', 'dialogueTempo']
 
 function collect(node, path = [], out = {}) {
   if (Array.isArray(node)) node.forEach((v, i) => typeof v === 'object' && v && collect(v, [...path, i], out))

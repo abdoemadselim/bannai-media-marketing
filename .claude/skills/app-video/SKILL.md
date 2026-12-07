@@ -105,7 +105,13 @@ npm run video -- <slug>
 
 It reads `video.json`, generates any missing voice files, and writes
 `out/apps/<slug>/<slug>-<format>-<lang>.mp4` for `main` and the same names under
-`out/apps/<slug>/directions/<id>/` for the other directions. Check frames of every direction before
-reporting (`npx remotion still src/index.js Listing-<format> /path.png --frame=N --props=<out>/props-<format>-<lang>.json`);
-fix what's wrong in that direction's listing file and render it again (`--directions=<id>`), without asking.
-Report every video's path, each direction's opening headline, and what the reviews changed.
+`out/apps/<slug>/directions/<id>/` for the other directions. The render prints one line per video and a
+"fixes this run" list at the end; Remotion's progress is kept out of the log (`REMOTION_VERBOSE=1` shows it).
+
+Check a few frames before reporting, at `--scale=0.5` (enough to see cut-off or wrapped text):
+the opening, one feature scene and the end card of `main` in one language, and the opening frame of
+each other direction (they share the same scenes, only the copy and look change)
+(`npx remotion still src/index.js Listing-<format> /path.png --frame=N --scale=0.5 --log=error --props=<out>/props-<format>-<lang>.json`).
+Fix what's wrong in that direction's listing file and render it again (`--directions=<id>`), without asking.
+Report every video's path, each direction's opening headline, and what the reviews changed (from the
+"fixes this run" list; don't open `fixes.json`, it keeps every past run).

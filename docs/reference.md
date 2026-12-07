@@ -65,6 +65,8 @@ uses them. `scripts/lib/pieces.mjs` draws them. Types and fields:
 | `picker` | a storefront picker: `title`, optional `rule`, `status`, `items` (`[{ image, title, price, on }]`), `button`, `buttonOff` |
 | `tile` | an admin choice card: `title`, optional `text`, `icon`, `tint` (its own color), `fitLabel` + `fit` (the tinted box) |
 | `hint` | `text`, optional `icon` (a full-width notice line) |
+| `chat` | the BannAi builder's conversation: `messages` (`[{ me, text }]`, `me: true` for the owner's bubble), optional `title`, `question` (`{ step, text, options, next, skip }`), `meta` (`[{ icon, text }]`), `input` |
+| `prompt` | the builder's start box: `title`, optional `badge`, `sub`, `placeholder` or a typed `value`, `suggestions` (`[{ icon, text }]`) |
 | `popup` | `title`, optional `text`, `code`, `button`, `icon` (a window over the store page) |
 | `bar` | `text`, optional `code`, `button`, `icon` (a full-width bar across the top of the store) |
 | `toast` | `text`, optional `sub`, `icon` (a small notice in the corner of the page) |
@@ -98,7 +100,7 @@ description and logo above them.
 
 Posters and videos are always made in several directions, listed in `directions.json`: each has its own
 copy angle (a `brief` for the copywriter model) and its own look per medium (`src/theme.js` `looks`:
-`brand`, `cream`, `night`).
+exactly three: the green `brand`, the `cream` and the dark `night`).
 
 | id | copy | poster look | video look |
 | --- | --- | --- | --- |
